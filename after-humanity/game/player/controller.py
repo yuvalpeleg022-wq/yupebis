@@ -88,9 +88,18 @@ class CharacterController:
                 delta.z = 0.0
         return pos
 
+    def _is_ground(self, hit, pos: Point3) -> bool:
+        """Walkable normal, or an edge contact directly under the capsule (standing on a lip)."""
+        n = hit.get_hit_normal()
+        if n.z >= MAX_SLOPE_Z:
+            return True
+        hp = hit.get_hit_pos()
+        horiz = Vec3(hp.x - pos.x, hp.y - pos.y, 0).length()
+        return n.z > 0.2 and horiz < self.radius * 0.85 and hp.z < pos.z + self.radius * 0.6
+
     def _ground_probe(self, pos: Point3, depth: float):
         hit = self._sweep(pos + Vec3(0, 0, SKIN * 2), pos - Vec3(0, 0, depth))
-        if hit is not None and hit.get_hit_normal().z >= MAX_SLOPE_Z:
+        if hit is not None and self._is_ground(hit, pos - Vec3(0, 0, depth * hit.get_hit_fraction())):
             return hit
         return None
 
@@ -147,7 +156,7 @@ class CharacterController:
                 across = self._slide(raised, horiz, True)
                 down = self._sweep(across, across - Vec3(0, 0, up_amt + 0.05))
                 stepped = None
-                if down is not None and down.get_hit_normal().z >= MAX_SLOPE_Z:
+                if down is not None and self._is_ground(down, across - Vec3(0, 0, (up_amt + 0.05) * down.get_hit_fraction())):
                     stepped = Point3(across.x, across.y,
                                      across.z - max(0.0, down.get_hit_fraction() * (up_amt + 0.05) - SKIN))
                 d_plain = (Vec3(plain - start)).length()
@@ -177,12 +186,14 @@ class CharacterController:
             else:
                 f = hit.get_hit_fraction()
                 self.pos += vz * max(0.0, f - SKIN / max(abs(vz.z), 1e-6))
-                if self.vel.z < 0 and hit.get_hit_normal().z >= MAX_SLOPE_Z:
+                if self.vel.z < 0 and self._is_ground(hit, self.pos):
                     self.landed_speed = -self.vel.z
                     self.on_ground = True
                     self.vel.z = 0.0
                 elif self.vel.z > 0:
                     self.vel.z = 0.0          # bumped head
+                elif hit.get_hit_normal().z > 0.05:
+                    self.vel.z = 0.0          # resting on a steep edge: don't accumulate gravity
         else:
             # stick to the ground when walking down steps / slopes
             g = self._ground_probe(self.pos, C.STEP_HEIGHT + 0.05)

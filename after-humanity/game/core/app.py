@@ -109,7 +109,7 @@ class Game:
         for c in self.level.colliders:
             lo_z = c["center"].z - c["half"].z
             hi_z = c["center"].z + c["half"].z
-            if c["tag"] in ("floor", "ceiling"):
+            if c["tag"] in ("floor", "ceiling", "stair_ramp"):
                 continue
             if hi_z > 0.25 and lo_z < 1.8:
                 nav.block_box(c["center"].x, c["center"].y, c["half"].x, c["half"].y, c.get("h", 0.0))

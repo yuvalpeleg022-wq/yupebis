@@ -30,6 +30,8 @@ TURN_RATE = {CHASE: 300.0, ATTACK: 200.0, "default": 160.0}
 ATTACK_RANGE = 1.35
 HIT_RANGE = 1.75
 DAMAGE = 34.0
+import os as _os
+_DEBUG = bool(_os.environ.get("AH_DEBUG_AI"))
 
 
 class Infected:
@@ -133,6 +135,9 @@ class Infected:
             a.layer_stop("okafor_breath", 1.2)
             a.layer("okafor_cry", "sfx_sobbing_loop", 0.8 if s == DORMANT else 0.6, fade=1.5,
                     node=self.cry_node, min_dist=1.5)
+        if s == DORMANT and _DEBUG and int(self.state_t * 2) != int((self.state_t - dt) * 2):
+            print(f"[okafor] dormant aware={self.awareness:.2f} dist={dist:.2f} beam={beam:.2f} "
+                  f"toward={beam_toward:.2f} crouch={pl.controller.crouching} noises={len(noises)}", flush=True)
         if s == DORMANT:
             self.play_anim("kneel_weep", loop=True, blend=0.6)
 
@@ -271,14 +276,20 @@ class Infected:
         s = self.state
         pl = self.game.player
 
+        if s == DORMANT and _DEBUG and int(self.state_t * 2) != int((self.state_t - dt) * 2):
+            print(f"[okafor] dormant aware={self.awareness:.2f} dist={dist:.2f} beam={beam:.2f} "
+                  f"toward={beam_toward:.2f} crouch={pl.controller.crouching} noises={len(noises)}", flush=True)
         if s == DORMANT:
             # facing away, hands over face: hearing + proximity + light on her
+            gain = 0.0
             if beam > 0.05 and beam_toward > 0.93 and dist < 9.0 and self._los(self.pos + Vec3(0, 0, 1.2), pl.camera.eye_pos()):
-                self.awareness += dt * 0.55
-            elif dist < 3.4 and not pl.controller.crouching:
-                self.awareness += dt * 0.9
+                gain += 0.55 * beam                      # light on her: she turns toward it
+            if dist < 3.4 and not pl.controller.crouching:
+                gain += 0.9                               # someone standing over her
             elif dist < 2.0:
-                self.awareness += dt * 0.5
+                gain += 0.5                               # even crouched, too close
+            if gain > 0.0:
+                self.awareness += dt * gain
             else:
                 self.awareness = max(0.0, self.awareness - dt * 0.2)
             for (np_, loud, kind) in noises:

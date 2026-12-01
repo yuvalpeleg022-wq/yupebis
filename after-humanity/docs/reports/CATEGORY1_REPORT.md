@@ -1,0 +1,103 @@
+# AFTER HUMANITY — Category 1 Completion Report (Development Stage 1)
+
+Date: 2026-12-01 · Build: `0.1.0 — Chapter 1 vertical slice` · Branch: `claude/cool-albattani-rxo88u`
+
+This report states what exists, what was verified and how, and what is incomplete. Every number in it
+comes from a measurement stored in `profiling/` or a test log; nothing is estimated unless labelled.
+
+## 1. Deliverables
+
+| # | Deliverable | Where | Status |
+|---|---|---|---|
+| 1 | Separate project directory | `after-humanity/` (nothing outside it was modified; no NIGHT SHIFT files exist in this environment) | ✅ |
+| 2 | Working Blender + game project | Blender 5.1 content pipeline (`tools/blender/`) + Panda3D runtime (`game/`) — **not UPBGE**, see §2 | ✅ (engine deviation) |
+| 3 | Executable launch method | `run_game.sh`, `run_game.bat`, `python3 -m game.main` | ✅ |
+| 4 | Canonical narrative document | `docs/narrative/CANON.md` | ✅ |
+| 5 | First playable medical facility | `content/levels/awakening/` (8 areas) | ✅ |
+| 6 | First-person controller | `game/player/` | ✅ |
+| 7 | First infected encounter | `game/ai/infected.py`, `game/narrative/director.py` | ✅ |
+| 8 | Character + facial animation pipeline | `tools/blender/rig_character.py`, `anim_library.py`, `tools/lipsync/` | ✅ functional, quality limits in §6 |
+| 9 | In-game screenshots | `media/screenshots/` | see §5 |
+| 10 | Gameplay footage | `media/footage/` | see §5 |
+| 11 | Performance measurements | `docs/reports/PERFORMANCE.md`, `profiling/*.json` | see §7 |
+| 12 | Implemented / incomplete list | §3, §4 | ✅ |
+| 13 | This report | `docs/reports/CATEGORY1_REPORT.md` | ✅ |
+
+## 2. Engine deviation (UPBGE → Panda3D) — blocker reported
+
+UPBGE 0.50 is not installed and could not be installed: its binaries are only distributed through GitHub
+release assets / download.blender.org, which this environment's network policy blocks (HTTP 403), and
+building from source needs Blender's precompiled library repositories (Git LFS, not served). Independently,
+EEVEE (UPBGE's renderer) measured **≈0.4 FPS** on this GPU-less machine. Blender 5.1 is used for all
+content creation; the runtime is Panda3D, measured at 84 FPS on the same machine for a comparable test
+scene. Details: `docs/tech/TECH_DECISIONS.md`. A UPBGE port remains possible: content is glTF/JSON/OGG
+and the rules modules are engine-independent.
+
+(Sections 3–8 are filled in from the verification runs below.)
+
+## 3. Implemented features
+
+**Player / core (Category 1 checklist)**
+- Walking, sprinting, crouching, jumping; mouse look; smooth acceleration/deceleration (13 / 11 m/s²); gravity;
+  Bullet capsule collide-and-slide; stair traversal via step-up/step-down (0.36 m) with camera step smoothing;
+  crouch headroom check; depenetration from moving doors. (`game/player/controller.py`)
+- Camera: configurable head bob, landing dip spring, strafe lean, sprint FOV, trauma shake, idle breathing.
+- Stamina (sprint drain, regen delay, exhaustion lockout) and health (i-frames, injured slowdown, diegetic
+  low-health desaturation + heartbeat) — unit-tested.
+- Interaction: view-cone + line-of-sight targeting, prompts, hold-to-interact with progress bar (interrupted by hits).
+- Flashlight: shadow-casting spotlight with hand lag, soft penumbra, battery drain, low-battery flicker, batteries.
+- Doors: hinged, kinematic collision, push open away from the user, locks: jammed / maglock (power) / keycard /
+  emergency exit (power + card + 2.5 s hold) / surface hatch.
+- Item pickup, inventory (6 slots, stacks, key items), Files (documents re-readable), consumables (bandage, batteries).
+- Pause menu, settings (mouse sensitivity, invert Y, FOV, head bob, brightness, volumes, subtitles, FPS overlay,
+  graphics preset low/medium/high, resolution), title screen, death screen, document reader.
+- Checkpoints: JSON save/restore of inventory, health, battery, flags, puzzle state, doors, objective (start,
+  power restored).
+
+**World — THE AWAKENING (Sublevel B)**
+- 8 areas built in Blender from one data definition: Recovery B-07, Examination, Reception, Maintenance corridor,
+  Security office, Generator room, Quarantine chamber, Emergency stairwell (2 flights, landings) + surface hatch.
+- CC0 PBR materials (17), 41 optimised CC0 props, 51 procedural props (beds, desk, lockers, CCTV bank, breaker
+  panel, generator, gurneys, decon shower, strip curtains, signage, decals: handprints, blood trail, puddles).
+- 22 placed lights with power groups (battery/mains) and flicker patterns (pulse, buzz, dying, heartbeat);
+  emissive fixture cards; ambient fill; fog.
+- Room-based visibility, mesh instancing, relevance-based light selection.
+
+**Narrative / horror**
+- Opening cinematic per screenplay (darkness → heartbeat → eyelids → failed sit-up → hands → recorder →
+  "Who are you?" → silence → impact → stand-up hand-off with no cut); skippable (hold Space/Esc).
+- 28 voiced lines with subtitles; 7 documents; 1 audio log; contextual barks.
+- Objectives chain, environmental storytelling, memory anchor (moth drawing), peripheral hallucination,
+  steam-burst scare, footsteps above, ambient horror director, tension layer while hunted.
+- Power puzzle (breaker panel UI + generator lever, wrong bus trips the panel with sparks).
+- Ending: surface hatch → daylight, rain → title card.
+
+**Infected (Okafor)**
+- AI-generated character, auto-rigged (53 bones incl. fingers/jaw/eyes), 10 IK-authored clips, crossfades,
+  speed-synced locomotion, footsteps.
+- Perception: sight (FOV 120°, darkness 3.2 m, lit 11 m, flashlight beam 17 m, crouch ×0.65, LOS ray) and
+  hearing (walk 4.5 m, sprint 12 m, crouch 1.4 m, doors 7–14 m, occlusion ×0.55).
+- States: dormant (weeping) → awakening (rise, turn, "Please..." / "...Run.") → chase ↔ attack (34 dmg, hit
+  frame) / stagger (shove) / lucid flicker → search → return home → dormant; investigates noises; pushes doors open.
+- Nav grid A* with line-of-sight smoothing and door gating.
+
+**Tools / pipeline**
+- Level builder, prop fetcher/optimiser, character rigger, animation library, pose-sheet QA, audio builder,
+  lip-sync generator, facial test renderer, render benchmark, level validator, footage recorder, autoplay bot,
+  unit tests (16).
+
+## 4. Incomplete / known limitations (honest list)
+
+| Area | Limitation |
+|---|---|
+| Engine | Not UPBGE (blocked, §2). |
+| Performance | 60 FPS at 1080p is **not achieved on this machine** (software rendering, no GPU) — see §7. Not measured on a real GPU. |
+| Characters | Development quality. Generated hands are fused (finger bones exist but fingers bend as a group); no eyeballs, eyelid loops, teeth or tongue; lips do not part convincingly. Needs an artist retopology/facial-template pass. |
+| Facial animation | Pipeline works end-to-end; in-game Okafor uses jaw-only speech (game mesh has no morphs for GPU skinning). Eye tracking not possible with current meshes. |
+| Runtime IK | Foot planting is authored into clips (IK at authoring time); no runtime foot IK on uneven ground (all floors in this slice are flat; Okafor never climbs stairs). |
+| Root motion | Clips are in-place by design; velocity is AI-driven with play-rate sync. |
+| Combat | Only shove (no weapons, intentionally per directive). |
+| Audio | 3D attenuation via OpenAL; no reverb zones / occlusion filtering. |
+| Daniel full-body model | Used for the first-person hands and the facial test only (first-person game). |
+| Lighting | No baked GI/lightmaps; real-time lights only. |
+| Accessibility | No key rebinding UI (keymap in `game/core/input.py`), no gamepad. |

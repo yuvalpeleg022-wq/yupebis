@@ -42,6 +42,7 @@ class Player:
     # ------------------------------------------------------------------ combat
     def take_hit(self, dmg: float, from_pos: Point3):
         if self.stats.damage(dmg):
+            self.game.interaction.cancel_hold()        # a hit breaks any hold-interaction
             self.camera.add_trauma(0.75)
             self.game.render.post.damage = 1.0
             self.game.audio.play("sfx_player_hit", 1.0)

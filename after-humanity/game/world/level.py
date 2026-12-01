@@ -142,6 +142,10 @@ class Level:
     def _build_static_colliders(self):
         self.static_np = self.root.attach_new_node("static_colliders")
         for c in self.data["colliders"]:
+            if "center" in c:          # oriented box (e.g. stair ramps)
+                self.colliders.append(dict(center=Point3(*c["center"]), half=Vec3(*c["half"]),
+                                           h=c.get("h", 0.0), p=c.get("p", 0.0), tag=c["tag"]))
+                continue
             lo, hi = Vec3(*c["min"]), Vec3(*c["max"])
             self.colliders.append(dict(center=Point3((lo + hi) * 0.5), half=(hi - lo) * 0.5, h=0.0, tag=c["tag"]))
         for c in self.colliders:
@@ -150,7 +154,7 @@ class Level:
             node.set_into_collide_mask(BitMask32.bit(C.BIT_WORLD))
             np_ = self.static_np.attach_new_node(node)
             np_.set_pos(c["center"])
-            np_.set_h(c["h"])
+            np_.set_hpr(c["h"], c.get("p", 0.0), 0.0)
             self.world.attach_rigid_body(node)
         self.stats["colliders"] = len(self.colliders)
 

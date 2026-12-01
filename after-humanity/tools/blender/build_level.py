@@ -827,9 +827,26 @@ def build(level_name: str):
             ylo, yhi = min(ya, yb), max(ya, yb)
             top = f["z0"] + (i + 1) * D.STAIR_RISE
             sb.box(xa, ylo, 0.0, xb, yhi, top, concrete)
-            col(xa, ylo, 0.0, xb, yhi, top, "stairs")
             ny = (ylo, ylo + 0.05) if f["dir"] > 0 else (yhi - 0.05, yhi)
             sb.box(xa, ny[0], top, xb, ny[1], top + 0.004, nosing)
+    # collision: one invisible ramp per flight (industry-standard stair collision; the visual
+    # steps stay). Ramp top runs through the inner step corners: floor -> landing height.
+    for key in ("flight1", "flight2"):
+        f = S[key]
+        xa, xb = f["x"]
+        run_total = D.STAIR_STEPS * D.STAIR_RUN
+        rise_total = D.STAIR_STEPS * D.STAIR_RISE
+        length = math.hypot(run_total, rise_total)
+        pitch = math.degrees(math.atan2(rise_total, run_total)) * f["dir"]
+        thick = 0.3
+        cy = f["y0"] + f["dir"] * run_total / 2
+        cz = f["z0"] + rise_total / 2
+        # push the box centre down along the ramp normal by half its thickness
+        ang = math.atan2(rise_total, run_total)
+        ny, nz = -f["dir"] * math.sin(ang), math.cos(ang)
+        colliders.append(dict(center=[round((xa + xb) / 2, 4), round(cy - ny * thick / 2, 4), round(cz - nz * thick / 2, 4)],
+                              half=[round((xb - xa) / 2, 4), round(length / 2 + 0.05, 4), thick / 2],
+                              h=0.0, p=round(pitch, 3), tag="stair_ramp"))
     l1 = S["landing1"]
     sb.box(*l1["rect"][:2], 0.0, *l1["rect"][2:], l1["z"], concrete)
     col(*l1["rect"][:2], 0.0, *l1["rect"][2:], l1["z"], "stairs")

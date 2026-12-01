@@ -73,8 +73,9 @@ class InteractionSystem:
         if best is None or not g.player.enabled:
             g.hud.set_prompt(None)
             return
+        self._hold_block = max(0.0, getattr(self, "_hold_block", 0.0) - dt)
         if best.hold > 0:
-            if inp.held("interact"):
+            if inp.held("interact") and self._hold_block <= 0.0:
                 if self.hold_t == 0.0:
                     g.director.on_hold_start(best)
                 self.hold_t += dt
@@ -96,3 +97,4 @@ class InteractionSystem:
         if self.hold_t > 0 and self.current is not None:
             self.game.director.on_hold_cancel(self.current)
         self.hold_t = 0.0
+        self._hold_block = 0.4          # must re-press after an interruption

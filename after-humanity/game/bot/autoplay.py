@@ -352,10 +352,15 @@ class AutoPlayer:
         yield
 
     def encounter_route(self, from_checkpoint=True):
+        """Attempt 1: approach her like a curious player, then flee to the exit.
+        If she kills us, the checkpoint reloads and attempt 2 uses stealth."""
         g = self.g
         if from_checkpoint:
             yield from self.until(lambda: g.state == "play", 60, "play state")
             yield from self.wait(1.0)
+        ok = g.enemies[0]
+        self.deaths_before = getattr(self, "deaths_before", 0)
+        g.events.on("death_screen", lambda **k: setattr(self, "deaths_before", self.deaths_before + 1))
         yield from self.flashlight(True)
         yield from self.goto(27.0, 4.4)
         yield from self.goto(27.0, 6.3)
@@ -363,87 +368,88 @@ class AutoPlayer:
         yield from self.goto(14.6, 7.5)
         yield from self.goto(14.6, 11.6)
         yield from self.goto(17.0, 11.6)                           # into the quarantine chamber
-        ok = g.enemies[0]
         self.note("approaching the crying woman")
         yield from self.look_at(ok.pos.x, ok.pos.y, 0.9)
-        yield from self.goto(18.6, 11.4, tol=0.3)
+        yield from self.goto(18.4, 11.4, tol=0.3)
         yield from self.look_at(ok.pos.x, ok.pos.y, 0.9)
-        yield from self.wait(4.5)                                  # "Please... don't let me hurt anyone."
-        self.note(f"okafor state {ok.state}; stepping closer")
-        yield from self.goto(19.2, 11.4, tol=0.3)
-        yield from self.look_at(ok.pos.x, ok.pos.y, 1.0)
-        yield from self.until(lambda: ok.state != "dormant", 8, "awakening")
-        self.note(f"okafor: {ok.state}")
+        yield from self.until(lambda: ok.state != "dormant", 10, "awakening")
+        self.note(f"okafor: {ok.state} (she turns)")
         yield from self.look_at(ok.pos.x, ok.pos.y, 1.4)
         yield from self.until(lambda: ok.state == "chase", 7, "chase")
-        self.note("RUN — escaping to the dark corridor")
-        # escape: west out of quarantine, south through reception into the maintenance corridor
-        yield from self.escape_and_hide()
-        # sneak back to the exit while she's back on her knees
-        yield from self.sneak_to_exit()
+        self.note("attempt 1: RUN for the exit")
+        deaths = self.deaths_before
+        yield from self.flee_to_exit()
+        if self.deaths_before > deaths or g.state != "play" or not g.doors.get("D8_quarantine_exit").is_open:
+            self.note("attempt 1 failed; waiting for checkpoint reload")
+            yield from self.until(lambda: g.state == "play" and ok.state == "dormant", 30, "reload")
+            yield from self.wait(1.0)
+            self.note("attempt 2: stealth (crouched, light off)")
+            yield from self.sneak_to_exit(from_generator=True)
         yield from self.climb_stairs()
 
     def _shove_if_close(self):
         ok = self.g.enemies[0]
-        d = (ok.pos - self.pos).length()
-        if d < 1.6 and ok.state in ("chase", "attack"):
-            yield from self.look_at(ok.pos.x, ok.pos.y, 1.2, tol=12, timeout=0.35)
+        st = self.g.player.stats
+        now = self.g.clock.get_frame_time()
+        if (ok.pos - self.pos).length() < 1.7 and ok.state in ("chase", "attack") and st.stamina >= 33 \
+                and now - getattr(self, "_last_shove", -9) > 1.3:
+            self._last_shove = now
+            yield from self.look_at(ok.pos.x, ok.pos.y, 1.2, tol=12, timeout=0.3)
             self.v.press("shove")
             yield
-            self.note(f"shove (stamina {self.g.player.stats.stamina:.0f})")
+            self.note(f"shove (stamina {st.stamina:.0f}, okafor {ok.state})")
 
-    def _run_to(self, x, y, timeout=12.0):
-        ok = self.g.enemies[0]
-        gen = self.goto(x, y, run=True, timeout=timeout)
-        for _ in gen:
-            if (ok.pos - self.pos).length() < 1.5 and ok.state == "chase" and self.g.player.stats.stamina > 32:
-                yield from self._shove_if_close()
-                self.set_held("sprint", True)
-            yield
-
-    def escape_and_hide(self):
+    def flee_to_exit(self):
         g = self.g
         ok = g.enemies[0]
-        yield from self._run_to(16.4, 11.6)
-        yield from self._run_to(14.6, 11.2)
-        yield from self._run_to(14.6, 7.2)
-        yield from self._run_to(16.4, 6.4)
-        yield from self.flashlight(False)
-        yield from self._run_to(18.0, 6.3)
-        yield from self._run_to(18.2, 4.4)               # into the security office
-        yield from self.goto(21.2, 1.0, crouch=True)     # behind the desks, lights off
-        self.set_held("crouch", True)
-        self.note(f"hiding; okafor {ok.state}")
+        for wp in ((22.5, 14.6), (26.2, 14.4), (27.0, 14.0)):
+            gen = self.goto(*wp, run=True, timeout=10)
+            for _ in gen:
+                if g.state != "play":
+                    return
+                yield from self._shove_if_close()
+                yield
+        # try to force the bar; shove her off when she closes in
         t = 0.0
-        while not (ok.state == "dormant" or (ok.state == "return" and (ok.pos - self.pos).length() > 9)):
-            t += self.dt
-            if t > 90:
-                self.note("hide timeout")
+        while t < 20 and g.state == "play" and not g.doors.get("D8_quarantine_exit").is_open:
+            yield from self.look_at(27.7, 14.0, 1.05, tol=5, timeout=0.5)
+            self.set_held("interact", True)
+            hold = 0.0
+            while hold < 2.8 and g.state == "play":
+                hold += self.dt
+                t += self.dt
+                if (ok.pos - self.pos).length() < 1.6 and ok.state in ("chase", "attack"):
+                    break
+                yield
+            self.set_held("interact", False)
+            if g.doors.get("D8_quarantine_exit").is_open:
                 break
-            if (ok.pos - self.pos).length() < 1.6 and ok.state in ("chase", "attack"):
-                yield from self._shove_if_close()
+            yield from self._shove_if_close()
             yield
-        self.note(f"she gave up: {ok.state} (hid {t:.0f}s)")
-        yield from self.wait(2.0)
+        if g.doors.get("D8_quarantine_exit").is_open and g.state == "play":
+            yield from self.goto(29.2, 14.0, run=True, nav=False)
+            yield from self.goto(30.6, 13.6, run=True, nav=False)
+            self.note(f"through the exit (health {g.player.stats.health:.0f}); okafor {ok.state}")
 
-    def sneak_to_exit(self):
+    def sneak_to_exit(self, from_generator=False):
         g = self.g
         ok = g.enemies[0]
-        self.note("sneaking back (crouched, light off)")
-        yield from self.goto(18.0, 4.2, crouch=True)
-        yield from self.goto(17.0, 6.4, crouch=True)
-        yield from self.goto(14.6, 7.4, crouch=True)
+        yield from self.flashlight(False)
+        if from_generator:
+            yield from self.goto(27.0, 4.4)
+            yield from self.goto(27.0, 6.3)
+            yield from self.goto(16.5, 6.4)
+            yield from self.goto(14.6, 7.5)
         yield from self.goto(14.6, 11.6, crouch=True)
-        yield from self.until(lambda: ok.state == "dormant", 40, "she settles")
         yield from self.goto(16.6, 11.8, crouch=True)
         yield from self.goto(17.6, 15.0, crouch=True)
         yield from self.goto(26.2, 15.0, crouch=True, timeout=60)
         yield from self.goto(27.0, 14.0, crouch=True)
         self.set_held("crouch", False)
-        yield from self.flashlight(True)
         self.note(f"forcing the exit bar (okafor {ok.state}, {(ok.pos - self.pos).length():.1f} m away)")
         yield from self.interact(27.7, 14.0, 1.05, hold=2.5)
         yield from self.until(lambda: g.doors.get("D8_quarantine_exit").is_open, 4, "exit open")
+        yield from self.flashlight(True)
         yield from self.goto(29.2, 14.0, run=True, nav=False)
         yield from self.goto(30.6, 13.6, run=True, nav=False)
         self.note(f"through the exit; okafor {ok.state}")
