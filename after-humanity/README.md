@@ -1,0 +1,75 @@
+# AFTER HUMANITY
+
+First-person psychological survival horror. Port Calder, 2041. You wake in an abandoned underground
+clinic with your name and nothing else.
+
+**This build:** Chapter 1 — *THE AWAKENING* — a playable vertical slice (≈ 8–12 minutes for a first-time
+player): the opening cinematic, eight connected areas of the Calder Institute's Sublevel B, environmental
+storytelling, a power-restoration puzzle, and the first infected encounter (Miriam Okafor) with full AI.
+
+> Spoiler warning: `docs/narrative/CANON.md` contains the whole story including the final revelation.
+
+## Run it
+
+Requirements: Python 3.10+ and a GPU with OpenGL 3.3+ (it also runs on software GL, slowly — see
+`docs/reports/PERFORMANCE.md`).
+
+```bash
+./run_game.sh                      # installs panda3d/simplepbr/panda3d-gltf if missing, opens the title screen
+./run_game.sh --skip-menu          # straight into the opening cinematic
+./run_game.sh --quality high --res 1920x1080
+./run_game.sh --checkpoint         # continue from the last checkpoint
+```
+Windows: `run_game.bat`. Or directly: `python3 -m game.main`.
+
+| Control | Action |
+|---|---|
+| W A S D / mouse | move / look |
+| Shift | sprint (stamina) |
+| Ctrl or C | crouch (quieter, harder to see) |
+| Space | jump |
+| E / left mouse | interact (hold for some doors) |
+| F | flashlight (it lets you see — and lets *them* see you) |
+| Right mouse or Q | shove (costs stamina, staggers an attacker) |
+| H | use bandage |
+| Tab / I | inventory & files |
+| J | show objective |
+| Esc | pause / settings |
+| F3 | FPS overlay · F12 screenshot |
+
+Settings (pause menu): mouse sensitivity, invert Y, FOV, head bob, brightness, volumes, subtitles,
+graphics preset (low / medium / high), resolution. Saved to `save/settings.json`.
+
+## Project layout
+```
+game/        runtime (Panda3D): core, player, world, ai, narrative, audio, ui, render, save, debug, bot
+content/     levels/, characters/, props/, audio/, dialogue/ (lines + viseme tracks), fonts/, textures/
+tools/       blender/ (level + rig + animation builders), assets/, audio/, lipsync/, bench/, record_footage.sh
+docs/        narrative/ (canon, Chapter 1 screenplay), pipeline/, tech/, reports/
+tests/       unit tests (pytest)
+media/       screenshots/, footage/
+profiling/   frame-time / memory reports (JSON)
+```
+
+## Rebuilding content (optional)
+```bash
+pip install bpy==5.1.2 pillow numpy            # Blender as a Python module
+python3 tools/assets/fetch_polyhaven.py        # CC0 textures + models -> content/_cache
+python3 -I tools/assets/optimize_props.py      # -> content/props
+python3 -I tools/blender/build_level.py        # -> content/levels/awakening
+python3 -I tools/blender/rig_character.py --in RAW.glb --out OUT.glb --height 1.66 --clips infected
+python3 tools/audio/build_audio.py             # 3D AI Studio audio -> content/audio
+python3 tools/lipsync/lipsync.py --all         # viseme tracks (needs espeak-ng)
+```
+
+## Testing
+```bash
+python3 -m pytest -q tests                                           # logic unit tests
+xvfb-run -a python3 tools/bench/validate_level.py                    # doorways, nav connectivity, reachability
+xvfb-run -a python3 -m game.main --skip-menu --bot --quit-on-complete  # automated full playthrough
+tools/record_footage.sh media/footage/run --skip-menu --bot --quit-on-complete
+```
+
+## Status
+See `docs/reports/CATEGORY1_REPORT.md` for what is implemented, what is incomplete, and measured performance.
+Engine choice (Panda3D instead of UPBGE in this environment) is explained in `docs/tech/TECH_DECISIONS.md`.

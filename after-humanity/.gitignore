@@ -1,0 +1,9 @@
+content/_cache/
+__pycache__/
+*.pyc
+.pytest_cache/
+profiling/raw/
+media/footage/raw/
+save/
+*.part
+media/footage/*_frames/

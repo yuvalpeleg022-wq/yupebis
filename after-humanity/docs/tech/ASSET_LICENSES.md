@@ -1,0 +1,22 @@
+# Asset sources and licenses
+
+Everything in this project is either original work created for AFTER HUMANITY or appropriately licensed.
+No assets from other games, films or franchises are used.
+
+| Asset group | Source | License / terms |
+|---|---|---|
+| Level architecture, 51 procedural props (beds, doors, generator, lockers, signage, decals...) | Built procedurally in Blender by `tools/blender/build_level.py` | Original (project) |
+| Generated textures (signs, documents, keycard, child's drawing, x-ray, decals) | Rendered with Pillow in `build_level.py` | Original (project) |
+| PBR surface textures (linoleum, tiles, plaster, concrete, metal, rust, debris...) | [Poly Haven](https://polyhaven.com) via `tools/assets/fetch_polyhaven.py` | **CC0 1.0** (public domain) |
+| 41 furniture/prop models (bed frame, wheelchair, desks, chairs, fluorescent fixtures, pipes...) | Poly Haven, optimised by `tools/assets/optimize_props.py` | **CC0 1.0** |
+| Characters: Miriam Okafor, Daniel Kane (meshes + textures) | **3D AI Studio** (Nano Banana 2.1 concept → Hunyuan 3.6 image-to-3D), rigged/animated by project tools | Generated on the user's 3D AI Studio account (paid plan); outputs owned by the account holder per 3D AI Studio terms |
+| Voice lines (28) | **3D AI Studio** *Voice Expressive* (built-in voices Liam, Matilda, Chris, River) | 3D AI Studio: "cleared for commercial use" |
+| Sound effects & ambiences (22 sets) | **3D AI Studio** *Sound Effects* | 3D AI Studio: "cleared for commercial use" |
+| Recorder voice treatment, mixing | ffmpeg filters in `tools/audio/build_audio.py` | Original processing |
+| Fonts: Inter | `content/fonts/Inter-*.otf` | SIL Open Font License 1.1 (`LICENSE-Inter.txt`) |
+| Fonts: DejaVu Serif / Sans Mono | `content/fonts/DejaVu*.ttf` | Bitstream Vera / DejaVu license (`LICENSE-DejaVu.txt`) |
+| Engine/runtime | Panda3D (BSD-3), panda3d-simplepbr (BSD-3), panda3d-gltf (BSD-3), Bullet (zlib) | permissive |
+| Content tools | Blender 5.1 `bpy` (GPL — tool only, not shipped), espeak-ng (GPL — tool only), ffmpeg (LGPL/GPL — tool only) | used offline in the pipeline |
+
+Raw downloads are cached in `content/_cache/` (git-ignored); only optimised, game-ready files are committed.
+Source URLs for every generated audio file are recorded in `tools/audio/audio_sources.tsv`.
