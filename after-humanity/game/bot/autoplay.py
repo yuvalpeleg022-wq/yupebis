@@ -34,7 +34,8 @@ class AutoPlayer:
         self.route = route
         self.log: list[str] = []
         self.t0 = time.time()
-        self.script = {"full": self.full, "encounter": self.encounter_route, "walk": self.walk_route}[route]()
+        self.script = {"full": self.full, "encounter": self.encounter_route, "walk": self.walk_route,
+                       "witness": self.witness_route}[route]()
         self.done = False
         game.base.taskMgr.add(self._tick, "autoplay", sort=5)
         game.events.on("chapter_complete", lambda **k: self.note("CHAPTER COMPLETE"))
@@ -386,6 +387,43 @@ class AutoPlayer:
             self.note("attempt 2: stealth (crouched, light off)")
             yield from self.sneak_to_exit(from_generator=True)
         yield from self.climb_stairs()
+
+    def witness_route(self):
+        """Category 1.1 evidence: walk up to Okafor (through the strip curtain), keep the flashlight and the
+        camera on her through the whole awakening (plea, rise, '...Run.', transformation) and her attack."""
+        g = self.g
+        yield from self.until(lambda: g.state == "play", 60, "play state")
+        yield from self.wait(1.0)
+        ok = g.enemies[0]
+        yield from self.flashlight(True)
+        yield from self.goto(27.0, 4.4)
+        yield from self.goto(27.0, 6.3)
+        yield from self.goto(16.5, 6.4)
+        yield from self.goto(14.6, 7.5)
+        yield from self.goto(14.6, 11.6)
+        yield from self.goto(17.0, 11.6)
+        yield from self.flashlight(False)                 # sneak through the curtain without waking her
+        yield from self.goto(20.75, 10.75, tol=0.25, crouch=True)
+        self.set_held("crouch", False)
+        yield from self.flashlight(True)
+        self.note("witness: watching her")
+        yield from self.look_at(ok.pos.x, ok.pos.y, 0.85)
+        t = 0.0
+        while ok.state != "chase" and t < 14.0:
+            t += self.dt
+            head_z = 0.85 if ok.state == "dormant" else min(1.5, 0.85 + ok.state_t * 0.25)
+            yield from self.look_at(ok.pos.x, ok.pos.y, head_z, tol=2.0, timeout=self.dt)
+            self.stop()
+            yield
+        self.note(f"witness: okafor {ok.state}")
+        t = 0.0
+        while t < 6.0:                     # keep looking while she comes at us
+            t += self.dt
+            yield from self.look_at(ok.pos.x, ok.pos.y, 1.45, tol=2.0, timeout=self.dt)
+            self.v.move = (0.0, -0.5)      # back away slowly
+            yield
+        self.stop()
+        self.note("witness route done")
 
     def _shove_if_close(self):
         ok = self.g.enemies[0]

@@ -84,9 +84,9 @@ class OpeningCinematic:
             return
         a = Actor(path_str(p))
         arms = a.find("**/fp_arms")
-        from panda3d.core import OmniBoundingVolume
-        for gn in a.find_all_matches("**/+GeomNode"):
-            gn.node().set_bounds(OmniBoundingVolume())
+        from panda3d.core import BoundingSphere, Point3 as _P3
+        for gn in a.find_all_matches("**/+GeomNode"):          # skinned bounds are bind-pose only
+            gn.node().set_bounds(BoundingSphere(_P3(0, 0, 1.0), 1.8))
             gn.node().set_final(True)
         if not arms.is_empty():
             # only the first-person arms: hide body, head parts, eyes, teeth, hair (Category 1.1 model)

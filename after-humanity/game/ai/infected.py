@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import math
 import random
+from pathlib import Path
 
 from direct.actor.Actor import Actor
 from panda3d.bullet import BulletSphereShape
@@ -38,14 +39,18 @@ class Infected:
     def __init__(self, game, spawn: dict):
         self.game = game
         base = game.base
-        game_model = CHARACTERS / "infected_nurse" / "infected_nurse_game.glb"
-        model = game_model if game_model.exists() else CHARACTERS / "infected_nurse" / "infected_nurse.glb"
+        import os as _o
+        cdir = Path(_o.environ["AH_CHARACTERS_DIR"]) if _o.environ.get("AH_CHARACTERS_DIR") else CHARACTERS
+        game_model = cdir / "infected_nurse" / "infected_nurse_game.glb"
+        model = game_model if game_model.exists() else cdir / "infected_nurse" / "infected_nurse.glb"
         self.actor = Actor(path_str(model))
-        # GPU skinning keeps bind-pose bounds: close-range poses (lunge at the camera, kneeling) could be
-        # frustum-culled -> never cull her geometry (a single character; negligible cost)
-        from panda3d.core import OmniBoundingVolume
+        # GPU skinning keeps bind-pose bounds, so close-range poses (lunge at the camera, kneeling) could be
+        # frustum-culled.  A fixed sphere covering every pose (1.7 m around the hips) keeps her visible up
+        # close while still letting the renderer cull her when she is out of view (infinite bounds cost
+        # ~4 ms/frame on the software renderer: she was drawn from every room).
+        from panda3d.core import BoundingSphere, Point3 as _P3
         for gn in self.actor.find_all_matches("**/+GeomNode"):
-            gn.node().set_bounds(OmniBoundingVolume())
+            gn.node().set_bounds(BoundingSphere(_P3(0, 0, 0.95), 1.7))
             gn.node().set_final(True)
         self.root = game.level.root.attach_new_node("okafor")
         self.actor.reparent_to(self.root)
@@ -87,7 +92,7 @@ class Infected:
         # MouthDriver remains below for models without a face rig
         try:
             from ..characters.face import FaceRig
-            self.face = FaceRig(self.actor, "infected_nurse")
+            self.face = None if _o.environ.get("AH_CHARACTERS_DIR") else FaceRig(self.actor, "infected_nurse")
         except (OSError, KeyError, ValueError):
             self.face = None
         self.mouth = self.face if self.face is not None else MouthDriver(self.actor)
@@ -443,7 +448,15 @@ class Infected:
         self.root.set_h(self.h)
         if self.face is not None:
             self._update_face()
-        self.mouth.update(dt)
+            # far from the camera the face is not readable: update it at ~7.5 Hz
+            cam_d = (self.game.base.camera.get_pos(self.game.base.render) - self.pos).length()
+            self._face_acc = getattr(self, "_face_acc", 0.0) + dt
+            self._face_n = getattr(self, "_face_n", 0) + 1
+            if cam_d < 9.0 or self._face_n % 4 == 0 or self.mouth.speaking:
+                self.mouth.update(self._face_acc)
+                self._face_acc = 0.0
+        else:
+            self.mouth.update(dt)
 
     # ------------------------------------------------------------- face performance
     FACE_BY_STATE = {
