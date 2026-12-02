@@ -1,0 +1,197 @@
+{
+ "SchoolChair_01": {
+  "tris_before": 5072,
+  "tris_after": 5072,
+  "texture_px": 512
+ },
+ "Television_01": {
+  "tris_before": 1918,
+  "tris_after": 1918,
+  "texture_px": 512
+ },
+ "WetFloorSign_01": {
+  "tris_before": 228,
+  "tris_after": 228,
+  "texture_px": 512
+ },
+ "binder_notebook": {
+  "tris_before": 18077,
+  "tris_after": 2498,
+  "texture_px": 512
+ },
+ "cardboard_box_01": {
+  "tris_before": 16952,
+  "tris_after": 6999,
+  "texture_px": 512
+ },
+ "classic_laptop": {
+  "tris_before": 14450,
+  "tris_after": 2499,
+  "texture_px": 512
+ },
+ "clipboard": {
+  "tris_before": 6176,
+  "tris_after": 5000,
+  "texture_px": 1024
+ },
+ "desk_lamp_arm_01": {
+  "tris_before": 24102,
+  "tris_after": 2499,
+  "texture_px": 512
+ },
+ "drawer_cabinet": {
+  "tris_before": 26406,
+  "tris_after": 6995,
+  "texture_px": 1024
+ },
+ "fire_alarm": {
+  "tris_before": 2705,
+  "tris_after": 2498,
+  "texture_px": 512
+ },
+ "hand_truck": {
+  "tris_before": 13220,
+  "tris_after": 7000,
+  "texture_px": 512
+ },
+ "industrial_microscope": {
+  "tris_before": 16598,
+  "tris_after": 2499,
+  "texture_px": 512
+ },
+ "korean_fire_extinguisher_01": {
+  "tris_before": 9913,
+  "tris_after": 2500,
+  "texture_px": 512
+ },
+ "medical_box": {
+  "tris_before": 3718,
+  "tris_after": 2497,
+  "texture_px": 512
+ },
+ "medical_tape": {
+  "tris_before": 1408,
+  "tris_after": 1408,
+  "texture_px": 512
+ },
+ "metal_jerrycan": {
+  "tris_before": 20022,
+  "tris_after": 2500,
+  "texture_px": 512
+ },
+ "metal_office_desk": {
+  "tris_before": 6898,
+  "tris_after": 6898,
+  "texture_px": 1024
+ },
+ "metal_stool_01": {
+  "tris_before": 8334,
+  "tris_after": 7000,
+  "texture_px": 512
+ },
+ "metal_tool_chest": {
+  "tris_before": 13360,
+  "tris_after": 6995,
+  "texture_px": 512
+ },
+ "modular_industrial_pipes_01": {
+  "tris_before": 12340,
+  "tris_after": 6996,
+  "texture_px": 512
+ },
+ "mousetrap": {
+  "tris_before": 5136,
+  "tris_after": 2500,
+  "texture_px": 512
+ },
+ "office_notepads": {
+  "tris_before": 666,
+  "tris_after": 666,
+  "texture_px": 512
+ },
+ "old_bed_frame": {
+  "tris_before": 49990,
+  "tris_after": 6999,
+  "texture_px": 1024
+ },
+ "old_gas_mask": {
+  "tris_before": 18900,
+  "tris_after": 2500,
+  "texture_px": 512
+ },
+ "plastic_crate_01": {
+  "tris_before": 18320,
+  "tris_after": 7000,
+  "texture_px": 512
+ },
+ "plastic_monobloc_chair_01": {
+  "tris_before": 3356,
+  "tris_after": 3356,
+  "texture_px": 512
+ },
+ "portable_cassette_player": {
+  "tris_before": 13307,
+  "tris_after": 4998,
+  "texture_px": 1024
+ },
+ "portable_generator": {
+  "tris_before": 26419,
+  "tris_after": 7088,
+  "texture_px": 512
+ },
+ "power_box_01": {
+  "tris_before": 21272,
+  "tris_after": 6999,
+  "texture_px": 512
+ },
+ "rubber_duck_toy": {
+  "tris_before": 4288,
+  "tris_after": 2499,
+  "texture_px": 512
+ },
+ "security_camera_01": {
+  "tris_before": 13571,
+  "tris_after": 2500,
+  "texture_px": 512
+ },
+ "standing_picture_frame_01": {
+  "tris_before": 1634,
+  "tris_after": 1634,
+  "texture_px": 512
+ },
+ "steel_frame_shelves_02": {
+  "tris_before": 4348,
+  "tris_after": 4348,
+  "texture_px": 1024
+ },
+ "trashbag": {
+  "tris_before": 4482,
+  "tris_after": 4482,
+  "texture_px": 512
+ },
+ "utility_box_01": {
+  "tris_before": 4404,
+  "tris_after": 4404,
+  "texture_px": 512
+ },
+ "vintage_crutches_01": {
+  "tris_before": 10628,
+  "tris_after": 6998,
+  "texture_px": 512
+ },
+ "vintage_flashlight": {
+  "tris_before": 10562,
+  "tris_after": 4999,
+  "texture_px": 1024
+ },
+ "wall_clock": {
+  "tris_before": 3658,
+  "tris_after": 2506,
+  "texture_px": 512
+ },
+ "wheelchair_01": {
+  "tris_before": 40252,
+  "tris_after": 7000,
+  "texture_px": 1024
+ }
+}

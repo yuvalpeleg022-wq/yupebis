@@ -1,0 +1,3978 @@
+{
+ "level": "awakening",
+ "wall_t": 0.2,
+ "door_h": 2.12,
+ "rooms": {
+  "R1": {
+   "name": "Recovery Room B-07",
+   "rect": [
+    0.0,
+    0.0,
+    5.6,
+    4.8
+   ],
+   "h": 2.8,
+   "visible": [
+    "R2",
+    "R3"
+   ]
+  },
+  "R2": {
+   "name": "Examination Room",
+   "rect": [
+    5.8,
+    0.0,
+    11.4,
+    4.8
+   ],
+   "h": 2.8,
+   "visible": [
+    "R1",
+    "R3"
+   ]
+  },
+  "R3": {
+   "name": "Reception",
+   "rect": [
+    0.0,
+    5.0,
+    15.6,
+    13.8
+   ],
+   "h": 3.0,
+   "visible": [
+    "R1",
+    "R2",
+    "R4",
+    "R7"
+   ]
+  },
+  "R4": {
+   "name": "Maintenance Corridor",
+   "rect": [
+    15.8,
+    5.4,
+    31.6,
+    7.4
+   ],
+   "h": 2.6,
+   "visible": [
+    "R3",
+    "R5",
+    "R6"
+   ]
+  },
+  "R5": {
+   "name": "Security Office",
+   "rect": [
+    16.2,
+    0.4,
+    22.4,
+    5.2
+   ],
+   "h": 2.7,
+   "visible": [
+    "R4"
+   ]
+  },
+  "R6": {
+   "name": "Emergency Generator Room",
+   "rect": [
+    22.6,
+    -0.6,
+    31.6,
+    5.2
+   ],
+   "h": 3.4,
+   "visible": [
+    "R4"
+   ]
+  },
+  "R7": {
+   "name": "Quarantine Chamber",
+   "rect": [
+    15.8,
+    7.6,
+    27.6,
+    15.6
+   ],
+   "h": 3.0,
+   "visible": [
+    "R3",
+    "R8"
+   ]
+  },
+  "R8": {
+   "name": "Emergency Stairwell",
+   "rect": [
+    27.8,
+    8.0,
+    32.4,
+    15.6
+   ],
+   "h": 7.2,
+   "visible": [
+    "R7"
+   ]
+  }
+ },
+ "doors": [
+  {
+   "id": "D1_b07_reception",
+   "rooms": [
+    "R1",
+    "R3"
+   ],
+   "pos": [
+    2.2,
+    4.9
+   ],
+   "wall": "x",
+   "width": 1.0,
+   "kind": "standard",
+   "lock": "jammed",
+   "open_deg": 0,
+   "swing": 1
+  },
+  {
+   "id": "D2_b07_exam",
+   "rooms": [
+    "R1",
+    "R2"
+   ],
+   "pos": [
+    5.7,
+    3.7
+   ],
+   "wall": "y",
+   "width": 0.95,
+   "kind": "standard",
+   "lock": "none",
+   "open_deg": 28,
+   "swing": -1
+  },
+  {
+   "id": "D3_exam_reception",
+   "rooms": [
+    "R2",
+    "R3"
+   ],
+   "pos": [
+    9.2,
+    4.9
+   ],
+   "wall": "x",
+   "width": 1.0,
+   "kind": "standard",
+   "lock": "none",
+   "open_deg": 0,
+   "swing": 1
+  },
+  {
+   "id": "D4_reception_maint",
+   "rooms": [
+    "R3",
+    "R4"
+   ],
+   "pos": [
+    15.7,
+    6.4
+   ],
+   "wall": "y",
+   "width": 1.0,
+   "kind": "metal",
+   "lock": "none",
+   "open_deg": 0,
+   "swing": 1
+  },
+  {
+   "id": "D5_reception_quarantine",
+   "rooms": [
+    "R3",
+    "R7"
+   ],
+   "pos": [
+    15.7,
+    11.6
+   ],
+   "wall": "y",
+   "width": 1.2,
+   "kind": "quarantine",
+   "lock": "power",
+   "open_deg": 0,
+   "swing": 1
+  },
+  {
+   "id": "D6_maint_security",
+   "rooms": [
+    "R4",
+    "R5"
+   ],
+   "pos": [
+    18.0,
+    5.3
+   ],
+   "wall": "x",
+   "width": 0.95,
+   "kind": "standard",
+   "lock": "none",
+   "open_deg": 0,
+   "swing": -1
+  },
+  {
+   "id": "D7_maint_generator",
+   "rooms": [
+    "R4",
+    "R6"
+   ],
+   "pos": [
+    27.0,
+    5.3
+   ],
+   "wall": "x",
+   "width": 1.1,
+   "kind": "metal",
+   "lock": "card",
+   "open_deg": 0,
+   "swing": -1
+  },
+  {
+   "id": "D8_quarantine_exit",
+   "rooms": [
+    "R7",
+    "R8"
+   ],
+   "pos": [
+    27.7,
+    14.0
+   ],
+   "wall": "y",
+   "width": 1.1,
+   "kind": "heavy",
+   "lock": "exit",
+   "open_deg": 0,
+   "swing": 1
+  },
+  {
+   "id": "D9_surface",
+   "rooms": [
+    "R8",
+    null
+   ],
+   "pos": [
+    28.6,
+    15.7
+   ],
+   "wall": "x",
+   "width": 1.1,
+   "base_z": 3.6,
+   "kind": "heavy",
+   "lock": "surface",
+   "open_deg": 0,
+   "swing": 1
+  }
+ ],
+ "props": [
+  {
+   "model": "old_bed_frame",
+   "src": "polyhaven",
+   "pos": [
+    1.75,
+    2.55,
+    0.0
+   ],
+   "h": 90,
+   "scale": 1.0,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "hospital_mattress",
+   "src": "custom",
+   "pos": [
+    1.75,
+    2.55,
+    0.52
+   ],
+   "h": 90,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "iv_stand",
+   "src": "custom",
+   "pos": [
+    0.55,
+    3.55,
+    0.0
+   ],
+   "h": 0,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "patient_monitor",
+   "src": "custom",
+   "pos": [
+    0.45,
+    1.45,
+    0.0
+   ],
+   "h": 30,
+   "scale": 1.0,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "bed_tray",
+   "src": "custom",
+   "pos": [
+    1.55,
+    3.55,
+    0.0
+   ],
+   "h": 0,
+   "scale": 1.0,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "portable_cassette_player",
+   "src": "polyhaven",
+   "pos": [
+    1.55,
+    3.55,
+    0.79
+   ],
+   "h": 160,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "clipboard",
+   "src": "polyhaven",
+   "pos": [
+    2.95,
+    2.25,
+    0.62
+   ],
+   "h": 80,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "drawer_cabinet",
+   "src": "polyhaven",
+   "pos": [
+    4.85,
+    0.3,
+    0.0
+   ],
+   "h": 180,
+   "scale": 1.0,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "wheelchair_01",
+   "src": "polyhaven",
+   "pos": [
+    4.75,
+    1.55,
+    0.0
+   ],
+   "h": 250,
+   "scale": 1.0,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "trashbag",
+   "src": "polyhaven",
+   "pos": [
+    0.45,
+    0.45,
+    0.0
+   ],
+   "h": 0,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "wall_clock",
+   "src": "polyhaven",
+   "pos": [
+    2.8,
+    0.12,
+    2.15
+   ],
+   "h": 0,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "medical_box",
+   "src": "polyhaven",
+   "pos": [
+    4.85,
+    0.3,
+    0.0
+   ],
+   "h": 20,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false,
+   "on_top_of": "drawer_cabinet"
+  },
+  {
+   "model": "tally_marks",
+   "src": "custom",
+   "pos": [
+    2.72,
+    3.07,
+    0.47
+   ],
+   "h": 0,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "chair_simple",
+   "src": "custom",
+   "pos": [
+    3.7,
+    1.0,
+    0.0
+   ],
+   "h": 140,
+   "scale": 1.0,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "exam_table",
+   "src": "custom",
+   "pos": [
+    8.6,
+    2.2,
+    0.0
+   ],
+   "h": 0,
+   "scale": 1.0,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "drawer_cabinet",
+   "src": "polyhaven",
+   "pos": [
+    10.7,
+    0.3,
+    0.0
+   ],
+   "h": 180,
+   "scale": 1.0,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "metal_office_desk",
+   "src": "polyhaven",
+   "pos": [
+    7.7,
+    4.3,
+    0.0
+   ],
+   "h": 180,
+   "scale": 0.85,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "binder_notebook",
+   "src": "polyhaven",
+   "pos": [
+    7.3,
+    4.2,
+    0.79
+   ],
+   "h": 15,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "steel_frame_shelves_02",
+   "src": "polyhaven",
+   "pos": [
+    11.1,
+    3.3,
+    0.0
+   ],
+   "h": 90,
+   "scale": 1.0,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "medical_box",
+   "src": "polyhaven",
+   "pos": [
+    11.1,
+    3.15,
+    1.02
+   ],
+   "h": 80,
+   "scale": 0.8,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "medical_tape",
+   "src": "polyhaven",
+   "pos": [
+    11.1,
+    3.55,
+    1.02
+   ],
+   "h": 0,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "metal_stool_01",
+   "src": "polyhaven",
+   "pos": [
+    9.5,
+    2.5,
+    0.0
+   ],
+   "h": 0,
+   "scale": 1.0,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "xray_lightbox",
+   "src": "custom",
+   "pos": [
+    8.6,
+    0.12,
+    1.55
+   ],
+   "h": 0,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "sink",
+   "src": "custom",
+   "pos": [
+    6.2,
+    0.45,
+    0.0
+   ],
+   "h": 180,
+   "scale": 1.0,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "desk_lamp_arm_01",
+   "src": "polyhaven",
+   "pos": [
+    8.2,
+    4.45,
+    0.79
+   ],
+   "h": 200,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "industrial_microscope",
+   "src": "polyhaven",
+   "pos": [
+    6.85,
+    4.4,
+    0.79
+   ],
+   "h": 160,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "korean_fire_extinguisher_01",
+   "src": "polyhaven",
+   "pos": [
+    11.15,
+    4.55,
+    0.0
+   ],
+   "h": 0,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "vintage_flashlight",
+   "src": "polyhaven",
+   "pos": [
+    10.7,
+    0.45,
+    0.62
+   ],
+   "h": 70,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": true
+  },
+  {
+   "model": "bandage",
+   "src": "custom",
+   "pos": [
+    11.1,
+    3.42,
+    1.02
+   ],
+   "h": 0,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "reception_desk",
+   "src": "custom",
+   "pos": [
+    7.6,
+    10.4,
+    0.0
+   ],
+   "h": 0,
+   "scale": 1.0,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "classic_laptop",
+   "src": "polyhaven",
+   "pos": [
+    7.2,
+    10.75,
+    1.05
+   ],
+   "h": 190,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "office_notepads",
+   "src": "polyhaven",
+   "pos": [
+    8.4,
+    10.7,
+    1.05
+   ],
+   "h": 0,
+   "scale": 0.45,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "SchoolChair_01",
+   "src": "polyhaven",
+   "pos": [
+    1.2,
+    7.0,
+    0.0
+   ],
+   "h": 0,
+   "scale": 1.0,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "SchoolChair_01",
+   "src": "polyhaven",
+   "pos": [
+    1.9,
+    7.0,
+    0.0
+   ],
+   "h": 0,
+   "scale": 1.0,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "SchoolChair_01",
+   "src": "polyhaven",
+   "pos": [
+    2.6,
+    7.05,
+    0.0
+   ],
+   "h": -8,
+   "scale": 1.0,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "SchoolChair_01",
+   "src": "polyhaven",
+   "pos": [
+    1.2,
+    9.2,
+    0.0
+   ],
+   "h": 180,
+   "scale": 1.0,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "SchoolChair_01",
+   "src": "polyhaven",
+   "pos": [
+    2.0,
+    9.4,
+    0.0
+   ],
+   "h": 160,
+   "scale": 1.0,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "SchoolChair_01",
+   "src": "polyhaven",
+   "pos": [
+    2.8,
+    9.2,
+    0.0
+   ],
+   "h": 185,
+   "scale": 1.0,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "plastic_monobloc_chair_01",
+   "src": "polyhaven",
+   "pos": [
+    4.3,
+    8.4,
+    0.0
+   ],
+   "h": 75,
+   "scale": 1.0,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "battery",
+   "src": "custom",
+   "pos": [
+    4.3,
+    8.4,
+    0.0
+   ],
+   "h": 30,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false,
+   "on_top_of": "plastic_monobloc_chair_01"
+  },
+  {
+   "model": "vintage_crutches_01",
+   "src": "polyhaven",
+   "pos": [
+    0.25,
+    8.2,
+    0.0
+   ],
+   "h": 90,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "coat_stand",
+   "src": "custom",
+   "pos": [
+    0.5,
+    13.3,
+    0.0
+   ],
+   "h": 0,
+   "scale": 1.0,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "raincoat",
+   "src": "custom",
+   "pos": [
+    0.5,
+    13.3,
+    1.55
+   ],
+   "h": 0,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "Television_01",
+   "src": "polyhaven",
+   "pos": [
+    7.6,
+    13.62,
+    2.15
+   ],
+   "h": 180,
+   "scale": 1.3,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "notice_board",
+   "src": "custom",
+   "pos": [
+    12.0,
+    13.75,
+    1.5
+   ],
+   "h": 180,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "elevator_doors",
+   "src": "custom",
+   "pos": [
+    4.4,
+    13.75,
+    0.0
+   ],
+   "h": 180,
+   "scale": 1.0,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "sign_calder",
+   "src": "custom",
+   "pos": [
+    9.6,
+    13.75,
+    2.15
+   ],
+   "h": 180,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "debris_pile",
+   "src": "custom",
+   "pos": [
+    2.2,
+    5.95,
+    0.0
+   ],
+   "h": 0,
+   "scale": 1.0,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "fallen_beam",
+   "src": "custom",
+   "pos": [
+    2.6,
+    6.2,
+    0.55
+   ],
+   "h": 25,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "ceiling_tile",
+   "src": "custom",
+   "pos": [
+    3.6,
+    6.6,
+    0.02
+   ],
+   "h": 30,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "ceiling_tile",
+   "src": "custom",
+   "pos": [
+    1.1,
+    6.9,
+    0.03
+   ],
+   "h": 75,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "handprints",
+   "src": "custom",
+   "pos": [
+    2.2,
+    5.01,
+    1.1
+   ],
+   "h": 0,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "WetFloorSign_01",
+   "src": "polyhaven",
+   "pos": [
+    11.5,
+    7.4,
+    0.0
+   ],
+   "h": 30,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "trashbag",
+   "src": "polyhaven",
+   "pos": [
+    14.8,
+    13.1,
+    0.0
+   ],
+   "h": 0,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "cardboard_box_01",
+   "src": "polyhaven",
+   "pos": [
+    13.9,
+    5.4,
+    0.0
+   ],
+   "h": 10,
+   "scale": 1.0,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "cardboard_box_01",
+   "src": "polyhaven",
+   "pos": [
+    13.4,
+    5.35,
+    0.0
+   ],
+   "h": 40,
+   "scale": 0.8,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "wheelchair_01",
+   "src": "polyhaven",
+   "pos": [
+    12.6,
+    6.4,
+    0.0
+   ],
+   "h": 120,
+   "scale": 1.0,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "fire_alarm",
+   "src": "polyhaven",
+   "pos": [
+    15.5,
+    8.8,
+    1.45
+   ],
+   "h": 90,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "security_camera_01",
+   "src": "polyhaven",
+   "pos": [
+    15.45,
+    13.5,
+    2.7
+   ],
+   "h": 135,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "maglock",
+   "src": "custom",
+   "pos": [
+    15.58,
+    12.3,
+    2.15
+   ],
+   "h": 90,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "standing_picture_frame_01",
+   "src": "polyhaven",
+   "pos": [
+    8.6,
+    10.55,
+    1.05
+   ],
+   "h": 200,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "paper_sheet",
+   "src": "custom",
+   "pos": [
+    5.2,
+    8.6,
+    0.01
+   ],
+   "h": 20,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "paper_sheet",
+   "src": "custom",
+   "pos": [
+    10.5,
+    9.1,
+    0.01
+   ],
+   "h": 70,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "blood_trail",
+   "src": "custom",
+   "pos": [
+    13.5,
+    11.8,
+    0.006
+   ],
+   "h": 0,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "cable_tray",
+   "src": "custom",
+   "pos": [
+    23.7,
+    7.15,
+    2.25
+   ],
+   "h": 0,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "steam_pipe",
+   "src": "custom",
+   "pos": [
+    23.7,
+    5.62,
+    0.0
+   ],
+   "h": 0,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "modular_industrial_pipes_01",
+   "src": "polyhaven",
+   "pos": [
+    20.0,
+    7.1,
+    0.6
+   ],
+   "h": 90,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "plastic_crate_01",
+   "src": "polyhaven",
+   "pos": [
+    21.2,
+    7.0,
+    0.0
+   ],
+   "h": 15,
+   "scale": 1.0,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "plastic_crate_01",
+   "src": "polyhaven",
+   "pos": [
+    21.3,
+    7.05,
+    0.36
+   ],
+   "h": 40,
+   "scale": 1.0,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "metal_jerrycan",
+   "src": "polyhaven",
+   "pos": [
+    25.6,
+    7.1,
+    0.0
+   ],
+   "h": 80,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "hand_truck",
+   "src": "polyhaven",
+   "pos": [
+    30.9,
+    7.0,
+    0.0
+   ],
+   "h": 200,
+   "scale": 1.0,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "utility_box_01",
+   "src": "polyhaven",
+   "pos": [
+    29.4,
+    7.36,
+    1.3
+   ],
+   "h": 180,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "puddle",
+   "src": "custom",
+   "pos": [
+    19.3,
+    6.3,
+    0.004
+   ],
+   "h": 0,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "puddle",
+   "src": "custom",
+   "pos": [
+    26.4,
+    6.6,
+    0.004
+   ],
+   "h": 60,
+   "scale": 1.3,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "card_reader",
+   "src": "custom",
+   "pos": [
+    26.25,
+    5.42,
+    1.25
+   ],
+   "h": 0,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "mousetrap",
+   "src": "polyhaven",
+   "pos": [
+    17.0,
+    7.2,
+    0.0
+   ],
+   "h": 30,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "metal_office_desk",
+   "src": "polyhaven",
+   "pos": [
+    18.6,
+    1.6,
+    0.0
+   ],
+   "h": 0,
+   "scale": 1.0,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "metal_office_desk",
+   "src": "polyhaven",
+   "pos": [
+    20.8,
+    1.6,
+    0.0
+   ],
+   "h": 0,
+   "scale": 1.0,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "cctv_bank",
+   "src": "custom",
+   "pos": [
+    19.7,
+    0.55,
+    0.0
+   ],
+   "h": 0,
+   "scale": 1.0,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "lockers",
+   "src": "custom",
+   "pos": [
+    22.15,
+    3.6,
+    0.0
+   ],
+   "h": 90,
+   "scale": 1.0,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "moth_drawing",
+   "src": "custom",
+   "pos": [
+    21.86,
+    3.2,
+    1.35
+   ],
+   "h": 90,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": true
+  },
+  {
+   "model": "cot",
+   "src": "custom",
+   "pos": [
+    17.1,
+    3.9,
+    0.0
+   ],
+   "h": 0,
+   "scale": 1.0,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "portable_cassette_player",
+   "src": "polyhaven",
+   "pos": [
+    17.0,
+    3.7,
+    0.42
+   ],
+   "h": 30,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "keycard",
+   "src": "custom",
+   "pos": [
+    20.5,
+    1.75,
+    0.765
+   ],
+   "h": 20,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "classic_laptop",
+   "src": "polyhaven",
+   "pos": [
+    18.4,
+    1.7,
+    0.76
+   ],
+   "h": 10,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "binder_notebook",
+   "src": "polyhaven",
+   "pos": [
+    21.2,
+    1.5,
+    0.76
+   ],
+   "h": -20,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "diagram_poster",
+   "src": "custom",
+   "pos": [
+    16.22,
+    2.2,
+    1.5
+   ],
+   "h": -90,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "steel_frame_shelves_02",
+   "src": "polyhaven",
+   "pos": [
+    21.9,
+    0.85,
+    0.0
+   ],
+   "h": 0,
+   "scale": 1.0,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "security_camera_01",
+   "src": "polyhaven",
+   "pos": [
+    16.4,
+    5.0,
+    2.55
+   ],
+   "h": -45,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "korean_fire_extinguisher_01",
+   "src": "polyhaven",
+   "pos": [
+    22.2,
+    5.0,
+    0.0
+   ],
+   "h": 0,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "blood_trail",
+   "src": "custom",
+   "pos": [
+    17.8,
+    4.4,
+    0.006
+   ],
+   "h": 30,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "chair_simple",
+   "src": "custom",
+   "pos": [
+    18.6,
+    2.4,
+    0.0
+   ],
+   "h": 170,
+   "scale": 1.0,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "generator",
+   "src": "custom",
+   "pos": [
+    27.6,
+    1.6,
+    0.0
+   ],
+   "h": 0,
+   "scale": 1.0,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "breaker_panel",
+   "src": "custom",
+   "pos": [
+    23.0,
+    2.6,
+    1.0
+   ],
+   "h": -90,
+   "scale": 1.0,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "fuel_tank",
+   "src": "custom",
+   "pos": [
+    30.8,
+    0.2,
+    0.0
+   ],
+   "h": 0,
+   "scale": 1.0,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "metal_tool_chest",
+   "src": "polyhaven",
+   "pos": [
+    24.3,
+    -0.15,
+    0.0
+   ],
+   "h": 0,
+   "scale": 1.0,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "portable_generator",
+   "src": "polyhaven",
+   "pos": [
+    30.6,
+    4.0,
+    0.0
+   ],
+   "h": 200,
+   "scale": 1.0,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "metal_jerrycan",
+   "src": "polyhaven",
+   "pos": [
+    29.6,
+    -0.2,
+    0.0
+   ],
+   "h": 10,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "metal_jerrycan",
+   "src": "polyhaven",
+   "pos": [
+    29.9,
+    -0.25,
+    0.0
+   ],
+   "h": -15,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "power_box_01",
+   "src": "polyhaven",
+   "pos": [
+    31.5,
+    2.5,
+    1.4
+   ],
+   "h": 90,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "cable_tray",
+   "src": "custom",
+   "pos": [
+    27.0,
+    5.0,
+    3.0
+   ],
+   "h": 0,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "decon_shower",
+   "src": "custom",
+   "pos": [
+    18.6,
+    11.6,
+    0.0
+   ],
+   "h": 0,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "strip_curtain",
+   "src": "custom",
+   "pos": [
+    20.2,
+    11.6,
+    0.0
+   ],
+   "h": 90,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "strip_curtain",
+   "src": "custom",
+   "pos": [
+    24.4,
+    11.6,
+    0.0
+   ],
+   "h": 90,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "gurney",
+   "src": "custom",
+   "pos": [
+    22.8,
+    8.6,
+    0.0
+   ],
+   "h": 0,
+   "scale": 1.0,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "gurney",
+   "src": "custom",
+   "pos": [
+    25.6,
+    15.0,
+    0.0
+   ],
+   "h": 90,
+   "scale": 1.0,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "biohazard_bin",
+   "src": "custom",
+   "pos": [
+    16.3,
+    8.1,
+    0.0
+   ],
+   "h": 0,
+   "scale": 1.0,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "biohazard_bin",
+   "src": "custom",
+   "pos": [
+    27.1,
+    8.1,
+    0.0
+   ],
+   "h": 0,
+   "scale": 1.0,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "biohazard_bin",
+   "src": "custom",
+   "pos": [
+    19.0,
+    15.1,
+    0.0
+   ],
+   "h": 0,
+   "scale": 1.0,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "old_gas_mask",
+   "src": "polyhaven",
+   "pos": [
+    23.3,
+    12.6,
+    0.0
+   ],
+   "h": 40,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "medical_box",
+   "src": "polyhaven",
+   "pos": [
+    22.6,
+    8.5,
+    0.86
+   ],
+   "h": 0,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "exit_sign",
+   "src": "custom",
+   "pos": [
+    27.58,
+    14.0,
+    2.45
+   ],
+   "h": 90,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "card_reader",
+   "src": "custom",
+   "pos": [
+    27.58,
+    13.25,
+    1.25
+   ],
+   "h": 90,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "steel_frame_shelves_02",
+   "src": "polyhaven",
+   "pos": [
+    16.15,
+    14.6,
+    0.0
+   ],
+   "h": -90,
+   "scale": 1.0,
+   "solid": true,
+   "hidden": false
+  },
+  {
+   "model": "rubber_duck_toy",
+   "src": "polyhaven",
+   "pos": [
+    16.15,
+    14.5,
+    1.02
+   ],
+   "h": 120,
+   "scale": 0.5,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "blood_trail",
+   "src": "custom",
+   "pos": [
+    19.5,
+    13.8,
+    0.006
+   ],
+   "h": 110,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "railing",
+   "src": "custom",
+   "pos": [
+    29.42,
+    14.0,
+    3.6
+   ],
+   "h": 0,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "exit_sign",
+   "src": "custom",
+   "pos": [
+    28.6,
+    15.58,
+    5.95
+   ],
+   "h": 180,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  },
+  {
+   "model": "korean_fire_extinguisher_01",
+   "src": "polyhaven",
+   "pos": [
+    32.2,
+    15.3,
+    0.0
+   ],
+   "h": 0,
+   "scale": 1.0,
+   "solid": false,
+   "hidden": false
+  }
+ ],
+ "lights": [
+  {
+   "id": "L_r1_emergency",
+   "room": "R1",
+   "pos": [
+    4.6,
+    4.6,
+    2.35
+   ],
+   "color": [
+    1.0,
+    0.16,
+    0.1
+   ],
+   "energy": 3.2,
+   "radius": 7.0,
+   "group": "battery",
+   "flicker": "pulse",
+   "fixture": "emergency_red"
+  },
+  {
+   "id": "L_r1_monitor",
+   "room": "R1",
+   "pos": [
+    0.6,
+    1.6,
+    1.25
+   ],
+   "color": [
+    0.35,
+    1.0,
+    0.6
+   ],
+   "energy": 0.35,
+   "radius": 2.2,
+   "group": "battery",
+   "flicker": "buzz",
+   "fixture": null
+  },
+  {
+   "id": "L_r2_fluor",
+   "room": "R2",
+   "pos": [
+    8.6,
+    2.4,
+    2.72
+   ],
+   "color": [
+    0.85,
+    0.95,
+    1.0
+   ],
+   "energy": 4.0,
+   "radius": 8.0,
+   "group": "battery",
+   "flicker": "dying",
+   "fixture": "mounted_fluorescent_lights"
+  },
+  {
+   "id": "L_r3_emerg_w",
+   "room": "R3",
+   "pos": [
+    0.25,
+    10.4,
+    2.6
+   ],
+   "color": [
+    1.0,
+    0.55,
+    0.22
+   ],
+   "energy": 1.6,
+   "radius": 7.5,
+   "group": "battery",
+   "flicker": "none",
+   "fixture": "emergency_amber"
+  },
+  {
+   "id": "L_r3_emerg_e",
+   "room": "R3",
+   "pos": [
+    15.35,
+    9.0,
+    2.6
+   ],
+   "color": [
+    1.0,
+    0.55,
+    0.22
+   ],
+   "energy": 1.4,
+   "radius": 7.0,
+   "group": "battery",
+   "flicker": "none",
+   "fixture": "emergency_amber"
+  },
+  {
+   "id": "L_r3_fluor_a",
+   "room": "R3",
+   "pos": [
+    4.0,
+    9.4,
+    2.95
+   ],
+   "color": [
+    0.85,
+    0.95,
+    1.0
+   ],
+   "energy": 3.5,
+   "radius": 8.0,
+   "group": "mains",
+   "flicker": "buzz",
+   "fixture": "mounted_fluorescent_lights"
+  },
+  {
+   "id": "L_r3_fluor_b",
+   "room": "R3",
+   "pos": [
+    11.2,
+    9.4,
+    2.95
+   ],
+   "color": [
+    0.85,
+    0.95,
+    1.0
+   ],
+   "energy": 3.0,
+   "radius": 8.0,
+   "group": "mains",
+   "flicker": "dying",
+   "fixture": "mounted_fluorescent_lights"
+  },
+  {
+   "id": "L_r4_bulb_a",
+   "room": "R4",
+   "pos": [
+    17.6,
+    6.4,
+    2.35
+   ],
+   "color": [
+    1.0,
+    0.78,
+    0.5
+   ],
+   "energy": 1.1,
+   "radius": 5.5,
+   "group": "battery",
+   "flicker": "buzz",
+   "fixture": "industrial_caged_sconce"
+  },
+  {
+   "id": "L_r4_bulb_b",
+   "room": "R4",
+   "pos": [
+    24.5,
+    6.4,
+    2.35
+   ],
+   "color": [
+    1.0,
+    0.78,
+    0.5
+   ],
+   "energy": 1.6,
+   "radius": 6.5,
+   "group": "mains",
+   "flicker": "buzz",
+   "fixture": "industrial_caged_sconce"
+  },
+  {
+   "id": "L_r4_bulb_c",
+   "room": "R4",
+   "pos": [
+    30.4,
+    6.4,
+    2.35
+   ],
+   "color": [
+    1.0,
+    0.78,
+    0.5
+   ],
+   "energy": 1.4,
+   "radius": 6.0,
+   "group": "mains",
+   "flicker": "none",
+   "fixture": "industrial_caged_sconce"
+  },
+  {
+   "id": "L_r5_emerg",
+   "room": "R5",
+   "pos": [
+    19.3,
+    5.0,
+    2.45
+   ],
+   "color": [
+    1.0,
+    0.55,
+    0.22
+   ],
+   "energy": 1.2,
+   "radius": 6.0,
+   "group": "battery",
+   "flicker": "none",
+   "fixture": "emergency_amber"
+  },
+  {
+   "id": "L_r5_desk",
+   "room": "R5",
+   "pos": [
+    20.9,
+    1.4,
+    1.2
+   ],
+   "color": [
+    1.0,
+    0.85,
+    0.6
+   ],
+   "energy": 0.9,
+   "radius": 4.0,
+   "group": "mains",
+   "flicker": "none",
+   "fixture": null
+  },
+  {
+   "id": "L_r6_reader",
+   "room": "R6",
+   "pos": [
+    26.25,
+    5.55,
+    1.3
+   ],
+   "color": [
+    1.0,
+    0.6,
+    0.1
+   ],
+   "energy": 0.25,
+   "radius": 1.6,
+   "group": "battery",
+   "flicker": "none",
+   "fixture": null
+  },
+  {
+   "id": "L_r6_work_a",
+   "room": "R6",
+   "pos": [
+    25.0,
+    2.3,
+    3.2
+   ],
+   "color": [
+    1.0,
+    0.88,
+    0.7
+   ],
+   "energy": 3.5,
+   "radius": 9.0,
+   "group": "mains",
+   "flicker": "none",
+   "fixture": "caged_hanging_light"
+  },
+  {
+   "id": "L_r6_work_b",
+   "room": "R6",
+   "pos": [
+    29.8,
+    2.3,
+    3.2
+   ],
+   "color": [
+    1.0,
+    0.88,
+    0.7
+   ],
+   "energy": 3.0,
+   "radius": 9.0,
+   "group": "mains",
+   "flicker": "buzz",
+   "fixture": "caged_hanging_light"
+  },
+  {
+   "id": "L_r7_fluor_a",
+   "room": "R7",
+   "pos": [
+    18.2,
+    11.6,
+    2.95
+   ],
+   "color": [
+    0.75,
+    1.0,
+    0.85
+   ],
+   "energy": 3.2,
+   "radius": 8.0,
+   "group": "mains",
+   "flicker": "heartbeat",
+   "fixture": "mounted_fluorescent_lights"
+  },
+  {
+   "id": "L_r7_fluor_b",
+   "room": "R7",
+   "pos": [
+    22.0,
+    11.6,
+    2.95
+   ],
+   "color": [
+    0.75,
+    1.0,
+    0.85
+   ],
+   "energy": 3.0,
+   "radius": 8.0,
+   "group": "mains",
+   "flicker": "heartbeat",
+   "fixture": "mounted_fluorescent_lights"
+  },
+  {
+   "id": "L_r7_fluor_c",
+   "room": "R7",
+   "pos": [
+    25.8,
+    11.6,
+    2.95
+   ],
+   "color": [
+    0.75,
+    1.0,
+    0.85
+   ],
+   "energy": 2.6,
+   "radius": 8.0,
+   "group": "mains",
+   "flicker": "dying",
+   "fixture": "mounted_fluorescent_lights"
+  },
+  {
+   "id": "L_r7_exit",
+   "room": "R7",
+   "pos": [
+    27.3,
+    14.0,
+    2.45
+   ],
+   "color": [
+    0.2,
+    1.0,
+    0.35
+   ],
+   "energy": 0.7,
+   "radius": 4.0,
+   "group": "battery",
+   "flicker": "none",
+   "fixture": null
+  },
+  {
+   "id": "L_r8_low",
+   "room": "R8",
+   "pos": [
+    30.0,
+    15.3,
+    2.6
+   ],
+   "color": [
+    0.25,
+    1.0,
+    0.4
+   ],
+   "energy": 1.3,
+   "radius": 7.0,
+   "group": "battery",
+   "flicker": "none",
+   "fixture": "emergency_green"
+  },
+  {
+   "id": "L_r8_mid",
+   "room": "R8",
+   "pos": [
+    30.2,
+    8.25,
+    4.3
+   ],
+   "color": [
+    0.25,
+    1.0,
+    0.4
+   ],
+   "energy": 1.2,
+   "radius": 7.0,
+   "group": "battery",
+   "flicker": "buzz",
+   "fixture": "emergency_green"
+  },
+  {
+   "id": "L_r8_top",
+   "room": "R8",
+   "pos": [
+    28.6,
+    15.35,
+    6.3
+   ],
+   "color": [
+    0.25,
+    1.0,
+    0.4
+   ],
+   "energy": 1.0,
+   "radius": 6.0,
+   "group": "battery",
+   "flicker": "none",
+   "fixture": "emergency_green"
+  }
+ ],
+ "colliders": [
+  {
+   "min": [
+    -0.1,
+    -0.1,
+    -0.4
+   ],
+   "max": [
+    5.7,
+    4.9,
+    0.0
+   ],
+   "tag": "floor"
+  },
+  {
+   "min": [
+    -0.1,
+    -0.1,
+    2.8
+   ],
+   "max": [
+    5.7,
+    4.9,
+    3.1
+   ],
+   "tag": "ceiling"
+  },
+  {
+   "min": [
+    -0.1,
+    4.8,
+    0.0
+   ],
+   "max": [
+    1.7,
+    4.9,
+    2.8
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    1.7,
+    4.8,
+    2.12
+   ],
+   "max": [
+    2.7,
+    4.9,
+    2.8
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    2.7,
+    4.8,
+    0.0
+   ],
+   "max": [
+    5.7,
+    4.9,
+    2.8
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    -0.1,
+    -0.1,
+    0.0
+   ],
+   "max": [
+    5.7,
+    0.0,
+    2.8
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    5.6,
+    -0.1,
+    0.0
+   ],
+   "max": [
+    5.7,
+    3.225,
+    2.8
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    5.6,
+    3.225,
+    2.12
+   ],
+   "max": [
+    5.7,
+    4.175,
+    2.8
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    5.6,
+    4.175,
+    0.0
+   ],
+   "max": [
+    5.7,
+    4.9,
+    2.8
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    -0.1,
+    -0.1,
+    0.0
+   ],
+   "max": [
+    0.0,
+    4.9,
+    2.8
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    5.7,
+    -0.1,
+    -0.4
+   ],
+   "max": [
+    11.5,
+    4.9,
+    0.0
+   ],
+   "tag": "floor"
+  },
+  {
+   "min": [
+    5.7,
+    -0.1,
+    2.8
+   ],
+   "max": [
+    11.5,
+    4.9,
+    3.1
+   ],
+   "tag": "ceiling"
+  },
+  {
+   "min": [
+    5.7,
+    4.8,
+    0.0
+   ],
+   "max": [
+    8.7,
+    4.9,
+    2.8
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    8.7,
+    4.8,
+    2.12
+   ],
+   "max": [
+    9.7,
+    4.9,
+    2.8
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    9.7,
+    4.8,
+    0.0
+   ],
+   "max": [
+    11.5,
+    4.9,
+    2.8
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    5.7,
+    -0.1,
+    0.0
+   ],
+   "max": [
+    11.5,
+    0.0,
+    2.8
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    11.4,
+    -0.1,
+    0.0
+   ],
+   "max": [
+    11.5,
+    4.9,
+    2.8
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    5.7,
+    -0.1,
+    0.0
+   ],
+   "max": [
+    5.8,
+    3.225,
+    2.8
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    5.7,
+    3.225,
+    2.12
+   ],
+   "max": [
+    5.8,
+    4.175,
+    2.8
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    5.7,
+    4.175,
+    0.0
+   ],
+   "max": [
+    5.8,
+    4.9,
+    2.8
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    -0.1,
+    4.9,
+    -0.4
+   ],
+   "max": [
+    15.7,
+    13.9,
+    0.0
+   ],
+   "tag": "floor"
+  },
+  {
+   "min": [
+    -0.1,
+    4.9,
+    3.0
+   ],
+   "max": [
+    15.7,
+    13.9,
+    3.3
+   ],
+   "tag": "ceiling"
+  },
+  {
+   "min": [
+    -0.1,
+    13.8,
+    0.0
+   ],
+   "max": [
+    15.7,
+    13.9,
+    3.0
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    -0.1,
+    4.9,
+    0.0
+   ],
+   "max": [
+    1.7,
+    5.0,
+    3.0
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    1.7,
+    4.9,
+    2.12
+   ],
+   "max": [
+    2.7,
+    5.0,
+    3.0
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    2.7,
+    4.9,
+    0.0
+   ],
+   "max": [
+    8.7,
+    5.0,
+    3.0
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    8.7,
+    4.9,
+    2.12
+   ],
+   "max": [
+    9.7,
+    5.0,
+    3.0
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    9.7,
+    4.9,
+    0.0
+   ],
+   "max": [
+    15.7,
+    5.0,
+    3.0
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    15.6,
+    4.9,
+    0.0
+   ],
+   "max": [
+    15.7,
+    5.9,
+    3.0
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    15.6,
+    5.9,
+    2.12
+   ],
+   "max": [
+    15.7,
+    6.9,
+    3.0
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    15.6,
+    6.9,
+    0.0
+   ],
+   "max": [
+    15.7,
+    11.0,
+    3.0
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    15.6,
+    11.0,
+    2.12
+   ],
+   "max": [
+    15.7,
+    12.2,
+    3.0
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    15.6,
+    12.2,
+    0.0
+   ],
+   "max": [
+    15.7,
+    13.9,
+    3.0
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    -0.1,
+    4.9,
+    0.0
+   ],
+   "max": [
+    0.0,
+    13.9,
+    3.0
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    15.7,
+    5.3,
+    -0.4
+   ],
+   "max": [
+    31.7,
+    7.5,
+    0.0
+   ],
+   "tag": "floor"
+  },
+  {
+   "min": [
+    15.7,
+    5.3,
+    2.6
+   ],
+   "max": [
+    31.7,
+    7.5,
+    2.9
+   ],
+   "tag": "ceiling"
+  },
+  {
+   "min": [
+    15.7,
+    7.4,
+    0.0
+   ],
+   "max": [
+    31.7,
+    7.5,
+    2.6
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    15.7,
+    5.3,
+    0.0
+   ],
+   "max": [
+    17.525,
+    5.4,
+    2.6
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    17.525,
+    5.3,
+    2.12
+   ],
+   "max": [
+    18.475,
+    5.4,
+    2.6
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    18.475,
+    5.3,
+    0.0
+   ],
+   "max": [
+    26.45,
+    5.4,
+    2.6
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    26.45,
+    5.3,
+    2.12
+   ],
+   "max": [
+    27.55,
+    5.4,
+    2.6
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    27.55,
+    5.3,
+    0.0
+   ],
+   "max": [
+    31.7,
+    5.4,
+    2.6
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    31.6,
+    5.3,
+    0.0
+   ],
+   "max": [
+    31.7,
+    7.5,
+    2.6
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    15.7,
+    5.3,
+    0.0
+   ],
+   "max": [
+    15.8,
+    5.9,
+    2.6
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    15.7,
+    5.9,
+    2.12
+   ],
+   "max": [
+    15.8,
+    6.9,
+    2.6
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    15.7,
+    6.9,
+    0.0
+   ],
+   "max": [
+    15.8,
+    7.5,
+    2.6
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    16.1,
+    0.3,
+    -0.4
+   ],
+   "max": [
+    22.5,
+    5.3,
+    0.0
+   ],
+   "tag": "floor"
+  },
+  {
+   "min": [
+    16.1,
+    0.3,
+    2.7
+   ],
+   "max": [
+    22.5,
+    5.3,
+    3.0
+   ],
+   "tag": "ceiling"
+  },
+  {
+   "min": [
+    16.1,
+    5.2,
+    0.0
+   ],
+   "max": [
+    17.525,
+    5.3,
+    2.7
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    17.525,
+    5.2,
+    2.12
+   ],
+   "max": [
+    18.475,
+    5.3,
+    2.7
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    18.475,
+    5.2,
+    0.0
+   ],
+   "max": [
+    22.5,
+    5.3,
+    2.7
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    16.1,
+    0.3,
+    0.0
+   ],
+   "max": [
+    22.5,
+    0.4,
+    2.7
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    22.4,
+    0.3,
+    0.0
+   ],
+   "max": [
+    22.5,
+    5.3,
+    2.7
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    16.1,
+    0.3,
+    0.0
+   ],
+   "max": [
+    16.2,
+    5.3,
+    2.7
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    22.5,
+    -0.7,
+    -0.4
+   ],
+   "max": [
+    31.7,
+    5.3,
+    0.0
+   ],
+   "tag": "floor"
+  },
+  {
+   "min": [
+    22.5,
+    -0.7,
+    3.4
+   ],
+   "max": [
+    31.7,
+    5.3,
+    3.7
+   ],
+   "tag": "ceiling"
+  },
+  {
+   "min": [
+    22.5,
+    5.2,
+    0.0
+   ],
+   "max": [
+    26.45,
+    5.3,
+    3.4
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    26.45,
+    5.2,
+    2.12
+   ],
+   "max": [
+    27.55,
+    5.3,
+    3.4
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    27.55,
+    5.2,
+    0.0
+   ],
+   "max": [
+    31.7,
+    5.3,
+    3.4
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    22.5,
+    -0.7,
+    0.0
+   ],
+   "max": [
+    31.7,
+    -0.6,
+    3.4
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    31.6,
+    -0.7,
+    0.0
+   ],
+   "max": [
+    31.7,
+    5.3,
+    3.4
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    22.5,
+    -0.7,
+    0.0
+   ],
+   "max": [
+    22.6,
+    5.3,
+    3.4
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    15.7,
+    7.5,
+    -0.4
+   ],
+   "max": [
+    27.7,
+    15.7,
+    0.0
+   ],
+   "tag": "floor"
+  },
+  {
+   "min": [
+    15.7,
+    7.5,
+    3.0
+   ],
+   "max": [
+    27.7,
+    15.7,
+    3.3
+   ],
+   "tag": "ceiling"
+  },
+  {
+   "min": [
+    15.7,
+    15.6,
+    0.0
+   ],
+   "max": [
+    27.7,
+    15.7,
+    3.0
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    15.7,
+    7.5,
+    0.0
+   ],
+   "max": [
+    27.7,
+    7.6,
+    3.0
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    27.6,
+    7.5,
+    0.0
+   ],
+   "max": [
+    27.7,
+    13.45,
+    3.0
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    27.6,
+    13.45,
+    2.12
+   ],
+   "max": [
+    27.7,
+    14.55,
+    3.0
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    27.6,
+    14.55,
+    0.0
+   ],
+   "max": [
+    27.7,
+    15.7,
+    3.0
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    15.7,
+    7.5,
+    0.0
+   ],
+   "max": [
+    15.8,
+    11.0,
+    3.0
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    15.7,
+    11.0,
+    2.12
+   ],
+   "max": [
+    15.8,
+    12.2,
+    3.0
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    15.7,
+    12.2,
+    0.0
+   ],
+   "max": [
+    15.8,
+    15.7,
+    3.0
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    27.7,
+    7.9,
+    -0.4
+   ],
+   "max": [
+    32.5,
+    15.7,
+    0.0
+   ],
+   "tag": "floor"
+  },
+  {
+   "min": [
+    27.7,
+    7.9,
+    7.2
+   ],
+   "max": [
+    32.5,
+    15.7,
+    7.5
+   ],
+   "tag": "ceiling"
+  },
+  {
+   "min": [
+    27.7,
+    15.6,
+    0.0
+   ],
+   "max": [
+    28.05,
+    15.7,
+    7.2
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    28.05,
+    15.6,
+    0.0
+   ],
+   "max": [
+    29.15,
+    15.7,
+    3.6
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    28.05,
+    15.6,
+    5.72
+   ],
+   "max": [
+    29.15,
+    15.7,
+    7.2
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    29.15,
+    15.6,
+    0.0
+   ],
+   "max": [
+    32.5,
+    15.7,
+    7.2
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    27.7,
+    7.9,
+    0.0
+   ],
+   "max": [
+    32.5,
+    8.0,
+    7.2
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    32.4,
+    7.9,
+    0.0
+   ],
+   "max": [
+    32.5,
+    15.7,
+    7.2
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    27.7,
+    7.9,
+    0.0
+   ],
+   "max": [
+    27.8,
+    13.45,
+    7.2
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    27.7,
+    13.45,
+    2.12
+   ],
+   "max": [
+    27.8,
+    14.55,
+    7.2
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    27.7,
+    14.55,
+    0.0
+   ],
+   "max": [
+    27.8,
+    15.7,
+    7.2
+   ],
+   "tag": "wall"
+  },
+  {
+   "center": [
+    31.7,
+    10.9189,
+    0.7738
+   ],
+   "half": [
+    0.7,
+    1.7143,
+    0.15
+   ],
+   "h": 0.0,
+   "p": -32.735,
+   "tag": "stair_ramp"
+  },
+  {
+   "center": [
+    28.5,
+    11.0811,
+    2.5738
+   ],
+   "half": [
+    0.7,
+    1.7143,
+    0.15
+   ],
+   "h": 0.0,
+   "p": 32.735,
+   "tag": "stair_ramp"
+  },
+  {
+   "min": [
+    27.8,
+    8.0,
+    0.0
+   ],
+   "max": [
+    32.4,
+    9.6,
+    1.8
+   ],
+   "tag": "stairs"
+  },
+  {
+   "min": [
+    29.2,
+    9.6,
+    0.0
+   ],
+   "max": [
+    31.0,
+    12.4,
+    4.7
+   ],
+   "tag": "wall"
+  },
+  {
+   "min": [
+    27.8,
+    12.4,
+    3.4
+   ],
+   "max": [
+    29.4,
+    15.6,
+    3.6
+   ],
+   "tag": "stairs"
+  },
+  {
+   "min": [
+    29.38,
+    12.4,
+    3.6
+   ],
+   "max": [
+    29.46,
+    15.6,
+    4.65
+   ],
+   "tag": "railing"
+  }
+ ],
+ "interactables": [
+  {
+   "id": "i_recorder",
+   "kind": "recorder",
+   "pos": [
+    1.55,
+    3.55,
+    0.85
+   ],
+   "radius": 1.6,
+   "prompt": "Play recorder"
+  },
+  {
+   "id": "i_chart",
+   "kind": "document",
+   "pos": [
+    2.95,
+    2.25,
+    0.65
+   ],
+   "radius": 1.9,
+   "prompt": "Read chart",
+   "doc": "patient_chart",
+   "bark": "d_chart"
+  },
+  {
+   "id": "i_tally",
+   "kind": "examine",
+   "pos": [
+    2.72,
+    3.05,
+    0.5
+   ],
+   "radius": 1.7,
+   "prompt": "Examine bed rail",
+   "bark": "d_counting",
+   "sub": "Someone was counting."
+  },
+  {
+   "id": "i_flashlight",
+   "kind": "pickup",
+   "pos": [
+    10.7,
+    0.6,
+    0.62
+   ],
+   "radius": 1.5,
+   "prompt": "Search drawer",
+   "item": "flashlight",
+   "bark": "d_please_work"
+  },
+  {
+   "id": "i_okafor_log",
+   "kind": "document",
+   "pos": [
+    7.3,
+    4.2,
+    0.82
+   ],
+   "radius": 1.6,
+   "prompt": "Read log",
+   "doc": "okafor_log"
+  },
+  {
+   "id": "i_bandage_r2",
+   "kind": "pickup",
+   "pos": [
+    11.1,
+    3.42,
+    1.06
+   ],
+   "radius": 1.5,
+   "prompt": "Take bandage",
+   "item": "bandage"
+  },
+  {
+   "id": "i_xray",
+   "kind": "examine",
+   "pos": [
+    8.6,
+    0.2,
+    1.55
+   ],
+   "radius": 2.0,
+   "prompt": "Examine scans",
+   "bark": "d_xray",
+   "sub": "That's not damage. That's surgical. Someone did that on purpose."
+  },
+  {
+   "id": "i_visitor_log",
+   "kind": "document",
+   "pos": [
+    8.0,
+    10.6,
+    1.08
+   ],
+   "radius": 1.8,
+   "prompt": "Read visitor log",
+   "doc": "visitor_log"
+  },
+  {
+   "id": "i_notice",
+   "kind": "document",
+   "pos": [
+    12.0,
+    13.6,
+    1.5
+   ],
+   "radius": 1.8,
+   "prompt": "Read notice",
+   "doc": "shelter_directive"
+  },
+  {
+   "id": "i_sign",
+   "kind": "examine",
+   "pos": [
+    9.6,
+    13.6,
+    2.1
+   ],
+   "radius": 3.5,
+   "prompt": "Look at sign",
+   "bark": "d_calder",
+   "sub": "Calder Institute... Why do I know that name?"
+  },
+  {
+   "id": "i_elevator",
+   "kind": "examine",
+   "pos": [
+    4.4,
+    13.5,
+    1.2
+   ],
+   "radius": 1.8,
+   "prompt": "Call elevator",
+   "bark": "d_no_power",
+   "sub": "No power."
+  },
+  {
+   "id": "i_battery_r3",
+   "kind": "pickup",
+   "pos": [
+    4.3,
+    8.4,
+    0.47
+   ],
+   "radius": 1.4,
+   "prompt": "Take batteries",
+   "item": "battery"
+  },
+  {
+   "id": "i_keycard",
+   "kind": "pickup",
+   "pos": [
+    20.5,
+    1.75,
+    0.8
+   ],
+   "radius": 1.5,
+   "prompt": "Take keycard",
+   "item": "keycard",
+   "bark": "d_okafor"
+  },
+  {
+   "id": "i_hale_memo",
+   "kind": "document",
+   "pos": [
+    18.4,
+    1.7,
+    0.85
+   ],
+   "radius": 1.6,
+   "prompt": "Read memo",
+   "doc": "hale_memo"
+  },
+  {
+   "id": "i_reyes_memo",
+   "kind": "audiolog",
+   "pos": [
+    17.0,
+    3.7,
+    0.5
+   ],
+   "radius": 1.5,
+   "prompt": "Play voice memo",
+   "audio": "reyes_memo14",
+   "doc": "reyes_memo"
+  },
+  {
+   "id": "i_locker",
+   "kind": "pickup",
+   "pos": [
+    22.0,
+    3.6,
+    1.2
+   ],
+   "radius": 1.5,
+   "prompt": "Search locker",
+   "item": "bandage",
+   "anchor": "moth_drawing"
+  },
+  {
+   "id": "i_diagram",
+   "kind": "document",
+   "pos": [
+    16.3,
+    2.2,
+    1.5
+   ],
+   "radius": 1.8,
+   "prompt": "Read procedure",
+   "doc": "restore_procedure"
+  },
+  {
+   "id": "i_breaker",
+   "kind": "breaker",
+   "pos": [
+    23.15,
+    2.6,
+    1.45
+   ],
+   "radius": 1.7,
+   "prompt": "Use breaker panel"
+  },
+  {
+   "id": "i_gen_start",
+   "kind": "generator",
+   "pos": [
+    26.0,
+    1.6,
+    1.0
+   ],
+   "radius": 1.8,
+   "prompt": "Pull start lever"
+  }
+ ],
+ "triggers": [
+  {
+   "id": "t_reception_enter",
+   "box": [
+    0.0,
+    5.0,
+    0.0,
+    15.6,
+    13.8,
+    3.0
+   ],
+   "event": "enter_reception",
+   "once": true
+  },
+  {
+   "id": "t_debris_look",
+   "box": [
+    0.5,
+    5.0,
+    0.0,
+    5.5,
+    8.5,
+    3.0
+   ],
+   "event": "see_debris",
+   "once": true
+  },
+  {
+   "id": "t_hallucination_girl",
+   "box": [
+    4.0,
+    6.0,
+    0.0,
+    9.0,
+    12.5,
+    3.0
+   ],
+   "event": "hallucination_girl",
+   "once": true
+  },
+  {
+   "id": "t_maint_footsteps",
+   "box": [
+    18.5,
+    5.4,
+    0.0,
+    20.5,
+    7.4,
+    2.6
+   ],
+   "event": "footsteps_above",
+   "once": true
+  },
+  {
+   "id": "t_steam_burst",
+   "box": [
+    23.0,
+    5.4,
+    0.0,
+    24.6,
+    7.4,
+    2.6
+   ],
+   "event": "steam_burst",
+   "once": true
+  },
+  {
+   "id": "t_card_reader",
+   "box": [
+    26.0,
+    5.4,
+    0.0,
+    28.0,
+    7.0,
+    2.6
+   ],
+   "event": "see_card_reader",
+   "once": true
+  },
+  {
+   "id": "t_security_enter",
+   "box": [
+    16.2,
+    0.4,
+    0.0,
+    22.4,
+    5.2,
+    2.7
+   ],
+   "event": "enter_security",
+   "once": true
+  },
+  {
+   "id": "t_quarantine_enter",
+   "box": [
+    15.8,
+    7.6,
+    0.0,
+    19.0,
+    15.6,
+    3.0
+   ],
+   "event": "enter_quarantine",
+   "once": true
+  },
+  {
+   "id": "t_okafor_near",
+   "box": [
+    17.5,
+    8.5,
+    0.0,
+    26.0,
+    14.5,
+    3.0
+   ],
+   "event": "okafor_near",
+   "once": false
+  },
+  {
+   "id": "t_stairwell",
+   "box": [
+    27.8,
+    12.4,
+    0.0,
+    32.4,
+    15.6,
+    3.0
+   ],
+   "event": "enter_stairwell",
+   "once": true
+  }
+ ],
+ "player_start": {
+  "pos": [
+   1.95,
+   3.15,
+   0.0
+  ],
+  "heading": 0.0
+ },
+ "bed_view": {
+  "pos": [
+   1.15,
+   2.55,
+   0.78
+  ],
+  "hpr": [
+   -90.0,
+   88.0,
+   0.0
+  ]
+ },
+ "infected_start": {
+  "id": "okafor",
+  "pos": [
+   21.8,
+   11.4,
+   0.0
+  ],
+  "heading": -90.0
+ },
+ "checkpoints": {
+  "start": {
+   "pos": [
+    1.95,
+    3.15,
+    0.0
+   ],
+   "heading": 0.0,
+   "room": "R1"
+  },
+  "power_restored": {
+   "pos": [
+    25.6,
+    3.4,
+    0.0
+   ],
+   "heading": 40.0,
+   "room": "R6"
+  }
+ },
+ "documents": {
+  "patient_chart": {
+   "title": "Patient Chart \u2014 B-07",
+   "body": "PATIENT: K. (ID REDACTED BY ORDER OF PROG. DIR.)\nPROCEDURE: L (protocol 2) \u2014 DAY 117 POST-OP\n\nInduced coma maintained. Neural integration within expected range.\nPropofol infusion \u2014 pump on battery backup.\n\nDO NOT WAKE WITHOUT DR. HALE PRESENT.\nDO NOT DISCUSS PATIENT HISTORY WITH PATIENT.\nNext of kin: \u2014 NONE ON FILE \u2014\n\n(handwritten, different pen:)\nHe moves his lips in his sleep. Same word. Can't make it out. \u2014 M.O."
+  },
+  "okafor_log": {
+   "title": "Shift Log \u2014 M. Okafor",
+   "body": "Day 64. Reyes found more food on A. He says the noises upstairs are getting closer. I told him we aren't leaving the patient.\n\n[pages torn out]\n\nDay 79. He woke up today. He asked me his name, then he asked what he did. I told him I didn't know. I lied. He asked me to make him sleep again. Same words as last time.\n\nDay 117. I don't think he would want to remember. I've read what's in his file. I keep thinking I should hate him. I sit with him anyway. Somebody should.\n\n(below, shaky:) Reyes's scratch got me. If I start crying and can't stop, I'll lock myself in Quarantine. Card's in the office."
+  },
+  "visitor_log": {
+   "title": "Visitor Log \u2014 Sublevel B Reception",
+   "body": "08/14 \u2014 MORGAN, S. \u2014 Reason: \"family\" \u2014 DENIED (no clearance)\n08/16 \u2014 MORGAN, S. \u2014 DENIED\n08/21 \u2014 MORGAN, S. \u2014 DENIED \u2014 security escorted\n09/02 \u2014 MORGAN, S. \u2014 DENIED \u2014 \"tell him I know about the coffin\"\n            \u2014 not delivered per Dr. H."
+  },
+  "shelter_directive": {
+   "title": "Directorate Notice \u2014 2040-08-11",
+   "body": "SHELTER-IN-PLACE DIRECTIVE\n\nAll residents of Port Calder must remain indoors until further notice. Individuals exhibiting persistent weeping, disorientation or repetitive speech must not be approached. Report locations to Directorate field teams on Channel 9.\n\nDo not attempt to restrain affected family members. They are not able to recognise you."
+  },
+  "hale_memo": {
+   "title": "Memo \u2014 V. Hale",
+   "body": "Reyes, Okafor \u2014\n\nProcedure complete. No one enters B-07 except Okafor. No exceptions, not the Directorate, not anyone.\n\nIf he wakes, he must not be told who he is or what he worked on. He asked for this. Respect it.\n\nThe batteries will hold until spring. I'll come back before then.\n\n\u2014 V.H."
+  },
+  "restore_procedure": {
+   "title": "Emergency Power \u2014 Sublevel B",
+   "body": "EMERGENCY POWER RESTORE\n\n1. MAIN breaker  ->  OFF\n2. BUS A  ->  ON.   BUS C  ->  ON.\n   Bus B feeds Sublevel C \u2014 FLOODED. KEEP OFF.\n3. Generator START lever  ->  PULL\n4. MAIN breaker  ->  ON"
+  },
+  "reyes_memo": {
+   "title": "Voice Memo \u2014 T. Reyes (#14)",
+   "body": "\"Memo fourteen. Okafor's asleep. The noises on A stopped for a couple days, which is worse. Doc Hale said the guy in B-07 is important. More important than us, I guess. I asked Okafor who he is. She just looked at me. ...My arm's bad. If it goes the way it goes with them \u2014 Miriam, don't you sit with me like you sit with him. Promise. ...End memo.\""
+  }
+ },
+ "stairs": {
+  "rise": 0.18,
+  "run": 0.28,
+  "steps": 10,
+  "flight1": {
+   "x": [
+    31.0,
+    32.4
+   ],
+   "y0": 12.4,
+   "dir": -1,
+   "z0": 0.0
+  },
+  "landing1": {
+   "rect": [
+    27.8,
+    8.0,
+    32.4,
+    9.6
+   ],
+   "z": 1.8
+  },
+  "flight2": {
+   "x": [
+    27.8,
+    29.2
+   ],
+   "y0": 9.6,
+   "dir": 1,
+   "z0": 1.8
+  },
+  "core": {
+   "rect": [
+    29.2,
+    9.6,
+    31.0,
+    12.4
+   ],
+   "z": 4.7
+  },
+  "landing2": {
+   "rect": [
+    27.8,
+    12.4,
+    29.4,
+    15.6
+   ],
+   "z": 3.6,
+   "thick": 0.2
+  },
+  "railing": {
+   "x": 29.42,
+   "y": [
+    12.4,
+    15.6
+   ],
+   "z": 3.6,
+   "h": 1.05
+  }
+ },
+ "custom_props": [
+  "bandage",
+  "battery",
+  "bed_tray",
+  "biohazard_bin",
+  "blood_trail",
+  "breaker_panel",
+  "cable_tray",
+  "card_reader",
+  "cctv_bank",
+  "ceiling_tile",
+  "chair_simple",
+  "coat_stand",
+  "cot",
+  "debris_pile",
+  "decon_shower",
+  "diagram_poster",
+  "door_heavy",
+  "door_metal",
+  "door_quarantine",
+  "door_standard",
+  "elevator_doors",
+  "emergency_amber",
+  "emergency_green",
+  "emergency_red",
+  "exam_table",
+  "exit_sign",
+  "fallen_beam",
+  "fuel_tank",
+  "generator",
+  "gurney",
+  "handprints",
+  "hospital_mattress",
+  "iv_stand",
+  "keycard",
+  "lever",
+  "lockers",
+  "maglock",
+  "moth_drawing",
+  "notice_board",
+  "paper_sheet",
+  "patient_monitor",
+  "puddle",
+  "railing",
+  "raincoat",
+  "reception_desk",
+  "sign_calder",
+  "sink",
+  "steam_pipe",
+  "strip_curtain",
+  "tally_marks",
+  "xray_lightbox"
+ ],
+ "nav": {
+  "bounds": [
+   -0.8,
+   -0.8,
+   33.0,
+   16.2
+  ],
+  "cell": 0.25
+ }
+}

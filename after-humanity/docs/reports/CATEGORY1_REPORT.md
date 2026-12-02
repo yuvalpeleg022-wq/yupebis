@@ -33,7 +33,6 @@ content creation; the runtime is Panda3D, measured at 84 FPS on the same machine
 scene. Details: `docs/tech/TECH_DECISIONS.md`. A UPBGE port remains possible: content is glTF/JSON/OGG
 and the rules modules are engine-independent.
 
-(Sections 3–8 are filled in from the verification runs below.)
 
 ## 3. Implemented features
 
@@ -101,3 +100,48 @@ and the rules modules are engine-independent.
 | Daniel full-body model | Used for the first-person hands and the facial test only (first-person game). |
 | Lighting | No baked GI/lightmaps; real-time lights only. |
 | Accessibility | No key rebinding UI (keymap in `game/core/input.py`), no gamepad. |
+
+## 5. Verification (directive §14)
+
+Everything was run in a real game window (Xvfb display, OpenGL via Mesa llvmpipe) on this machine.
+Evidence: `profiling/*.json` (per-frame timings, event history, final state), `media/screenshots/`,
+`media/footage/`, test output below.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Game launches | ✅ load ≈ 8 s at low preset | `profiling/session_*.json → context.load_seconds` |
+| Player moves naturally | ✅ walk/sprint/crouch/jump; accel/decel; head bob | integration tests; footage |
+| Collision works | ✅ stops at walls (radius-correct), props, doors; stairs climbed via ramp colliders | `test_walk_and_collide_with_wall`, `test_stairs_climb_to_landing` |
+| Doors function | ✅ open/close, jammed, maglock (power), keycard, push-bar hold, surface hatch | `test_door_opens_and_is_passable`; bot logs |
+| Flashlight functions | ✅ toggle, battery, soft cone, shadows (medium/high) | screenshots |
+| Items can be collected | ✅ flashlight, bandage, batteries, keycard, recorder | bot logs (`interacted: i_keycard ...`) |
+| Inventory functions | ✅ slots/stacks/key items/documents; use from inventory | unit tests; UI |
+| Opening sequence plays | ✅ per screenplay, ends on gameplay pose without a cut | `media/screenshots/cinematic_*` |
+| Dialogue triggers correctly | ✅ e.g. run 3 spoke: d_pipes, ok_please, ok_please_slow, ok_run, ok_sorry, d_breathe, …, d_sorry | run summary `spoken` |
+| Infected detects and pursues | ✅ run 3 state history: dormant→awakening→chase→lucid→search→investigate→chase→attack×5→(death, reset)→dormant→awakening→chase→search→return→dormant | `okafor.events` in run summary |
+| First objective completable | ✅ power puzzle solved by the bot (breakers + generator) | bot log "power restored"; `test_power_puzzle` |
+| Emergency exit functions | ✅ forced (2.5 s hold), seals behind the player | bot log "through the exit"; event `exit_opened` |
+| Chapter can be completed | ✅ stairs → hatch → ending → `chapter_complete` | run 3 events; full recording |
+| Death & checkpoint | ✅ killed after 3 hits → death screen → reload "power restored" → retry | run 3 events `player_died`, `death_screen` |
+| No critical errors | ✅ no exceptions in the final runs | logs |
+
+### Automated tests
+```
+$ xvfb-run -a python3 -m pytest -q tests
+........................                                                 [100%]
+24 passed
+```
+16 logic tests (stats, inventory, nav grid, perception, checkpoints, lip-sync alignment, content integrity)
++ 8 engine integration tests (level load, wall collision, door, stairs, power puzzle, Okafor wakes,
+Okafor chases and hits, checkpoint round-trip). Level validator (`tools/bench/validate_level.py`):
+doorway clearance, nav connectivity to every area, reachability of all 19 interactables — **0 problems**.
+
+### Bugs found and fixed during verification (real, not hypothetical)
+1. Ajar door swung into the player and trapped them → doors now open away from whoever opens them.
+2. Exam-room desk and a wheelchair blocked doorways → moved; validator added to catch this class of bug.
+3. Clues on/inside furniture colliders were unreachable (LOS too strict) → last-0.6 m tolerance.
+4. Player hung on stair edges (diagonal contact normals) → ramp colliders + edge-grounding rule.
+5. Okafor's dormant awareness used an either/or rule → additive cues (light + proximity).
+6. Seam cracks in facial deformation → seam welding before skinning.
+7. Fingertip tearing in first-person hands → fingers move together.
+8. Asset errors in CC0 models (10× scale shelving, gas mask pivot 1 m off) → normalised in the optimiser.

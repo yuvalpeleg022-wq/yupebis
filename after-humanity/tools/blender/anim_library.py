@@ -589,7 +589,8 @@ def survivor_clips(P: Poser, W: ClipWriter):
             prm["epole"][s] = Vector((sg * 0.8, -0.3, -1))
             prm["haim"][s] = Vector((sg * 0.25, 1.0, 0.35)) if rise > 0.05 else None
             prm["htwist"][s] = sg * math.radians(lerp(-80, 95, palms_up)) * rise
-            prm["curl"][s] = lerp(16.0, 30.0, 0.5 + 0.5 * math.sin(t * 1.7 + (0 if s == "l" else 1)))
+            # fused generated hands tear if fingers curl independently: keep them together, small curl
+            prm["curl"][s] = 6.0 + 3.0 * math.sin(t * 1.7 + (0 if s == "l" else 1))
         apply_params(P, prm)
     W.write("fp_examine_hands", round(7.5 * fps), examine)
 

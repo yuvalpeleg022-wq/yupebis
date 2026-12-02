@@ -41,6 +41,13 @@ def steps(g, n):
         g.base.taskMgr.step()
 
 
+def run_for(g, seconds):
+    """Advance the game by `seconds` of game time (independent of frame rate)."""
+    t0 = g.clock.get_frame_time()
+    while g.clock.get_frame_time() - t0 < seconds:
+        g.base.taskMgr.step()
+
+
 def face(g, x, y, z=None):
     from panda3d.core import Point3
     e = g.player.camera.eye_pos() if z is not None else None
@@ -59,10 +66,10 @@ def test_level_loaded(game):
 def test_walk_and_collide_with_wall(game):
     from panda3d.core import Point3
     g = game
-    g.player.controller.teleport(Point3(3.0, 2.4, 0))
+    g.player.controller.teleport(Point3(3.0, 0.6, 0))
     g.player.camera.set_view(90, 0)          # face west, toward the wall at x=0
     g.v.move = (0.0, 1.0)
-    steps(g, 90)
+    run_for(g, 2.5)
     g.v.move = (0.0, 0.0)
     x = g.player.controller.pos.x
     assert 0.25 <= x < 0.45, x               # stopped by the wall (radius 0.3), not through it
@@ -76,11 +83,11 @@ def test_door_opens_and_is_passable(game):
     face(g, d.center.x, d.center.y, d.center.z)
     steps(g, 3)
     g.v.press("interact")
-    steps(g, 40)
+    run_for(g, 1.2)
     assert d.is_open
     g.player.camera.set_view(-90, 0)          # east, through the doorway
     g.v.move = (0.0, 1.0)
-    steps(g, 45)
+    run_for(g, 1.5)
     g.v.move = (0.0, 0.0)
     assert g.player.controller.pos.x > 6.2
 
@@ -91,7 +98,7 @@ def test_stairs_climb_to_landing(game):
     g.player.controller.teleport(Point3(31.7, 13.0, 0))
     g.player.camera.set_view(180, 0)
     g.v.move = (0.0, 1.0)
-    steps(g, 110)
+    run_for(g, 3.0)
     g.v.move = (0.0, 0.0)
     assert g.player.controller.pos.z == pytest.approx(1.8, abs=0.08)
 
@@ -117,7 +124,7 @@ def test_okafor_wakes_when_approached(game):
     assert ok.state == "dormant"
     g.player.controller.teleport(Point3(19.1, 11.4, 0))
     g.player.camera.set_view(-90, -5)
-    steps(g, 60)
+    run_for(g, 2.5)
     assert ok.state in ("awakening", "chase")
 
 
@@ -125,7 +132,7 @@ def test_okafor_chases_and_hits(game):
     g = game
     ok = g.enemies[0]
     hp = g.player.stats.health
-    steps(g, 400)               # standing still in front of her
+    run_for(g, 12.0)            # standing still in front of her
     assert ok.state in ("chase", "attack", "stagger", "lucid")
     assert g.player.stats.health < hp
 

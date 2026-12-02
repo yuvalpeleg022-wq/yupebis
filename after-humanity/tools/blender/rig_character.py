@@ -670,7 +670,7 @@ def make_fp_arms(body):
         for gi, wt in v[deform].items():
             if groups.get(gi, "").split("_")[0] in keep_bones:
                 w += wt
-        if w < 0.5:
+        if w < 0.3:
             kill.append(v)
     bmesh.ops.delete(bm, geom=kill, context="VERTS")
     bm.to_mesh(arms.data)

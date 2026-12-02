@@ -31,8 +31,13 @@ Rhubarb can be dropped in later: run it on a WAV and convert its `mouthCues` wit
 python3 -I tools/lipsync/render_dialogue_test.py content/_cache/daniel_kane_rig.blend d_xray \
         media/footage/facial_test_daniel_d_xray.mp4 --emotion distress
 ```
-Output: `media/footage/facial_test_daniel_d_xray.mp4` (Daniel: *"That's not damage. That's surgical.
-Someone did that on purpose."*), EEVEE, 85 mm, three-point lighting, audio muxed.
+Output: `media/footage/facial_test_daniel_d_xray.mp4` (5.4 s, 640×640, H.264 + AAC; Daniel: *"That's not
+damage. That's surgical. Someone did that on purpose."*), EEVEE, 85 mm, three-point lighting, audio muxed.
+Frame with the widest jaw opening: `media/screenshots/facial_test_jaw_open_frame18.png`.
+
+Iteration log: the first render showed thin cracks around the eye and forehead when the head moved
+(UV-seam duplicate vertices with different skin weights). Fixed in `rig_character.py` by welding seam
+duplicates before skinning; jaw range raised from 15° to 20°; the test was re-rendered.
 
 ## Assessment / approval status
 The pipeline is functional end-to-end (text + audio → visemes → animated face → video). Mouth shapes on

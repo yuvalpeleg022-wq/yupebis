@@ -1,0 +1,88 @@
+{
+ "label": "session",
+ "summary": {
+  "frames": 1,
+  "avg_ms": 0.0,
+  "avg_fps": 0,
+  "p50_ms": 0.0,
+  "p95_ms": 0.0,
+  "p99_ms": 0.0,
+  "max_ms": 0.0,
+  "fps_1pct_low": 0,
+  "rss_mb_now": 1080.5,
+  "rss_mb_peak": 1090.3
+ },
+ "per_second": [
+  {
+   "t": 12.38,
+   "tag": "play",
+   "fps": 0.1,
+   "avg_ms": 3570.57,
+   "max_ms": 3570.57,
+   "rss_mb": 1039.9
+  },
+  {
+   "t": 13.83,
+   "tag": "play",
+   "fps": 2.1,
+   "avg_ms": 481.13,
+   "max_ms": 1067.06,
+   "rss_mb": 1079.8
+  },
+  {
+   "t": 14.95,
+   "tag": "play",
+   "fps": 6.3,
+   "avg_ms": 159.82,
+   "max_ms": 172.27,
+   "rss_mb": 1080.4
+  },
+  {
+   "t": 16.03,
+   "tag": "play",
+   "fps": 6.4,
+   "avg_ms": 155.3,
+   "max_ms": 164.04,
+   "rss_mb": 1080.4
+  },
+  {
+   "t": 17.67,
+   "tag": "play",
+   "fps": 3.1,
+   "avg_ms": 327.09,
+   "max_ms": 987.11,
+   "rss_mb": 1080.4
+  },
+  {
+   "t": 18.73,
+   "tag": "play",
+   "fps": 6.6,
+   "avg_ms": 151.0,
+   "max_ms": 176.44,
+   "rss_mb": 1080.5
+  }
+ ],
+ "context": {
+  "load_seconds": 8.81,
+  "quality": "medium",
+  "resolution": [
+   1280,
+   720
+  ],
+  "level_stats": {
+   "prop_instances": 119,
+   "unique_models": 84,
+   "colliders": 155
+  },
+  "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+  "gl_version": "4.5 (Compatibility Profile) Mesa 25.2.8-0ubuntu0.24.04.5"
+ },
+ "pid": 3069,
+ "events": [
+  "objective",
+  "checkpoint",
+  "state"
+ ],
+ "wall_seconds": 18.9,
+ "final_state": "play"
+}

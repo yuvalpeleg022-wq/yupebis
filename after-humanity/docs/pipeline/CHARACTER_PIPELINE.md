@@ -76,11 +76,18 @@ hand aim) and finger curl. Legs and arms are solved with an analytic two-bone IK
 ## Inspection results (honest)
 
 - Bone heat fails on the decimated AI meshes directly (non-manifold); the voxel-proxy transfer fixes it
-  (Okafor: 16 proxy vertices unweighted, 74 render vertices on the nearest-bone fallback).
+  (Okafor: 16 proxy vertices unweighted, 63 render vertices on the nearest-bone fallback). If heat still
+  fails on the proxy, the tool retries with coarser voxels (Daniel: 1st proxy failed completely, 2nd at
+  14.3 mm succeeded with 0 unweighted; 3 render vertices on fallback). All attempts are in `rig_report.json`.
+- glTF import splits vertices at UV seams; left split, seam duplicates received different smoothed weights
+  and cracked open around the eyes/forehead when the head moved (seen in the first facial test render).
+  Fixed by welding duplicates before skinning (Okafor 4,164, Daniel 4,276 welded); verified in the re-render.
 - Extreme arm raises (hands to face) initially tore the armpit; fixed by multi-ring weight smoothing.
   Verified on contact sheets: `media/screenshots/rig_qa_okafor_*.png`.
 - **Fingers:** five 3-bone chains exist per hand, but the generated hands are fused mitten-like meshes, so
-  independent finger articulation deforms as a group. Production fix: retopologise hands (3D AI Studio
+  independent finger articulation deforms as a group, and curling fingers independently tore the mesh at
+  first-person distance (detached fingertip fragments in the opening cinematic). Mitigation in this build:
+  first-person clips keep fingers together with small curl values. Production fix: retopologise hands (3D AI Studio
   *Smart Low Poly* quad mode or manual) and re-skin.
 - **Faces:** generated meshes have no eyeballs, eyelid loops, teeth or tongue. Blinks and visemes are
   surface shape keys; eye direction cannot rotate independently. Production fix: a facial template mesh
