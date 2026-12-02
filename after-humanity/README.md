@@ -3,8 +3,8 @@
 First-person psychological survival horror. Port Calder, 2041. You wake in an abandoned underground
 clinic with your name and nothing else.
 
-**This build:** Chapter 1 — *THE AWAKENING* — a playable vertical slice (≈ 8–12 minutes for a first-time
-player): the opening cinematic, eight connected areas of the Calder Institute's Sublevel B, environmental
+**This build:** Chapter 1 — *THE AWAKENING* — a playable vertical slice (the automated bot finishes it in ≈ 4.5 minutes; a first-time
+player will take longer — not yet measured with human testers): the opening cinematic, eight connected areas of the Calder Institute's Sublevel B, environmental
 storytelling, a power-restoration puzzle, and the first infected encounter (Miriam Okafor) with full AI.
 
 > Spoiler warning: `docs/narrative/CANON.md` contains the whole story including the final revelation.

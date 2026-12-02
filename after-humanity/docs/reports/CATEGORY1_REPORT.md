@@ -167,7 +167,15 @@ achieved on this machine (no offline/fixed-timestep rendering).
 
 See `docs/reports/PERFORMANCE.md` for methodology and the full tables.
 
-PERF_SUMMARY
+| Measure (this machine: 4 vCPU, no GPU, llvmpipe) | Result |
+|---|---|
+| Real play, low preset, 1280×720 (full recorded run) | **31.2 FPS avg**, p95 50.25 ms, 1 % low 16.2 FPS |
+| Fixed heavy views, low / medium / high @ 1280×720 | 26.4 / 15.1 / 9.3 FPS |
+| Fixed heavy views, low / medium / high @ 1920×1080 | 16.4 / 9.6 / 5.8 FPS |
+| Memory (peak RSS during play) | ≈ 1447 MB |
+| Level load | ≈ 8 s |
+| **60 FPS @ 1080p target** | **Not achieved on this hardware (software rendering).** Not yet measured on a GPU. |
+| 120 FPS / 4K | Not measured (no suitable hardware). |
 
 ## 8. Character & facial pipeline status
 - **Working end-to-end and used for both characters:** generation (3D AI Studio) → normalise/decimate →

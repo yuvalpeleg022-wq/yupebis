@@ -1,0 +1,86 @@
+[
+ {
+  "quality": "low",
+  "res": "1280x720",
+  "power": true,
+  "flashlight": true,
+  "ms": {
+   "recovery_room": 32.9,
+   "reception": 35.4,
+   "maintenance": 47.3,
+   "quarantine": 36.0
+  },
+  "avg_ms": 37.9,
+  "fps": 26.4
+ },
+ {
+  "quality": "medium",
+  "res": "1280x720",
+  "power": true,
+  "flashlight": true,
+  "ms": {
+   "recovery_room": 58.8,
+   "reception": 54.7,
+   "maintenance": 79.8,
+   "quarantine": 71.8
+  },
+  "avg_ms": 66.3,
+  "fps": 15.1
+ },
+ {
+  "quality": "high",
+  "res": "1280x720",
+  "power": true,
+  "flashlight": true,
+  "ms": {
+   "recovery_room": 92.7,
+   "reception": 87.4,
+   "maintenance": 134.8,
+   "quarantine": 115.7
+  },
+  "avg_ms": 107.7,
+  "fps": 9.3
+ },
+ {
+  "quality": "low",
+  "res": "1920x1080",
+  "power": true,
+  "flashlight": true,
+  "ms": {
+   "recovery_room": 54.4,
+   "reception": 53.8,
+   "maintenance": 72.6,
+   "quarantine": 63.0
+  },
+  "avg_ms": 60.9,
+  "fps": 16.4
+ },
+ {
+  "quality": "medium",
+  "res": "1920x1080",
+  "power": true,
+  "flashlight": true,
+  "ms": {
+   "recovery_room": 90.0,
+   "reception": 88.3,
+   "maintenance": 134.4,
+   "quarantine": 104.7
+  },
+  "avg_ms": 104.3,
+  "fps": 9.6
+ },
+ {
+  "quality": "high",
+  "res": "1920x1080",
+  "power": true,
+  "flashlight": true,
+  "ms": {
+   "recovery_room": 148.2,
+   "reception": 147.5,
+   "maintenance": 204.8,
+   "quarantine": 193.0
+  },
+  "avg_ms": 173.4,
+  "fps": 5.8
+ }
+]

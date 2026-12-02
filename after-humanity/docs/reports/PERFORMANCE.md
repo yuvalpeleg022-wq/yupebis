@@ -29,18 +29,34 @@ Session profiles (`profiling/session_*.json`) record every frame time, per-secon
 (Values are averages of the four views; see the per-view tables below for the final build.)
 
 ## Final build — per view
-FINAL_TABLE
+Fixed views, power on, flashlight on (`profiling/bench_20261202_100446.*`):
+
+| Preset | Resolution | Recovery | Reception | Maintenance | Quarantine | Avg ms | Avg FPS |
+|---|---|---|---|---|---|---|---|
+| low | 1280x720 | 32.9 | 35.4 | 47.3 | 36.0 | 37.9 | 26.4 |
+| medium | 1280x720 | 58.8 | 54.7 | 79.8 | 71.8 | 66.3 | 15.1 |
+| high | 1280x720 | 92.7 | 87.4 | 134.8 | 115.7 | 107.7 | 9.3 |
+| low | 1920x1080 | 54.4 | 53.8 | 72.6 | 63.0 | 60.9 | 16.4 |
+| medium | 1920x1080 | 90.0 | 88.3 | 134.4 | 104.7 | 104.3 | 9.6 |
+| high | 1920x1080 | 148.2 | 147.5 | 204.8 | 193.0 | 173.4 | 5.8 |
 
 ## Long session (automated playthrough)
-SESSION_TABLE
+| Session (low preset, 1280×720) | Frames | Avg FPS | p50 ms | p95 ms | p99 ms | 1 % low FPS | Max ms | Peak RSS MB | Notes |
+|---|---|---|---|---|---|---|---|---|---|
+| Full playthrough, run 3 (recorded) | 10277 | 31.2 | 30.22 | 50.25 | 61.58 | 16.2 | 704.41 | 1446.9 | x11grab + x264 encoder running concurrently; includes a death + checkpoint reload |
+| Full playthrough, run 2 (recorded) | 8779 | 32.4 | 29.08 | 49.25 | 59.2 | 16.9 | 731.08 | 1428.4 | same, no death |
+| Encounter → ending from checkpoint (recorded) | 3979 | 33.2 | 27.72 | 53.51 | 64.24 | 15.6 | 326.81 | 1269.6 | death + reload + stealth retry |
+
+Max frame times of 0.3–0.7 s are one-off hitches (checkpoint reload, first appearance of a model/shader). Nothing is excluded: the percentiles include them.
 
 ## Assessment
 - **60 FPS at 1080p is not achieved on this machine.** On a CPU rasteriser the frame time is dominated
   by per-pixel PBR shading, texture sampling and a fixed per-frame overhead; even the *low* preset is
   well below 60 FPS here.
-- The game is playable at the *low* preset on this machine (≈ 18–20 FPS) — enough for testing and the
-  recorded footage, not a target experience.
-- The workload (≈ 300k triangles in the whole level, ≈ 100–130 draw calls visible, ≤ 8 lights, one
+- At the *low* preset the game averages **≈ 31–32 FPS during real play at 1280×720** (26 FPS in the
+  heaviest fixed views) on this machine — playable for testing and footage, not the target experience.
+  Earlier sessions measured ≈ 18 FPS only because a Blender render was sharing the CPU.
+- The workload (≈ 306k triangles in the whole level, ≈ 100–130 geoms in the visible room set, ≤ 8 lights, one
   512–1024 shadow map, one post pass) is modest by GPU standards; verifying 60 FPS @ 1080p and the
   120 FPS / 4K stretch goals requires running `tools/bench/perf_report.py` on GPU hardware.
-- Memory: ≈ 1.1–1.3 GB RSS during play (Python + Panda3D + decoded textures + llvmpipe buffers).
+- Memory: 1.27–1.45 GB peak RSS during play (Python + Panda3D + decoded textures + llvmpipe buffers).
