@@ -1,0 +1,80 @@
+{
+ "profile": "/home/user/yupebis/after-humanity/profiling/footage_encounter_20261202_100157.json",
+ "summary": {
+  "frames": 3979,
+  "avg_ms": 30.08,
+  "avg_fps": 33.2,
+  "p50_ms": 27.72,
+  "p95_ms": 53.51,
+  "p99_ms": 64.24,
+  "max_ms": 326.81,
+  "fps_1pct_low": 15.6,
+  "rss_mb_now": 1270.3,
+  "rss_mb_peak": 1269.6
+ },
+ "state": "done",
+ "objective": "Get to the surface.",
+ "flags": {
+  "objective_key": "surface",
+  "okafor_named": true,
+  "power_on": true,
+  "generator_running": true,
+  "okafor_spoke": true,
+  "exit_attempted": true,
+  "exit_open": true,
+  "exit_sealed": true
+ },
+ "okafor": [
+  [
+   "dormant->awakening",
+   "awakening->chase",
+   "chase->lucid",
+   "lucid->search",
+   "search->investigate",
+   "investigate->chase",
+   "chase->attack",
+   "attack->chase",
+   "chase->attack",
+   "attack->chase",
+   "chase->attack",
+   "attack->chase",
+   "chase->attack",
+   "attack->chase",
+   "chase->attack",
+   "attack->dormant",
+   "dormant->awakening",
+   "awakening->chase",
+   "chase->search",
+   "search->return",
+   "return->dormant"
+  ]
+ ],
+ "spoken": [
+  "d_pipes",
+  "ok_please",
+  "ok_please_slow",
+  "ok_run",
+  "ok_sorry",
+  "d_breathe",
+  "ok_please",
+  "ok_please_slow",
+  "ok_run",
+  "d_sorry",
+  "ok_please2"
+ ],
+ "health": 100.0,
+ "inventory": {
+  "items": {
+   "flashlight": 1,
+   "keycard": 1,
+   "bandage": 1,
+   "recorder": 1
+  },
+  "documents": [
+   "patient_chart",
+   "okafor_log",
+   "hale_memo",
+   "restore_procedure"
+  ]
+ }
+}

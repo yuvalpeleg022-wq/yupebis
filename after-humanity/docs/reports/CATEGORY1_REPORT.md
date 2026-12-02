@@ -145,3 +145,45 @@ doorway clearance, nav connectivity to every area, reachability of all 19 intera
 6. Seam cracks in facial deformation → seam welding before skinning.
 7. Fingertip tearing in first-person hands → fingers move together.
 8. Asset errors in CC0 models (10× scale shelving, gas mask pivot 1 m off) → normalised in the optimiser.
+
+## 6. Screenshots and footage (all captured from the running game unless noted)
+
+| File | What it shows |
+|---|---|
+| `media/footage/after_humanity_ch1_full_playthrough.mp4` | **Complete Chapter 1, uninterrupted, real time with game audio** (337 s): opening cinematic → B-07 → exam room (flashlight) → reception → maintenance corridor → security office (keycard) → generator room (power puzzle) → quarantine: Okafor wakes, chases, lucid flicker, kills the player → death screen → checkpoint → stealth retry → exit → stairs → surface → fade. Automated bot, low preset, 1280×720 captured at 20 fps (encoded 960×540). |
+| `media/footage/after_humanity_ch1_highlights.mp4` | 153 s cut of the same run (cinematic, flashlight, corridor, power, encounter + death, escape + ending) |
+| `media/footage/after_humanity_ch1_encounter_and_ending.mp4` | Second independent recording from the "power restored" checkpoint, including the end title card (recorded after the title-card fix) |
+| `media/footage/facial_test_daniel_d_xray.mp4` | Facial animation / lip-sync test (Blender EEVEE render, not in-game) |
+| `media/screenshots/cinematic_*` | Opening cinematic beats (eyelids, sitting up, hands, recorder LED) |
+| `media/screenshots/encounter_*` | Okafor behind the strip curtains ("...Run."), lucid "I'm sorry" at the exit, low-health push-bar, stealth approach |
+| `media/screenshots/view_*_medium_720p.png` | Benchmark views (medium preset) |
+| `media/screenshots/rig_qa_*`, `okafor_generated_model.png` | Character pipeline QA (Blender renders) |
+
+Recording method: `tools/record_footage.sh` — private Xvfb display, real-time `x11grab`, game audio via
+OpenAL Soft's WAV writer, aligned by start timestamps. The footage shows the frame rate the game actually
+achieved on this machine (no offline/fixed-timestep rendering).
+
+## 7. Performance (measured on the test machine — CPU software rendering)
+
+See `docs/reports/PERFORMANCE.md` for methodology and the full tables.
+
+PERF_SUMMARY
+
+## 8. Character & facial pipeline status
+- **Working end-to-end and used for both characters:** generation (3D AI Studio) → normalise/decimate →
+  landmark-fitted 53-bone skeleton → proxy bone-heat skinning with automatic retry → 12 facial shape keys →
+  IK-authored clips → glTF (+ GPU-skinning game variant) → in-game Actor with crossfades and speed-synced
+  locomotion; lip-sync tracks for all 28 lines; facial test render.
+- **Not production-final** (see §4): fused hands, no eyeballs/eyelid loops/inner mouth, development-quality
+  deformation at extremes. Generation prompts and import specs for further characters:
+  `docs/pipeline/CHARACTER_PIPELINE.md`.
+
+## 9. Recommended next steps (Category 1 → before Category 2)
+1. Run `tools/bench/perf_report.py` and a manual play session on a machine with a GPU (and, if wanted,
+   attempt the UPBGE port there — UPBGE 0.50 binaries are downloadable outside this sandbox).
+2. Artist pass on Okafor/Daniel: hand retopology, facial template (eyes, lids, teeth, tongue), re-run the
+   rig tool; then re-approve the facial pipeline with a new test render.
+3. Human playtest of the encounter difficulty (shove cost, chase speed 3.45 vs sprint 4.4 m/s, 3 hits).
+4. Baked lighting / reflection probes for the facility when targeting real GPUs.
+
+Category 2 has **not** been started, per directive §15.
