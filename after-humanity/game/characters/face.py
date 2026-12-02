@@ -94,9 +94,13 @@ def _expmap(v):
 
 
 class FaceRig:
-    def __init__(self, actor, folder: str, seed: int = 5):
+    def __init__(self, actor, folder: str, seed: int = 5, root=None):
         self.actor = actor
-        data = json.loads((CHARACTERS / folder / f"{folder}_face.json").read_text())
+        import os
+        from pathlib import Path
+        base_dir = Path(root) if root else (Path(os.environ["AH_CHARACTERS_DIR"]) if os.environ.get("AH_CHARACTERS_DIR")
+                                            else CHARACTERS)
+        data = json.loads((base_dir / folder / f"{folder}_face.json").read_text())
         self.joints = data["joints"]
         self.units = sorted(data["units"])
         self.uidx = {u: i for i, u in enumerate(self.units)}

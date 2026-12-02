@@ -40,7 +40,7 @@ class Infected:
         self.game = game
         base = game.base
         import os as _o
-        cdir = Path(_o.environ["AH_CHARACTERS_DIR"]) if _o.environ.get("AH_CHARACTERS_DIR") else CHARACTERS
+        cdir = Path(_o.environ["AH_CHARACTERS_DIR"]).resolve() if _o.environ.get("AH_CHARACTERS_DIR") else CHARACTERS
         game_model = cdir / "infected_nurse" / "infected_nurse_game.glb"
         model = game_model if game_model.exists() else cdir / "infected_nurse" / "infected_nurse.glb"
         self.actor = Actor(path_str(model))
