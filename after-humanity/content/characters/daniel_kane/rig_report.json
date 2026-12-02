@@ -1,44 +1,38 @@
 {
- "input": "content/_cache/3dai/daniel_kane_raw.glb",
- "output": "content/characters/daniel_kane/daniel_kane.glb",
- "height_m": 1.82,
- "triangles": 26000,
- "skinning": {
-  "method": "voxel-proxy bone heat + transfer",
-  "attempts": [
-   {
-    "voxel": 0.011,
-    "proxy_tris": 53896,
-    "unweighted": 26954,
-    "of": 26954
-   },
-   {
-    "voxel": 0.0143,
-    "proxy_tris": 31368,
-    "unweighted": 0,
-    "of": 15686
-   }
-  ],
-  "proxy_tris": 31368,
-  "proxy_unweighted": 0,
-  "render_unweighted_before_fallback": 3,
-  "vertices": 18804,
-  "groups": 53
+ "character": "daniel",
+ "base": "MakeHuman hm08 (CC0)",
+ "parts": {
+  "eye_seat_shift_mm": {
+   "l": 1.5,
+   "r": 0.3
+  },
+  "eye_l": {
+   "radius_mm": 11.6,
+   "centre": [
+    -0.037700001150369644,
+    0.09300000220537186,
+    1.662500023841858
+   ]
+  },
+  "eye_r": {
+   "radius_mm": 11.5,
+   "centre": [
+    0.03550000116229057,
+    0.09300000220537186,
+    1.6622999906539917
+   ]
+  },
+  "teeth": {
+   "upper": 16,
+   "lower": 16,
+   "arch_half_width_mm": 29.0
+  },
+  "hair": {
+   "triangles": 5000
+  }
  },
- "shape_keys": [
-  "mouth_open",
-  "mouth_wide",
-  "mouth_round",
-  "lips_press",
-  "lip_lower_tuck",
-  "mouth_frown",
-  "blink_l",
-  "brow_inner_up_l",
-  "brow_down_l",
-  "blink_r",
-  "brow_inner_up_r",
-  "brow_down_r"
- ],
+ "bones": 112,
+ "deform_bones": 88,
  "clips": {
   "idle": {
    "frames": 121,
@@ -53,6 +47,19 @@
    "duration": 1.067,
    "speed": 1.35
   },
+  "run": {
+   "frames": 21,
+   "fps": 30,
+   "loop": true,
+   "duration": 0.667,
+   "speed": 3.9
+  },
+  "breath_heavy": {
+   "frames": 151,
+   "fps": 30,
+   "loop": true,
+   "duration": 5.0
+  },
   "fp_examine_hands": {
    "frames": 225,
    "fps": 30,
@@ -60,233 +67,69 @@
    "duration": 7.467
   }
  },
- "bones": [
-  "root",
-  "pelvis",
-  "spine_01",
-  "spine_02",
-  "spine_03",
-  "neck_01",
-  "head",
-  "jaw",
-  "eye_l",
-  "eye_r",
-  "clavicle_l",
-  "upperarm_l",
-  "lowerarm_l",
-  "hand_l",
-  "index_01_l",
-  "index_02_l",
-  "index_03_l",
-  "middle_01_l",
-  "middle_02_l",
-  "middle_03_l",
-  "ring_01_l",
-  "ring_02_l",
-  "ring_03_l",
-  "pinky_01_l",
-  "pinky_02_l",
-  "pinky_03_l",
-  "thumb_01_l",
-  "thumb_02_l",
-  "thumb_03_l",
-  "clavicle_r",
-  "upperarm_r",
-  "lowerarm_r",
-  "hand_r",
-  "index_01_r",
-  "index_02_r",
-  "index_03_r",
-  "middle_01_r",
-  "middle_02_r",
-  "middle_03_r",
-  "ring_01_r",
-  "ring_02_r",
-  "ring_03_r",
-  "pinky_01_r",
-  "pinky_02_r",
-  "pinky_03_r",
-  "thumb_01_r",
-  "thumb_02_r",
-  "thumb_03_r",
-  "thigh_l",
-  "calf_l",
-  "foot_l",
-  "ball_l",
-  "thigh_r",
-  "calf_r",
-  "foot_r",
-  "ball_r"
+ "fp_arms_vertices": 3736,
+ "face_units": [
+  "Rest",
+  "LeftBrowDown",
+  "RightBrowDown",
+  "LeftOuterBrowUp",
+  "RightOuterBrowUp",
+  "LeftInnerBrowUp",
+  "RightInnerBrowUp",
+  "NoseWrinkler",
+  "LeftUpperLidOpen",
+  "RightUpperLidOpen",
+  "LeftUpperLidClosed",
+  "RightUpperLidClosed",
+  "LeftLowerLidUp",
+  "RightLowerLidUp",
+  "LeftEyeDown",
+  "RightEyeDown",
+  "LeftEyeUp",
+  "RightEyeUp",
+  "LeftEyeturnRight",
+  "RightEyeturnRight",
+  "LeftEyeturnLeft",
+  "RightEyeturnLeft",
+  "LeftCheekUp",
+  "RightCheekUp",
+  "CheeksPump",
+  "CheeksSuck",
+  "NasolabialDeepener",
+  "ChinLeft",
+  "ChinRight",
+  "ChinDown",
+  "ChinForward",
+  "lowerLipUp",
+  "lowerLipDown",
+  "lowerLipBackward",
+  "lowerLipForward",
+  "UpperLipUp",
+  "UpperLipBackward",
+  "UpperLipForward",
+  "UpperLipStretched",
+  "JawDrop",
+  "JawDropStretched",
+  "LipsKiss",
+  "MouthMoveLeft",
+  "MouthMoveRight",
+  "MouthLeftPullUp",
+  "MouthRightPullUp",
+  "MouthLeftPullSide",
+  "MouthRightPullSide",
+  "MouthLeftPullDown",
+  "MouthRightPullDown",
+  "MouthLeftPlatysma",
+  "MouthRightPlatysma",
+  "TongueOut",
+  "TongueUshape",
+  "TongueUp",
+  "TongueDown",
+  "TongueLeft",
+  "TongueRight",
+  "TonguePointUp",
+  "TonguePointDown"
  ],
- "landmarks": {
-  "armpit_z": 1.2389999999999999,
-  "shoulder_l": [
-   -0.17099951543979403,
-   0.016743501851769572,
-   1.4196000000000002
-  ],
-  "elbow_l": [
-   -0.32570504641548914,
-   -0.0633695225373763,
-   1.1740457409766143
-  ],
-  "wrist_l": [
-   -0.43894719877155547,
-   0.021905451293275213,
-   0.9812988494851392
-  ],
-  "fingertip_l": [
-   -0.5166019590398425,
-   0.04601727182249919,
-   0.8104894171758364
-  ],
-  "hand_width_l": 0.11103536312954448,
-  "hand_width_axis_l": [
-   0.2030286087617666,
-   0.9781025642865713,
-   0.04576852368490051
-  ],
-  "shoulder_r": [
-   0.17188155165390454,
-   0.014580584724776365,
-   1.4196000000000002
-  ],
-  "elbow_r": [
-   0.32472877072550593,
-   -0.06345434275306013,
-   1.174590211020236
-  ],
-  "wrist_r": [
-   0.4375993286517713,
-   0.01885024915497362,
-   0.982270699240421
-  ],
-  "fingertip_r": [
-   0.5141696107047868,
-   0.044039119280597526,
-   0.8111074348427374
-  ],
-  "hand_width_r": 0.11220867406837771,
-  "hand_width_axis_r": [
-   -0.1882534424702697,
-   0.9802832054725878,
-   0.06004563653156594
-  ],
-  "crotch_z": 0.8553999999999999,
-  "hip_l": [
-   -0.09519061048052671,
-   -0.0013971517808022136,
-   0.9373
-  ],
-  "knee_l": [
-   -0.12339800116803057,
-   -0.0016703110400188466,
-   0.5186999999999999
-  ],
-  "ankle_l": [
-   -0.14641835232742798,
-   -0.06863780913593379,
-   0.0819
-  ],
-  "ball_l": [
-   -0.1644114144833791,
-   0.08328702905378454,
-   0.03276
-  ],
-  "toe_l": [
-   -0.17212272683592958,
-   0.15313892326162964,
-   0.021840000000000002
-  ],
-  "hip_r": [
-   0.0956412248208521,
-   0.0013843192836313829,
-   0.9373
-  ],
-  "knee_r": [
-   0.12290425377402583,
-   0.001621308098928206,
-   0.5186999999999999
-  ],
-  "ankle_r": [
-   0.14560914396391433,
-   -0.0663523544019314,
-   0.0819
-  ],
-  "ball_r": [
-   0.16362294603851046,
-   0.08285499993878276,
-   0.03276
-  ],
-  "toe_r": [
-   0.1713431469276231,
-   0.1525425532465392,
-   0.021840000000000002
-  ],
-  "nose_tip": [
-   0.0,
-   0.13989965086842165,
-   1.623439999999999
-  ],
-  "mouth": [
-   0.0,
-   0.11805965086842166,
-   1.5793231999999993
-  ],
-  "chin": [
-   0.0,
-   0.11077965086842165,
-   1.5360799999999997
-  ],
-  "jaw_pivot": [
-   0.0,
-   0.012499650868421641,
-   1.6161599999999992
-  ],
-  "eye_l": [
-   -0.03549,
-   0.08529965086842164,
-   1.672579999999999
-  ],
-  "eye_r": [
-   0.03549,
-   0.08529965086842164,
-   1.672579999999999
-  ],
-  "pelvis": [
-   0.0,
-   -0.031011376790345525,
-   0.9555
-  ],
-  "spine_01": [
-   0.0,
-   -0.03366693641347508,
-   1.0555999999999999
-  ],
-  "spine_02": [
-   0.0,
-   -0.03723441810547499,
-   1.183
-  ],
-  "spine_03": [
-   0.0,
-   -0.040748974873747006,
-   1.3104
-  ],
-  "neck": [
-   0.0,
-   -0.05334513948967729,
-   1.4905799999999996
-  ],
-  "head": [
-   0.0,
-   -0.04606513948967729,
-   1.5633799999999998
-  ],
-  "head_top": [
-   0.0,
-   -0.04606513948967729,
-   1.8109
-  ]
- }
+ "triangles": 39196,
+ "output": "content/characters/daniel_kane/daniel_kane.glb"
 }

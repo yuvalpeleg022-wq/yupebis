@@ -154,7 +154,9 @@
   "face_targets": {
    "expression/units/{race}/eye-left-opened-up": 0.45,
    "expression/units/{race}/eye-right-opened-up": 0.45
-  }
+  },
+  "bloodshot": 0.75,
+  "face_rest_bias": {}
  },
  "daniel": {
   "folder": "daniel_kane",
@@ -310,6 +312,9 @@
   "face_targets": {
    "expression/units/{race}/eye-left-opened-up": 0.25,
    "expression/units/{race}/eye-right-opened-up": 0.25
-  }
+  },
+  "bloodshot": 0.25,
+  "ear_fill": true,
+  "face_rest_bias": {}
  }
 }

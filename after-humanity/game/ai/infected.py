@@ -77,7 +77,14 @@ class Infected:
         self.voice = None
         self.cry_node = self.root.attach_new_node("voice_src")
         self.cry_node.set_z(1.35)
-        self.mouth = MouthDriver(self.actor)
+        # Category 1.1: bone-driven face (expressions, visemes, blinks, gaze); the old jaw-only
+        # MouthDriver remains below for models without a face rig
+        try:
+            from ..characters.face import FaceRig
+            self.face = FaceRig(self.actor, "infected_nurse")
+        except (OSError, KeyError, ValueError):
+            self.face = None
+        self.mouth = self.face if self.face is not None else MouthDriver(self.actor)
         self.events: list[str] = []         # for the test bot / logs
         self.awakened = False
         self.play_anim("kneel_weep", loop=True, blend=0.0)
@@ -310,7 +317,17 @@ class Infected:
 
         elif s == AWAKENING:
             t = self.state_t
-            if t > 2.25:
+            names = self.actor.get_anim_names()
+            if "kneel_look" in names:
+                # 0-1.6 s: hands come down, she looks up at the player and pleads; 1.6-3.6 s: rises;
+                # 3.7 s "...Run." while the infection takes her (transform); chase at 5.0 s (unchanged timing)
+                if t > 1.6 and self.anim == "kneel_look":
+                    self.play_anim("kneel_rise", loop=False, rate=1.25, blend=0.25)
+                if t > 1.2:
+                    self._turn_to(self._heading_to(pl.controller.pos), dt, 70.0)
+                if t > 3.7 and self.anim == "kneel_rise" and "transform" in names:
+                    self.play_anim("transform", loop=False, rate=2.0, blend=0.2)
+            elif t > 2.25:
                 face = self._turn_to(self._heading_to(pl.controller.pos), dt, 120.0)
                 if self.anim != "turn" and not face:
                     self.play_anim("turn", loop=True, blend=0.3)
@@ -418,7 +435,38 @@ class Infected:
         self._update_blend(dt)
         self.root.set_pos(self.pos)
         self.root.set_h(self.h)
+        if self.face is not None:
+            self._update_face()
         self.mouth.update(dt)
+
+    # ------------------------------------------------------------- face performance
+    FACE_BY_STATE = {
+        DORMANT: ({"crying": 0.95}, 0.8), WANDER: ({"exhaustion": 0.6, "sadness": 0.5}, 1.0),
+        RETURN: ({"sadness": 0.7, "exhaustion": 0.5}, 1.2), INVESTIGATE: ({"tension": 0.8, "anger": 0.3}, 0.6),
+        SEARCH: ({"tension": 0.7, "anger": 0.45}, 0.6), CHASE: ({"snarl": 1.0}, 0.25),
+        ATTACK: ({"snarl": 1.0, "anger": 0.3}, 0.12), STAGGER: ({"pain": 1.0}, 0.1),
+        LUCID: ({"crying": 0.9, "pain": 0.3}, 0.3),
+    }
+
+    def _update_face(self):
+        f = self.face
+        s, t = self.state, self.state_t
+        if s == AWAKENING:
+            if t < 1.4:
+                target = ({"fear": 0.9, "crying": 0.5}, 0.5)       # "Please... don't let me hurt anyone."
+            elif t < 3.7:
+                target = ({"fear": 1.0, "pain": 0.35}, 0.6)
+            elif t < 4.3:
+                target = ({"fear": 0.6, "pain": 0.8}, 0.2)         # "...Run." - it is taking her
+            else:
+                target = ({"snarl": 1.0}, 0.35)
+        else:
+            target = self.FACE_BY_STATE.get(s, ({"neutral": 1.0}, 0.5))
+        if target[0] != getattr(self, "_face_target", None):
+            self._face_target = target[0]
+            f.mix_expressions(target[0], blend=target[1])
+        looking = s in (AWAKENING, CHASE, ATTACK, LUCID) and not (s == AWAKENING and self.state_t < 0.6)
+        f.look_at(self.game.player.camera.eye_pos() if looking else None)
 
     def _animate_locomotion(self, dt):
         s = self.state
@@ -449,7 +497,10 @@ class Infected:
         self.awakened = True
         self.set_state(AWAKENING)
         self.game.audio.layer_stop("okafor_cry", 0.4)
-        self.play_anim("kneel_rise", loop=False, blend=0.3)
+        if "kneel_look" in self.actor.get_anim_names():
+            self.play_anim("kneel_look", loop=False, rate=1.6, blend=0.3)
+        else:
+            self.play_anim("kneel_rise", loop=False, blend=0.3)
         self.say("ok_please_slow", 0.2)
         self.game.audio.play("sfx_stinger", 0.55)
         self.say("ok_run", 3.7)

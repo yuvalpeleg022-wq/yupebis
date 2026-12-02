@@ -83,15 +83,17 @@ class OpeningCinematic:
         if not p.exists():
             return
         a = Actor(path_str(p))
-        body = a.find("**/body")
         arms = a.find("**/fp_arms")
-        if not arms.is_empty() and not body.is_empty():
-            body.hide()
+        if not arms.is_empty():
+            # only the first-person arms: hide body, head parts, eyes, teeth, hair (Category 1.1 model)
+            for gn in a.find_all_matches("**/+GeomNode"):
+                if gn.get_name() != "fp_arms":
+                    gn.hide()
         # pivot at the eye, pitched up so the raised hands sit inside the vertical field of view
         pivot = self.base.camera.attach_new_node("fp_pivot")
         pivot.set_p(30.0)
         a.reparent_to(pivot)
-        eye = 1.68           # eye height of Daniel's rig at 1.82 m
+        eye = 1.66           # eye height of Daniel's rebuilt rig at 1.82 m (rig_report.json, parts.eye_*)
         a.set_pos(0.0, -0.06, -eye)
         self.hands_pivot = pivot
         a.set_bin("fixed", 0)

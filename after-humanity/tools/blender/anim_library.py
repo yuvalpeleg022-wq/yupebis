@@ -166,6 +166,20 @@ class Poser:
         self.local(f"thumb_02_{s}", 0, 0, sign * t * 0.7)
         self.local(f"thumb_03_{s}", 0, 0, sign * t * 0.6)
 
+    def fingers_ind(self, s, curls, thumb=None, spread=0.0):
+        """Independent articulation: curls = [index, middle, ring, pinky] degrees."""
+        if not self.has_fingers:
+            return
+        sign = -1 if s == "l" else 1
+        for i, (f, c) in enumerate(zip(("index", "middle", "ring", "pinky"), curls)):
+            self.local(f"{f}_01_{s}", 0, 0, sign * c * 0.8 + sign * spread * (i - 1.5) * -4)
+            self.local(f"{f}_02_{s}", 0, 0, sign * c * 1.05)
+            self.local(f"{f}_03_{s}", 0, 0, sign * c * 0.75)
+        t = (sum(curls) / 4) * 0.5 if thumb is None else thumb
+        self.local(f"thumb_01_{s}", 0, 0, sign * t * 0.5)
+        self.local(f"thumb_02_{s}", 0, 0, sign * t * 0.7)
+        self.local(f"thumb_03_{s}", 0, 0, sign * t * 0.6)
+
     # ---- helpers producing rest-space targets
     def hang_wrist(self, s, pitch=0.0, abd=0.0, elbow=10.0):
         """FK-style wrist target (rest space): arm hangs, pitched fwd/back, abducted, elbow bent."""
@@ -209,11 +223,26 @@ def base_params(P: Poser, infected=True):
     return prm
 
 
+def tremble(prm, t, amp=1.0, seed=0.0):
+    """Involuntary tremor: small high-frequency noise on spine, head, wrists and finger curl."""
+    def n(f, ph):
+        return math.sin(2 * math.pi * f * t + ph + seed) * 0.6 + math.sin(2 * math.pi * f * 1.73 * t + ph * 2.1 + seed) * 0.4
+    sp = prm["spine"]
+    prm["spine"] = [(a + amp * 0.8 * n(7.1, i), b + amp * 0.6 * n(6.3, i + 2), c + amp * 0.5 * n(8.2, i + 4))
+                    for i, (a, b, c) in enumerate(sp)]
+    for k, s in enumerate(("l", "r")):
+        prm["wrist"][s] = prm["wrist"][s] + Vector((amp * 0.0025 * n(9.0, k), amp * 0.002 * n(8.1, k + 1),
+                                                    amp * 0.0025 * n(10.3, k + 2)))
+        prm["curl"][s] = prm["curl"][s] + amp * 2.0 * n(11.0, k + 3)
+    return prm
+
+
 def copy_params(p):
     out = {}
     for k, v in p.items():
         if isinstance(v, dict):
-            out[k] = {kk: (vv.copy() if isinstance(vv, Vector) else vv) for kk, vv in v.items()}
+            out[k] = {kk: (vv.copy() if isinstance(vv, Vector) else (list(vv) if isinstance(vv, list) else vv))
+                      for kk, vv in v.items()}
         elif isinstance(v, list):
             out[k] = list(v)
         elif isinstance(v, Vector):
@@ -251,7 +280,11 @@ def apply_params(P: Poser, prm):
         P.leg(s, prm["ankle"][s], prm["fpitch"][s], prm["kpole"][s])
     for s in ("l", "r"):
         P.arm(s, prm["wrist"][s], prm["epole"][s], prm["haim"][s], prm["htwist"][s], prm["clav"][s])
-        P.fingers(s, prm["curl"][s])
+        fi = prm.get("fingers", {}).get(s)
+        if fi is not None:
+            P.fingers_ind(s, fi, prm.get("thumb", {}).get(s))
+        else:
+            P.fingers(s, prm["curl"][s])
     if "jaw" in P.pb:
         P.local("jaw", prm["jaw"], 0, 0)
 
@@ -478,8 +511,24 @@ def infected_clips(P: Poser, W: ClipWriter):
         # sobs: bursts of fast shudders
         burst = max(0.0, math.sin(2 * math.pi * u * 2 + 0.7)) ** 3
         sob = burst * math.sin(2 * math.pi * t * 4.5)
-        apply_params(P, kneel_params(rock, sob, 1.0))
+        apply_params(P, tremble(kneel_params(rock, sob, 1.0), t, 0.6))
     W.write("kneel_weep", 3 * fps, kneel_weep, loop=True)
+
+    # ---------------------------------------------------------------- kneel, stop crying, look up at the player
+    def kneel_look(t, u, f):
+        hands = 1.0 - smooth((t - 0.5) / 1.1)
+        sob = math.sin(2 * math.pi * t * 4.5) * max(0.0, 1.0 - t / 1.2)
+        prm = kneel_params(0.0, sob, hands)
+        up = smooth((t - 0.9) / 1.0)
+        sp = prm["spine"]
+        prm["spine"] = [sp[0], sp[1], (sp[2][0] - 6 * up, 0, 0), (sp[3][0] - 16 * up, 0, 0),
+                        (sp[4][0] - 30 * up, 0, sp[4][2] * (1 - up))]
+        for s, sg in (("l", -1), ("r", 1)):
+            prm["fingers"] = prm.get("fingers", {})
+            # fingers uncurl one by one as the hands come down
+            prm["fingers"][s] = [lerp(8, 30, 1 - hands) + 6 * math.sin(t * 3 + i) * (1 - hands) for i in range(4)]
+        apply_params(P, tremble(prm, t, 0.7 + 0.5 * up, 1.0))
+    W.write("kneel_look", round(2.6 * fps), kneel_look)
 
     # ---------------------------------------------------------------- kneel -> stand
     k0 = kneel_params(0, 0, 1.0)
@@ -501,9 +550,30 @@ def infected_clips(P: Poser, W: ClipWriter):
         elif t < 2.2:
             prm = blend_params(half, stand, smooth((t - 1.3) / 0.9))
         else:
-            prm = stand
-        apply_params(P, prm)
+            prm = copy_params(stand)
+        apply_params(P, tremble(prm, t, 1.0, 2.0))
     W.write("kneel_rise", round(2.5 * fps), kneel_rise)
+
+    # ---------------------------------------------------------------- pleading while speaking (standing)
+    plead = copy_params(base)
+    plead["spine"] = [(6, 0, 0), (8, 0, 0), (6, 0, 0), (-2, 0, 0), (-6, 0, 2)]
+    for s, sg in (("l", -1), ("r", 1)):
+        plead["wrist"][s] = P.hang_wrist(s, pitch=48, abd=10, elbow=78) + Vector((-sg * 0.06, 0.04, 0.0))
+        plead["haim"][s] = Vector((sg * 0.2, 1.0, 0.4))
+        plead["htwist"][s] = sg * math.radians(70)        # palms up / open
+        plead["curl"][s] = 14.0
+
+    def plead_speak(t, u, f):
+        prm = blend_params(base, plead, smooth(t / 0.6))
+        ph = 2 * math.pi * u
+        for s, k in (("l", 0.0), ("r", 1.3)):
+            prm["fingers"] = prm.get("fingers", {})
+            prm["fingers"][s] = [12 + 8 * math.sin(ph * 2 + k + i * 0.7) for i in range(4)]
+        prm["spine"][4] = (prm["spine"][4][0] + 3 * math.sin(ph * 3), 4 * math.sin(ph), prm["spine"][4][2])
+        apply_params(P, tremble(prm, t, 1.2, 3.0))
+    W.write("plead", round(3.0 * fps), plead_speak, loop=True)
+
+
 
     # ---------------------------------------------------------------- turn in place (stepping)
     def turn(t, u, f):
@@ -539,6 +609,31 @@ def infected_clips(P: Poser, W: ClipWriter):
         apply_params(P, prm)
     W.write("clutch_head", round(2.2 * fps), clutch_head)
 
+    # ---------------------------------------------------------------- transformation: distress -> infected aggression
+    snap = copy_params(base)
+    snap["pelvis"] = base["pelvis"] + Vector((0, 0.05, -0.06))
+    snap["spine"] = [(10, 0, 0), (12, 0, 0), (8, 0, 0), (-14, 0, 0), (-18, 0, 0)]
+    for s, sg in (("l", -1), ("r", 1)):
+        snap["wrist"][s] = P.hang_wrist(s, pitch=40, abd=38, elbow=70)
+        snap["curl"][s] = 55.0
+    snap["jaw"] = 14.0
+
+    def transform(t, u, f):
+        if t < 0.5:
+            prm = blend_params(base, clutch, smooth(t / 0.5))
+        elif t < 1.5:
+            prm = copy_params(clutch)
+            spasm = math.sin(2 * math.pi * t * 7) * (1.0 - (t - 0.5))
+            prm["spine"][3] = (prm["spine"][3][0] + 6 * spasm, 10 * spasm, 0)
+            prm["spine"][4] = (prm["spine"][4][0] + 8 * spasm, -12 * spasm, 6 * spasm)
+        elif t < 1.75:
+            prm = blend_params(clutch, snap, smooth((t - 1.5) / 0.25))     # head snaps up
+        else:
+            prm = copy_params(snap)
+            prm["spine"][4] = (snap["spine"][4][0] + 2 * math.sin(2 * math.pi * t * 3), 0, 0)
+        apply_params(P, tremble(prm, t, 1.6 if t < 1.5 else 0.8, 4.0))
+    W.write("transform", round(2.6 * fps), transform)
+
     # ---------------------------------------------------------------- search (look around)
     def search(t, u, f):
         prm = copy_params(base)
@@ -573,6 +668,31 @@ def survivor_clips(P: Poser, W: ClipWriter):
     W.write("walk", round(T * fps), walk, loop=True)
     W.clips["walk"]["speed"] = speed
 
+    rspeed, rT = 3.9, 0.68
+    def run(t, u, f):
+        prm = gait(P, base, u, rspeed, rT, stance=0.38, lift=0.10, kick=0.24, bob=0.024, sway=0.012,
+                   yaw_amp=7.0, arm_amp=34.0, elbow=(55, 90), lean=12.0, lowering=0.045)
+        for s in ("l", "r"):
+            prm["curl"][s] = 35.0
+        apply_params(P, prm)
+    W.write("run", round(rT * fps), run, loop=True)
+    W.clips["run"]["speed"] = rspeed
+
+    # disoriented, irregular breathing (after waking)
+    def breath_heavy(t, u, f):
+        prm = copy_params(base)
+        ph = 2 * math.pi * u
+        # irregular: two quick breaths, a held one, a long exhale
+        br = 0.6 * math.sin(ph * 3) + 0.4 * math.sin(ph * 5 + 1.3) * max(0.0, math.sin(ph))
+        prm["spine"] = [(3, 0, 0), (5 + 2.2 * br, 0, 0), (5 + 2.8 * br, 0, 0), (8 - 2 * br, 6 * math.sin(ph * 0.5), 0),
+                        (10 - 3 * br, -8 * math.sin(ph * 0.5 + 0.4), 3 * math.sin(ph))]
+        prm["clav"] = {"l": (1 + 2.5 * br, -1), "r": (1 + 2.5 * br, 1)}
+        prm["pelvis"] = base["pelvis"] + Vector((0.01 * math.sin(ph), 0, -0.004 * br))
+        for s in ("l", "r"):
+            prm["curl"][s] = 22.0
+        apply_params(P, tremble(prm, t, 0.5, 5.0))
+    W.write("breath_heavy", round(5.0 * fps), breath_heavy, loop=True)
+
     # first person: hands rise into view, palms turn up, then down, tremble
     sh_l = Vector(P.rest["upperarm_l"].translation)
     eye_h = Vector(P.L["eye_l"]).z
@@ -589,8 +709,15 @@ def survivor_clips(P: Poser, W: ClipWriter):
             prm["epole"][s] = Vector((sg * 0.8, -0.3, -1))
             prm["haim"][s] = Vector((sg * 0.25, 1.0, 0.35)) if rise > 0.05 else None
             prm["htwist"][s] = sg * math.radians(lerp(-80, 95, palms_up)) * rise
-            # fused generated hands tear if fingers curl independently: keep them together, small curl
-            prm["curl"][s] = 6.0 + 3.0 * math.sin(t * 1.7 + (0 if s == "l" else 1))
+            # real five-finger hands (Category 1.1): fingers flex one after another (checking each finger),
+            # then curl into loose fists as the palms turn down
+            prm["curl"][s] = 8.0
+            wave = [max(0.0, math.sin(2 * math.pi * (t - 2.0) * 0.9 - i * 0.9)) for i in range(4)]
+            fist = smooth((t - 4.6) / 0.8) - smooth((t - 6.0) / 0.6)
+            prm["fingers"] = prm.get("fingers", {})
+            prm["fingers"][s] = [8 + 55 * wave[i] * (1 - fist) * (2.0 <= t <= 4.4) + 60 * fist for i in range(4)]
+            prm["thumb"] = prm.get("thumb", {})
+            prm["thumb"][s] = 10 + 40 * fist
         apply_params(P, prm)
     W.write("fp_examine_hands", round(7.5 * fps), examine)
 

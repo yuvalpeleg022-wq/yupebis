@@ -69,6 +69,30 @@ SHAPE = {
 }
 CHANNELS = list(SHAPE["X"].keys())
 
+# ---- Category 1.1: fine viseme set used by the in-game face rig (game/characters/face.py)
+VISEMES2 = ["rest", "A", "E", "I", "O", "U", "MBP", "FV", "L", "SZ", "TH", "WQ", "ETC"]
+VIS2_OF = {
+    "p": "MBP", "b": "MBP", "m": "MBP",
+    "f": "FV", "v": "FV",
+    "θ": "TH", "ð": "TH",
+    "l": "L", "ɫ": "L",
+    "s": "SZ", "z": "SZ", "ʃ": "SZ", "ʒ": "SZ", "tʃ": "SZ", "dʒ": "SZ",
+    "w": "WQ", "r": "WQ", "ɹ": "WQ",
+    "uː": "U", "u": "U", "ʊ": "U",
+    "o": "O", "ɔː": "O", "ɔ": "O", "ɒ": "O",
+    "ɑː": "A", "ɑ": "A", "a": "A", "æ": "A", "ʌ": "A",
+    "ɛ": "E", "e": "E", "ə": "E", "ɐ": "E", "ɜː": "E", "ɝ": "E", "ɚ": "E", "ɪə": "E", "eə": "E",
+    "iː": "I", "i": "I", "ɪ": "I", "j": "I",
+    "t": "ETC", "d": "ETC", "n": "ETC", "k": "ETC", "ɡ": "ETC", "g": "ETC", "ŋ": "ETC", "h": "ETC",
+    "ɾ": "ETC", "ʔ": "ETC",
+}
+DIPHTHONG = {"aɪ": ("A", "I"), "aʊ": ("A", "U"), "eɪ": ("E", "I"), "oʊ": ("O", "U"), "əʊ": ("O", "U"),
+             "ɔɪ": ("O", "I")}
+# how strongly loudness scales the shape (open vowels follow the voice; closures do not)
+LOUD_SCALED = {"A", "E", "O", "I", "U", "ETC", "L", "TH"}
+# lip rounding and closures are anticipated (coarticulation): they start before the phoneme
+ANTICIPATE = {"WQ": 0.65, "U": 0.55, "O": 0.45, "MBP": 0.5, "FV": 0.45}
+
 
 # ------------------------------------------------------------------ audio
 def load_audio(path: Path, sr=16000) -> np.ndarray:
@@ -162,13 +186,19 @@ def _layout(words, a, b):
     out, t = [], a
     for p, wgt in zip(flat, pw):
         d = (b - a) * wgt / s
-        out.append((t, VISEME_OF.get(p, "B"), d))
+        out.append((t, VISEME_OF.get(p, "B"), d, p))
         t += d
     return out
 
 
 def align(phrases_words, spans):
-    """phrases_words: list of phrases, each a list of words (list of phonemes)."""
+    """phrases_words: list of phrases, each a list of words (list of phonemes).
+    Returns [(t, viseme, duration)] (Category 1 API); see align_ph for the phoneme-carrying variant."""
+    return [(t, v, d) for t, v, d, _ in align_ph(phrases_words, spans)]
+
+
+def align_ph(phrases_words, spans):
+    """As align(), but each entry also carries its IPA phoneme: (t, viseme, duration, phoneme)."""
     phrases = [p for p in phrases_words if p]
     if not spans or not phrases:
         return []
@@ -190,7 +220,7 @@ def curves(timeline, env, duration, rate=100):
     n = int(np.ceil(duration * FPS)) + 1
     target = {c: np.zeros(n) for c in CHANNELS}
     vis = ["X"] * n
-    for t, v, d in timeline:
+    for t, v, d, *_ in timeline:
         i0, i1 = int(t * FPS), max(int((t + d) * FPS), int(t * FPS) + 1)
         for i in range(i0, min(i1, n)):
             vis[i] = v
@@ -224,16 +254,66 @@ def curves(timeline, env, duration, rate=100):
     return frames, changes
 
 
+def viseme_weights(timeline, env, duration, rate=100):
+    """Fine viseme weights per frame (dict viseme -> weight), coarticulated.
+    Diphthongs are split in two targets; rounding/closures are anticipated; every
+    channel uses asymmetric attack/release so shapes overlap like real speech."""
+    n = int(np.ceil(duration * FPS)) + 1
+    V = {v: np.zeros(n) for v in VISEMES2}
+    loud = np.interp(np.arange(n) / FPS, np.arange(len(env)) / rate, env / (np.percentile(env, 98) + 1e-9))
+    loud = np.clip(loud, 0, 1.3)
+    targets = []
+    for t, _v, d, ph in timeline:
+        if ph in DIPHTHONG:
+            a_, b_ = DIPHTHONG[ph]
+            targets += [(t, a_, d * 0.55), (t + d * 0.55, b_, d * 0.45)]
+        else:
+            targets.append((t, VIS2_OF.get(ph, "ETC"), d))
+    speaking = np.zeros(n, bool)
+    for t, v, d in targets:
+        i0 = int(round(t * FPS))
+        i1 = max(int(round((t + d) * FPS)), i0 + 1)
+        pre = ANTICIPATE.get(v, 0.0)
+        if pre:
+            for k in (1, 2):
+                if 0 <= i0 - k < n:
+                    V[v][i0 - k] = max(V[v][i0 - k], pre / k)
+        for i in range(max(0, i0), min(i1, n)):
+            g = 1.0
+            if v in LOUD_SCALED:
+                g = 0.5 + 0.5 * min(1.0, loud[i] * 1.1)
+            V[v][i] = max(V[v][i], g)
+            speaking[i] = True
+    V["rest"][~speaking] = 1.0
+    out = {}
+    for v, tg in V.items():
+        y = np.zeros(n)
+        cur = 0.0
+        att, rel = (0.75, 0.45) if v in ("MBP", "FV") else (0.55, 0.32)
+        for i in range(n):
+            cur += (tg[i] - cur) * (att if tg[i] > cur else rel)
+            y[i] = cur
+        out[v] = y
+    frames = []
+    for i in range(n):
+        tot = sum(out[v][i] for v in VISEMES2) + 1e-6
+        fr = {v: round(float(out[v][i] / max(1.0, tot)), 3) for v in VISEMES2 if out[v][i] > 0.02}
+        frames.append(fr)
+    return frames, [[round(t, 3), v, round(d, 3)] for t, v, d in targets]
+
+
 def process(audio: Path, text: str, out: Path, voice="en-us") -> dict:
     x = load_audio(audio)
     env = envelope(x)
     duration = len(x) / 16000.0
     spans = voiced_spans(env)
     phrases = [phonemize(ph, voice) for ph in split_phrases(text)]
-    tl = align(phrases, spans)
+    tl = align_ph(phrases, spans)
     frames, vis = curves(tl, env, duration)
+    vframes, vtargets = viseme_weights(tl, env, duration)
     data = dict(fps=FPS, duration=round(duration, 3), text=text, voiced_spans=[[round(a, 3), round(b, 3)] for a, b in spans],
-                phonemes=[[round(t, 3), v, round(d, 3)] for t, v, d in tl], visemes=vis, frames=frames)
+                phonemes=[[round(t, 3), v, round(d, 3), ph] for t, v, d, ph in tl], visemes=vis, frames=frames,
+                viseme_set=VISEMES2, viseme_targets=vtargets, vis=vframes)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(data))
     return data

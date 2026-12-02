@@ -529,11 +529,13 @@ def fit_regions(M: MHChar, names, W, G, face):
     lids = wsum(lambda b: b.startswith(("orbicularis", "eye.")))
     lips = wsum(lambda b: b.startswith(("oris", "risorius")))
     headw = wsum(lambda b: b == "head" or is_face_bone(b))
+    nose_wing = wsum(lambda b: b.startswith("levator06"))
     V = G[:n]
     w = np.ones(n)
     w *= 1 - np.clip(hand * 2.0, 0, 1)
     w *= 1 - np.clip((lids - 0.15) * 3.0, 0, 1)
     w *= 1 - np.clip((lips - 0.35) * 3.0, 0, 1)
+    w *= 1 - np.clip((nose_wing - 0.15) * 3.0, 0, 1)      # alar folds fold over when snapped
     eye_z = (face["eye_l"][2] + face["eye_r"][2]) / 2
     mouth_z = (face["lip_up"][2] + face["lip_lo"][2]) / 2
     lip_y = max(face["lip_up"][1], face["lip_lo"][1])
@@ -599,6 +601,40 @@ def surface_fit(V, faces, w0, dmax, ai_bvh, lam=1.5, hair=None, scalp=None, hair
     solve = spla.factorized(A)
     F = np.column_stack([solve(w * D[:, k]) for k in range(3)])
     return F, w
+
+
+def quad_normals(V, F):
+    p0, p1, p2, p3 = V[F[:, 0]], V[F[:, 1]], V[F[:, 2]], V[F[:, 3]]
+    n = np.cross(p1 - p0, p2 - p0) + np.cross(p2 - p0, p3 - p0)
+    return n / (np.linalg.norm(n, axis=1, keepdims=True) + 1e-12)
+
+
+def unfold(V, faces, V_ref, iters=240, thresh=0.25):
+    """Relax vertices of faces whose orientation flipped (vs V_ref) until none remain."""
+    F = np.array(faces)
+    ref = quad_normals(V_ref, F)
+    nb = vert_adjacency(len(V), faces)
+    V = V.copy()
+    bad = []
+    for it in range(iters):
+        bad = np.where((quad_normals(V, F) * ref).sum(1) < thresh)[0]
+        if len(bad) == 0:
+            break
+        vs = set(F[bad].ravel().tolist())
+        ring = set()
+        for v in vs:
+            ring.update(nb[v].tolist())
+        idx = np.array(sorted(vs | ring))
+        if it % 30 == 29:
+            # fallback: stubborn folds go back to the pre-snap shape, carried by the ring's mean displacement
+            core = np.array(sorted(vs))
+            outer = np.array(sorted(ring - vs)) if len(ring - vs) else core
+            disp = (V[outer] - V_ref[outer]).mean(0)
+            V[core] = V_ref[core] + disp
+            continue
+        avg = np.array([V[nb[i]].mean(0) for i in idx])
+        V[idx] = 0.4 * V[idx] + 0.6 * avg
+    return V, len(bad), it
 
 
 def propagate(G_old, G_new_body, extra_idx, k=6):
@@ -674,6 +710,10 @@ def stage_fit(name, cfg):
     F, wused = surface_fit(G2[:13380], M.body_faces, wfit, dmax, ai_bvh, hair=hair, scalp=regions["scalp"],
                            hair_thick=cfg.get("hair_thickness", 0.01))
     body3 = G2[:13380] + F
+    flips0 = int(((quad_normals(body3, np.array(M.body_faces)) *
+                   quad_normals(G2[:13380], np.array(M.body_faces))).sum(1) < 0).sum())
+    body3, left, its = unfold(body3, M.body_faces, G2[:13380])
+    log(f"unfold: {flips0} flipped faces -> {left} after {its} relaxation passes")
     extra = np.arange(13380, len(G2))
     G3 = G2.copy()
     G3[:13380] = body3
@@ -838,6 +878,27 @@ def uv_face_polys(ob, size, faces_sel):
     return out
 
 
+def pushpull_pad(img, mask):
+    """Fill everything outside `mask` with colours pulled from the nearest islands (mip-safe padding)."""
+    import cv2
+    imgs = [img.astype(np.float32) * (mask[..., None] > 0)]
+    ws = [(mask > 0).astype(np.float32)]
+    while min(imgs[-1].shape[:2]) > 4:
+        c = cv2.resize(imgs[-1], (imgs[-1].shape[1] // 2, imgs[-1].shape[0] // 2), interpolation=cv2.INTER_AREA)
+        w = cv2.resize(ws[-1], (ws[-1].shape[1] // 2, ws[-1].shape[0] // 2), interpolation=cv2.INTER_AREA)
+        imgs.append(c)
+        ws.append(w)
+    # normalise each level, then fill from coarse to fine
+    norm = [im / np.maximum(w[..., None], 1e-6) for im, w in zip(imgs, ws)]
+    filled = norm[-1]
+    for lvl in range(len(norm) - 2, -1, -1):
+        up = cv2.resize(filled, (norm[lvl].shape[1], norm[lvl].shape[0]), interpolation=cv2.INTER_LINEAR)
+        w = np.clip(ws[lvl], 0, 1)[..., None]
+        filled = norm[lvl] * w + up * (1 - w)
+    out = np.where(mask[..., None] > 0, img.astype(np.float32), filled)
+    return np.clip(out, 0, 255).astype(np.uint8)
+
+
 def postprocess_textures(name, cfg, ob, M, fit, tight, wide):
     """Composite bake passes, fill misses, repaint eyelid rims and the mouth interior."""
     import cv2
@@ -871,15 +932,68 @@ def postprocess_textures(name, cfg, ob, M, fit, tight, wide):
         if mouth_faces:
             cv2.fillPoly(mouth, uv_face_polys(ob, size, mouth_faces), 255)
         img[mouth > 0] = (38, 30, 92)       # BGR: dark red mouth interior
+        if mi == 0:
+            # eyelids are their own MakeHuman UV islands (x < 0.17); the source bake there holds the AI's
+            # painted eyes/lashes -> repaint with the periorbital skin tone (lid shading comes from geometry)
+            VT = M.base.VT
+            lid_isl = [i for i in sel if np.all(VT[np.array(M.body_fuv[i])][:, 0] < 0.17)]
+            peri = [i for i in sel if 0.12 < lids[M.body_faces[i]].mean() < 0.45 and i not in set(lid_isl)]
+            if lid_isl and peri:
+                pm = np.zeros_like(island)
+                cv2.fillPoly(pm, uv_face_polys(ob, size, peri), 255)
+                tone = np.median(img[(pm > 0) & ~miss], 0)
+                lm = np.zeros_like(island)
+                cv2.fillPoly(lm, uv_face_polys(ob, size, lid_isl), 255)
+                lm = cv2.dilate(lm, np.ones((9, 9), np.uint8))
+                rng_ = np.random.default_rng(3)
+                noise = cv2.GaussianBlur(rng_.normal(0, 6, img.shape[:2]).astype(np.float32), (0, 0), 3)
+                fill = np.clip(tone[None, None, :] + noise[..., None], 0, 255).astype(np.uint8)
+                img[lm > 0] = fill[lm > 0]
+                log(f"eyelid islands repainted with periorbital tone {tone.astype(int).tolist()}")
+        if cfg.get("ear_fill") and mi == 0:
+            ears = np.zeros_like(island)
+            ear_v = fit["region_ears"]
+            ear_faces = [i for i in sel if ear_v[M.body_faces[i]].all()]
+            if ear_faces:
+                cv2.fillPoly(ears, uv_face_polys(ob, size, ear_faces), 255)
+                skin_sel = (island > 0) & (ears == 0) & (mouth == 0) & (rim == 0) & ~miss
+                face_px = img[skin_sel]
+                lum = face_px.sum(1)
+                med = np.median(face_px[(lum > np.percentile(lum, 40)) & (lum < np.percentile(lum, 80))], 0)
+                shade = cv2.GaussianBlur(img, (0, 0), 6).astype(np.float32)
+                shade = shade.sum(2, keepdims=True) / max(1.0, float(shade[ears > 0].sum(1).mean()))
+                ear_col = np.clip(med[None, None] * (0.75 + 0.25 * shade), 0, 255).astype(np.uint8)
+                img[ears > 0] = ear_col[ears > 0]
+        if mi == 1:
+            # hands: the source had fused mitten hands with painted stripes -> forearm skin tone
+            hand_v = fit["region_hand"]
+            col_ = {nm: i for i, nm in enumerate(names)}
+            fore = W[:, col_["lowerarm_l"]] + W[:, col_["lowerarm_r"]]
+            hand_f = [i for i in sel if hand_v[M.body_faces[i]].all()]
+            fore_f = [i for i in sel if fore[M.body_faces[i]].min() > 0.7 and not hand_v[M.body_faces[i]].any()]
+            if hand_f and fore_f:
+                fm = np.zeros_like(island)
+                cv2.fillPoly(fm, uv_face_polys(ob, size, fore_f), 255)
+                px = img[(fm > 0) & ~miss].astype(np.float32)
+                lum = px.sum(1)
+                sat = px.max(1) - px.min(1)
+                skin = px[(lum > np.percentile(lum, 35)) & (lum < np.percentile(lum, 90)) & (sat < np.percentile(sat, 70))]
+                tone = np.median(skin, 0)
+                hm = np.zeros_like(island)
+                cv2.fillPoly(hm, uv_face_polys(ob, size, hand_f), 255)
+                hm = cv2.dilate(hm, np.ones((7, 7), np.uint8))
+                rng_ = np.random.default_rng(5)
+                nz = cv2.GaussianBlur(rng_.normal(0, 7, img.shape[:2]).astype(np.float32), (0, 0), 2.5)
+                fill = np.clip(tone[None, None, :] * (1 + nz[..., None] / 120.0), 0, 255).astype(np.uint8)
+                img[hm > 0] = fill[hm > 0]
+                miss = miss & (hm == 0)
+                log(f"hands repainted with forearm tone {tone.astype(int).tolist()} ({len(hand_f)} faces)")
         holes = ((miss | (rim > 0)) & (mouth == 0)).astype(np.uint8) * 255
         img = cv2.inpaint(img, holes, 6, cv2.INPAINT_TELEA)
-        # pad outside the islands so mip-mapping does not bleed black into seams
-        outside = (island == 0).astype(np.uint8) * 255
-        img = cv2.inpaint(cv2.resize(img, (size // 4, size // 4)), cv2.resize(outside, (size // 4, size // 4)), 3,
-                          cv2.INPAINT_TELEA) if False else img
-        bg = cv2.blur(cv2.resize(img, (64, 64), interpolation=cv2.INTER_AREA), (3, 3))
-        bg = cv2.resize(bg, (size, size), interpolation=cv2.INTER_LINEAR)
-        img = np.where(island[..., None] > 0, img, bg)
+        # pad outside the islands so mip-mapping does not bleed black into small islands
+        core = np.zeros_like(island)
+        cv2.fillPoly(core, polys, 255)
+        img = pushpull_pad(img, core)
         p = TEX_DIR / f"{name}_{key}.png"
         cv2.imwrite(str(p), img)
         finals[key] = p
@@ -932,6 +1046,394 @@ def stage_bake(name, cfg):
     log("bake stage done", {k: str(v) for k, v in paths.items()})
 
 
+# ------------------------------------------------------------------ assembly: rig, parts, clips, export
+FPS = 30
+
+
+def finger_flex_axis(J, chain):
+    """Unit axis about which a positive rotation bends the finger chain further (toward the palm)."""
+    a, b, c = (np.array(J(x)) for x in chain)
+    n = np.cross(b - a, c - b)
+    ln = np.linalg.norm(n)
+    return n / ln if ln > 1e-7 else None
+
+
+def seat_eyeball(c, r, bvh, gap=0.0007):
+    """Move the eyeball along +Y so its surface meets the lids around the opening.
+
+    Rays from the eye centre in a ring 14-34 deg off the forward axis hit the inner lid lining; the
+    centre offset d is chosen so the sphere surface lies `gap` behind the median hit in those directions
+    (otherwise the inward-facing lid lining shows as dark crescents)."""
+    c = Vector(c)
+    hits = []
+    for th in np.radians([14, 20, 26, 32]):
+        for ph in np.radians(np.arange(0, 360, 15)):
+            u = Vector((math.sin(th) * math.cos(ph), math.cos(th), math.sin(th) * math.sin(ph)))
+            h = bvh.ray_cast(c, u, 0.05)
+            if h[0] is not None:
+                hits.append((th, h[3]))
+    if len(hits) < 8:
+        return np.array(c), 0.0
+    best, err = 0.0, 1e9
+    for d in np.linspace(-0.004, 0.009, 131):
+        surf = [d * math.cos(th) + math.sqrt(max(r * r - (d * math.sin(th)) ** 2, 0)) for th, _ in hits]
+        e = float(np.median([dist - gap - sf for (th, dist), sf in zip(hits, surf)]))
+        if abs(e) < err:
+            best, err = d, abs(e)
+    best = float(np.clip(best, -0.0015, 0.0015))
+    return np.array(c + Vector((0, best, 0))), best
+
+
+def build_game_rig(M: MHChar, G, H):
+    J = lambda n: M.joint(n, G)  # noqa: E731
+    arm = bpy.data.armatures.new("rig")
+    rig = bpy.data.objects.new("rig", arm)
+    bpy.context.scene.collection.objects.link(rig)
+    bpy.context.view_layer.objects.active = rig
+    rig.select_set(True)
+    bpy.ops.object.mode_set(mode="EDIT")
+    eb = arm.edit_bones
+    fwd, up = Vector((0, 1, 0)), Vector((0, 0, 1))
+
+    def bone(name, head, tail, parent=None, connect=False, roll_to=fwd, z_axis=None, deform=True):
+        b = eb.new(name)
+        h, t = Vector(head), Vector(tail)
+        if (t - h).length < 1e-4:
+            t = h + Vector((0, 0.004, 0))
+        b.head, b.tail = h, t
+        if parent:
+            b.parent = eb[parent]
+            b.use_connect = connect and (eb[parent].tail - h).length < 1e-5
+        if z_axis is not None:
+            b.align_roll(Vector(z_axis))
+        else:
+            axis = (b.tail - b.head).normalized()
+            ref = roll_to if abs(axis.dot(roll_to)) < 0.9 else up
+            b.align_roll(ref)
+        b.use_deform = deform
+        return b
+
+    bone("root", (0, 0, 0), (0, 0.25 * H * 0.4, 0), roll_to=up)
+    bone("pelvis", J("spine05____head"), J("spine04____head"), "root")
+    bone("spine_01", J("spine04____head"), J("spine03____head"), "pelvis", True)
+    bone("spine_02", J("spine03____head"), J("spine01____head"), "spine_01", True)
+    bone("spine_03", J("spine01____head"), J("neck01____head"), "spine_02", True)
+    bone("neck_01", J("neck01____head"), J("head____head"), "spine_03", True)
+    bone("head", J("head____head"), J("head____tail"), "neck_01", True)
+    for s, S in SIDES:
+        sign = -1 if s == "l" else 1
+        bone(f"clavicle_{s}", J(f"clavicle.{S}____head"), J(f"upperarm01.{S}____head"), "spine_03")
+        bone(f"upperarm_{s}", J(f"upperarm01.{S}____head"), J(f"lowerarm01.{S}____head"), f"clavicle_{s}", True)
+        bone(f"lowerarm_{s}", J(f"lowerarm01.{S}____head"), J(f"wrist.{S}____head"), f"upperarm_{s}", True)
+        bone(f"hand_{s}", J(f"wrist.{S}____head"), J(f"finger3-1.{S}____head"), f"lowerarm_{s}", True)
+        # four fingers share an averaged flexion axis (robust); the thumb uses its own plane
+        axes = [finger_flex_axis(J, (f"finger{i}-1.{S}____head", f"finger{i}-2.{S}____head",
+                                     f"finger{i}-3.{S}____tail")) for i in range(2, 6)]
+        axes = [a for a in axes if a is not None]
+        fax = np.mean(axes, 0)
+        fax /= np.linalg.norm(fax)
+        tax = finger_flex_axis(J, (f"finger1-1.{S}____head", f"finger1-2.{S}____head", f"finger1-3.{S}____tail"))
+        if tax is None:
+            tax = fax
+        for fi, fname in enumerate(FINGER_NAMES):
+            ax = tax if fi == 0 else fax
+            for k in range(1, 4):
+                par = f"hand_{s}" if k == 1 else f"{fname}_0{k - 1}_{s}"
+                # anim_library curls fingers about local Z with a side sign: Z = sign * flexion axis
+                bone(f"{fname}_0{k}_{s}", J(f"finger{fi + 1}-{k}.{S}____head"), J(f"finger{fi + 1}-{k}.{S}____tail"),
+                     par, k > 1, z_axis=sign * ax)
+        bone(f"thigh_{s}", J(f"upperleg01.{S}____head"), J(f"lowerleg01.{S}____head"), "pelvis")
+        bone(f"calf_{s}", J(f"lowerleg01.{S}____head"), J(f"foot.{S}____head"), f"thigh_{s}", True)
+        bone(f"foot_{s}", J(f"foot.{S}____head"), J(f"toe3-1.{S}____head"), f"calf_{s}", True, roll_to=up)
+        bone(f"ball_{s}", J(f"toe3-1.{S}____head"), J(f"toe3-3.{S}____tail"), f"foot_{s}", True, roll_to=up)
+    weighted = {b for b, lst in M.skel.weights.items() if len(lst)}
+    for b in M.skel.order:
+        if not is_face_bone(b):
+            continue
+        par = M.skel.bones[b]["parent"]
+        h, t = M.bone_ht(b, G)
+        bone(b, h, t, par if par in eb else "head", deform=b in weighted)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    rig.data["finger_axis"] = "Z_signed"
+    return rig
+
+
+def assign_weights(ob, names, Wrows, max_infl=4):
+    Wr = np.asarray(Wrows, dtype=np.float64)
+    groups = {n: ob.vertex_groups.new(name=n) for n in names}
+    order = np.argsort(-Wr, axis=1)[:, :max_infl]
+    for vi in range(len(Wr)):
+        idx = order[vi]
+        w = Wr[vi, idx]
+        tot = w.sum()
+        if tot <= 0:
+            continue
+        for j, wj in zip(idx, w):
+            if wj > 1e-4:
+                groups[names[j]].add([vi], float(wj / tot), "REPLACE")
+
+
+def bind_rigid(ob, bone_name):
+    vg = ob.vertex_groups.new(name=bone_name)
+    vg.add(list(range(len(ob.data.vertices))), 1.0, "REPLACE")
+
+
+def parent_to_rig(ob, rig):
+    ob.parent = rig
+    mod = ob.modifiers.new("Armature", "ARMATURE")
+    mod.object = rig
+
+
+def pose_unit_tracks(rig, units):
+    """One two-frame clip per MakeHuman face pose unit (NLA track 'fu_<unit>'), exported to a separate
+    offline file and read back in Panda3D by tools/showcase/extract_face_units.py.  Separate clips avoid
+    any dependence on the exporter's frame range."""
+    pb = rig.pose.bones
+    face = [b.name for b in rig.data.bones if is_face_bone(b.name)]
+    for b in pb:
+        b.rotation_mode = "QUATERNION"
+    rig.animation_data_create()
+    for un, bones in units.items():
+        act = bpy.data.actions.new("fu_" + un)
+        rig.animation_data.action = act
+        for bn in face:
+            pb[bn].rotation_quaternion = (1, 0, 0, 0)
+        for bn, R in bones.items():
+            if bn not in pb:
+                continue
+            Rest = rig.data.bones[bn].matrix_local.to_3x3()
+            L = Rest.inverted() @ Matrix([list(r) for r in R]) @ Rest
+            pb[bn].rotation_quaternion = L.to_quaternion()
+        for fr in (1, 2):
+            for bn in face:
+                pb[bn].keyframe_insert("rotation_quaternion", frame=fr, group=bn)
+        rig.animation_data.action = None
+        tr = rig.animation_data.nla_tracks.new()
+        tr.name = "fu_" + un
+        st = tr.strips.new("fu_" + un, 1, act)
+        st.name = "fu_" + un
+    for b in pb:
+        b.rotation_quaternion = (1, 0, 0, 0)
+    return list(units.keys())
+
+
+def export_glb(path):
+    bpy.ops.export_scene.gltf(
+        filepath=str(Path(path).resolve()), export_format="GLB",
+        export_animations=True, export_animation_mode="NLA_TRACKS",
+        export_skins=True, export_morph=False,
+        export_image_format="JPEG", export_jpeg_quality=88,
+        export_def_bones=True, export_force_sampling=True, export_frame_step=1,
+        export_all_influences=False, export_yup=True, export_apply=False,
+    )
+
+
+def stage_assemble(name, cfg):
+    import parts as PT
+    import anim_library
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.context.scene.render.fps = FPS
+    H = cfg["height"]
+    ai, L_ai = load_ai(cfg)
+    ai.name = "_ai_source"
+    M = MHChar(cfg)
+    fit = load_fit(name)
+    G = fit["G3"]
+    names = list(fit["names"])
+    W = fit["W"].astype(np.float64)
+    body, head_face, headw = build_fitted_body(M, fit)
+    for mat in body.data.materials:
+        img = bpy.data.images.load(str(TEX_DIR / f"{name}_{mat.name}.png"))
+        nt = mat.node_tree
+        tex = nt.nodes.new("ShaderNodeTexImage")
+        tex.image = img
+        bsdf = nt.nodes.get("Principled BSDF")
+        nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+        bsdf.inputs["Roughness"].default_value = 0.58
+        if "Specular IOR Level" in bsdf.inputs:
+            bsdf.inputs["Specular IOR Level"].default_value = 0.35
+    for p in body.data.polygons:
+        p.use_smooth = True
+    report = {"character": name, "base": "MakeHuman hm08 (CC0)", "parts": {}}
+
+    # ---- eyes
+    eyes = []
+    body_bvh = build_bvh(G[:13380], M.body_faces)
+    for s, S in SIDES:
+        c = M.joint(f"eye.{S}____head", G)
+        vi = M.base.group_verts(f"helper-{s}-eye")
+        hz = G[vi][:, 2].max() - G[vi][:, 2].min()
+        r = float(np.clip(hz / 2, 0.0115, 0.0128))
+        c, shift = seat_eyeball(c, r, body_bvh)
+        report["parts"].setdefault("eye_seat_shift_mm", {})[s] = round(shift * 1000, 2)
+        tex = PT.eye_texture(cfg["eye_color"], cfg["sclera_tint"], bloodshot=cfg.get("bloodshot", 0.0),
+                             seed=7 if s == "l" else 11)
+        img = PT.image_from_array(f"{name}_eye_{s}", tex, TEX_DIR / f"{name}_eye_{s}.png")
+        ob = PT.eyeball(f"eye_{s}", c, r, img)
+        ob.data.materials.append(PT.pbr_material(f"eye_{s}", rough=0.07, image=img, spec=0.8))
+        bind_rigid(ob, f"eye.{S}")
+        eyes.append(ob)
+        report["parts"][f"eye_{s}"] = {"radius_mm": round(r * 1000, 1), "centre": np.round(c, 4).tolist()}
+
+    # ---- teeth, gums, tongue
+    up = G[M.base.group_verts("helper-upper-teeth")]
+    lo = G[M.base.group_verts("helper-lower-teeth")]
+    sc_ = 1.0 if cfg["macro"]["gender"] > 0.5 else 0.93
+    front_u = up[:, 1].max() - 0.0025
+    half_w = float(min((up[:, 0].max() - up[:, 0].min()) / 2 - 0.004, 0.029 * sc_))
+    edge_u = up[:, 2].min() - 0.0016          # upper incisal edge just below the relaxed upper lip
+    edge_l = lo[:, 2].max() - 0.0008
+    teeth_u = PT.teeth_row("teeth_upper", True, front_u, front_u - 0.044 * sc_, half_w, edge_u, sc_)
+    teeth_l = PT.teeth_row("teeth_lower", False, front_u - 0.0022, front_u - 0.0022 - 0.042 * sc_, half_w - 0.0025,
+                           edge_l, sc_)
+    gums_u = PT.gum_strip("gums_upper", True, front_u - 0.0006, front_u - 0.044 * sc_, half_w, edge_u + 0.0088 * sc_, sc_)
+    gums_l = PT.gum_strip("gums_lower", False, front_u - 0.0028, front_u - 0.0028 - 0.042 * sc_, half_w - 0.0025,
+                          edge_l - 0.0078 * sc_, sc_)
+    enamel = PT.pbr_material("teeth", color=(0.92, 0.88, 0.78) if name == "daniel" else (0.84, 0.80, 0.68),
+                             rough=0.3, spec=0.6)
+    gum_m = PT.pbr_material("gums", color=(0.55, 0.22, 0.23), rough=0.38, spec=0.6)
+    for ob in (teeth_u, teeth_l):
+        ob.data.materials.append(enamel)
+    for ob in (gums_u, gums_l):
+        ob.data.materials.append(gum_m)
+    bind_rigid(teeth_u, "head")
+    bind_rigid(gums_u, "head")
+    bind_rigid(teeth_l, "jaw")
+    bind_rigid(gums_l, "jaw")
+    tongue, tv = PT.mesh_from_helper("tongue", G, M.base, "helper-tongue", subdivide=1)
+    tongue.data.materials.append(PT.pbr_material("tongue", color=(0.52, 0.20, 0.21), rough=0.35, spec=0.6))
+    # subdivided verts: weights from the nearest helper vertices
+    from scipy.spatial import cKDTree
+    tco = co_array(tongue)
+    tree = cKDTree(G[tv])
+    _, nn = tree.query(tco, k=3)
+    assign_weights(tongue, names, W[tv][nn].mean(1))
+    report["parts"]["teeth"] = {"upper": 16, "lower": 16, "arch_half_width_mm": round(half_w * 1000, 1)}
+
+    # ---- eyelashes (helper strips, skinned with the MakeHuman lid weights)
+    lash_m = PT.pbr_material("lashes", color=(0.06, 0.045, 0.035), rough=0.85, spec=0.2)
+    lashes = []
+    for g in ():   # lash helper strips read as black bars / lid smears in close-up -> not used (see report)
+        ob, vids = PT.mesh_from_helper("lash_" + g[7:], G, M.base, g)
+        lco = co_array(ob)
+        from scipy.spatial import cKDTree as _KD
+        _, nnb = _KD(G[:13380]).query(lco)
+        lco = lco + 0.55 * (G[nnb] - lco)
+        set_co(ob, lco)
+        ob.data.materials.append(lash_m)
+        assign_weights(ob, names, W[vids])
+        lashes.append(ob)
+
+    # ---- hair shell from the AI hair blades + albedo bake
+    hair_f = ai_hair_faces(ai, cfg.get("hair_lum", 0.10))
+    # scalp patch of the fitted body, inflated by the hair thickness, closes the hair volume
+    scalp_v = fit["region_scalp"]
+    sp_faces = [f for f in M.body_faces if scalp_v[f].all()]
+    sp_ids = sorted({v for f in sp_faces for v in f})
+    remap = {v: k for k, v in enumerate(sp_ids)}
+    Nb = vertex_normals(G[:13380], M.body_faces)
+    sp_co = G[sp_ids] + Nb[sp_ids] * cfg.get("hair_thickness", 0.01) * 0.8
+    scalp_ob = mesh_object("_scalp", sp_co, [[remap[v] for v in f] for f in sp_faces])
+    hair = PT.hair_shell("hair", ai, hair_f, voxel=cfg.get("hair_voxel", 0.009), scalp=scalp_ob,
+                         thicken=cfg.get("hair_card_thicken", 0.012))
+    bpy.data.objects.remove(scalp_ob, do_unlink=True)
+    # bake hair colour from the hair cards only
+    bm = bmesh.new()
+    bm.from_mesh(ai.data)
+    bm.faces.ensure_lookup_table()
+    bmesh.ops.delete(bm, geom=[bm.faces[i] for i in np.where(~hair_f)[0]], context="FACES")
+    bm.to_mesh(ai.data)
+    bm.free()
+    for o in bpy.context.scene.objects:
+        o.select_set(False)
+    bpy.context.view_layer.objects.active = hair
+    hair.select_set(True)
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.uv.smart_project(angle_limit=math.radians(66), island_margin=0.01)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    hm = PT.pbr_material("hair", color=(0.05, 0.04, 0.035), rough=0.78, spec=0.35)
+    hair.data.materials.append(hm)
+    himg = bpy.data.images.new(f"{name}_hair", 1024, 1024, alpha=False)
+    nt = hm.node_tree
+    hn = nt.nodes.new("ShaderNodeTexImage")
+    hn.image = himg
+    nt.nodes.active = hn
+    sc = bpy.context.scene
+    sc.render.engine = "CYCLES"
+    sc.cycles.samples = 4
+    sc.render.bake.use_selected_to_active = True
+    sc.render.bake.cage_extrusion = 0.025
+    sc.render.bake.max_ray_distance = 0.06
+    sc.render.bake.margin = 8
+    for o in sc.objects:
+        o.select_set(False)
+    ai.select_set(True)
+    hair.select_set(True)
+    bpy.context.view_layer.objects.active = hair
+    bpy.ops.object.bake(type="DIFFUSE", pass_filter={"COLOR"}, use_clear=True)
+    himg.filepath_raw = str(TEX_DIR / f"{name}_hair.png")
+    himg.file_format = "PNG"
+    himg.save()
+    import cv2
+    hp = cv2.imread(str(TEX_DIR / f"{name}_hair.png"))
+    miss = (hp.sum(2) < 4).astype(np.uint8) * 255
+    hp = cv2.inpaint(hp, miss, 5, cv2.INPAINT_TELEA)
+    hmask = np.zeros(hp.shape[:2], np.uint8)
+    cv2.fillPoly(hmask, uv_face_polys(hair, hp.shape[0], range(len(hair.data.polygons))), 255)
+    hp = pushpull_pad(hp, hmask)
+    cv2.imwrite(str(TEX_DIR / f"{name}_hair.png"), hp)
+    himg.reload()
+    nt.links.new(hn.outputs["Color"], nt.nodes["Principled BSDF"].inputs["Base Color"])
+    hair.data.name = "hair"
+    bind_rigid(hair, "head")
+    report["parts"]["hair"] = {"triangles": sum(len(p.vertices) - 2 for p in hair.data.polygons)}
+    bpy.data.objects.remove(ai, do_unlink=True)
+
+    # ---- rig + skinning
+    rig = build_game_rig(M, G, H)
+    assign_weights(body, names, W[:13380])
+    for ob in [body, tongue, teeth_u, teeth_l, gums_u, gums_l, hair] + eyes + lashes:
+        parent_to_rig(ob, rig)
+    report["bones"] = len(rig.data.bones)
+    report["deform_bones"] = sum(1 for b in rig.data.bones if b.use_deform)
+    # ---- body clips (procedural library; landmarks from the new rig)
+    J = lambda n: M.joint(n, G)  # noqa: E731
+    co = G[:13380]
+    near_face = co[(np.abs(co[:, 0]) < 0.01) & (co[:, 2] > J("eye.L____head")[2] - 0.06)]
+    L = {"eye_l": J("eye.L____head").tolist(), "head": J("head____head").tolist(),
+         "nose_tip": near_face[np.argmax(near_face[:, 1])].tolist()}
+    clips = anim_library.author_clips(rig, cfg["clips"], L, H, FPS)
+    report["clips"] = clips
+    if cfg["clips"] == "survivor":
+        fp = RC.make_fp_arms(body)
+        parent_to_rig(fp, rig) if fp.parent is None else None
+        report["fp_arms_vertices"] = len(fp.data.vertices)
+    # single-sided materials: glTF doubleSided would make Panda draw the backs of the inner lid lining,
+    # mouth bag and hair shell (they light black)
+    for mat in bpy.data.materials:
+        mat.use_backface_culling = True
+    out_dir = ROOT / "content" / "characters" / cfg["folder"]
+    out_dir.mkdir(parents=True, exist_ok=True)
+    blend = ROOT / "content" / "_cache" / f"{name}_human.blend"
+    bpy.ops.wm.save_as_mainfile(filepath=str(blend))
+    out = out_dir / f"{cfg['folder']}.glb"
+    export_glb(out)
+    import shutil
+    shutil.copyfile(out, out_dir / f"{cfg['folder']}_game.glb")
+    # ---- face pose units: separate offline file (body clip tracks removed first)
+    for tr in list(rig.animation_data.nla_tracks):
+        rig.animation_data.nla_tracks.remove(tr)
+    report["face_units"] = pose_unit_tracks(rig, mh.load_poseunits())
+    export_glb(ROOT / "content" / "_cache" / f"{cfg['folder']}_faceunits.glb")
+    tris = sum(sum(len(p.vertices) - 2 for p in o.data.polygons) for o in bpy.context.scene.objects
+               if o.type == "MESH" and o.name != "fp_arms")
+    report["triangles"] = tris
+    report["output"] = str(out.relative_to(ROOT))
+    (out_dir / "rig_report.json").write_text(json.dumps(report, indent=1))
+    log(f"assembled {name}: {tris} tris, {report['bones']} bones ({report['deform_bones']} deform) -> {out}")
+
+
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
     ap = argparse.ArgumentParser()
@@ -945,6 +1447,12 @@ def main():
         stage_fit(a.char, cfg)
     elif a.stage == "bake":
         stage_bake(a.char, cfg)
+    elif a.stage == "assemble":
+        stage_assemble(a.char, cfg)
+    elif a.stage == "all":
+        stage_fit(a.char, cfg)
+        stage_bake(a.char, cfg)
+        stage_assemble(a.char, cfg)
     else:
         raise SystemExit(f"unknown stage {a.stage}")
 

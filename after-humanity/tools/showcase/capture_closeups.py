@@ -112,6 +112,8 @@ def main(argv=None):
         lens = PerspectiveLens()
         lens.set_fov(fov)
         s.set_lens(lens)
+        s.set_shadow_caster(True, 1024, 1024)
+        lens.set_near_far(0.3, 8.0)
         n = base.render.attach_new_node(s)
         n.set_pos(*pos)
         n.look_at(*look)
