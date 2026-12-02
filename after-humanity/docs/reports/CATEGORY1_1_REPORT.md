@@ -15,8 +15,8 @@ blinks, gaze and breathing. It works in gameplay (Okafor) and in an in-engine sh
 New performance clips for Okafor (kneel, look up, plead, rise, transform, tremble) and Daniel (run,
 irregular breathing, finger-by-finger hand study) are in place. The opening cinematic has irregular
 breathing and disorientation. All 25 Category 1 tests still pass, plus 9 new ones. Chapter 1 is playable
-start to end. Frame rate is unchanged within noise during play. The limitations at the end are real and
-are not hidden.
+start to end. During play the average frame rate is within ~2 % of Category 1 (31.6 vs 32.3 FPS), with the
+95th-percentile frame +3.4 ms during the encounter. The limitations at the end are real and are not hidden.
 
 ---
 

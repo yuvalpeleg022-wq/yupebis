@@ -39,7 +39,7 @@ Stages (`tools/blender/human/build_human.py`, settings in `characters.json`):
    `tools/blender/anim_library.py`; single-sided materials; export `<c>.glb` / `<c>_game.glb` (identical,
    no morph targets → GPU skinning) + offline `_faceunits.glb` (one 2-frame clip per pose unit).
 
-Result: ≈ 39.2k triangles per character (body 26.8k, hair ≈ 3.7k, eyes 1.7k, teeth/gums/tongue ≈ 6.9k),
+Result: 39.2k triangles per character (body 26.8k; hair ≤ 5k; eyes, teeth, gums and tongue the rest),
 90 joints in Panda3D, 2 × 2048² skin textures + eye and hair textures.
 QA renders: `media/screenshots/d02_build/`, `media/screenshots/d02_blender_validation.jpg`.
 
