@@ -1158,6 +1158,45 @@ def build_game_rig(M: MHChar, G, H):
     return rig
 
 
+def add_ik_controls(rig):
+    """Animator controls in the source .blend: IK targets + pole vectors for arms and legs, with IK
+    constraints at influence 0 (FK by default = what the game exports).  Set 'ik_<limb>' custom
+    property / constraint influence to 1 for IK.  Control bones are non-deforming and are not exported."""
+    bpy.context.view_layer.objects.active = rig
+    bpy.ops.object.mode_set(mode="EDIT")
+    eb = rig.data.edit_bones
+    ctl = {}
+    for s in ("l", "r"):
+        for limb, end, mid, pole_dir in (("leg", "foot", "calf", Vector((0, 0.45, 0))),
+                                         ("arm", "hand", "lowerarm", Vector((0, -0.35, 0)))):
+            e = eb[f"{end}_{s}"]
+            t = eb.new(f"ik_{limb}_{s}")
+            t.head, t.tail = e.head.copy(), e.head + Vector((0, 0.08, 0))
+            t.parent = eb["root"]
+            t.use_deform = False
+            m = eb[f"{mid}_{s}"]
+            p = eb.new(f"pole_{limb}_{s}")
+            p.head = m.head + pole_dir
+            p.tail = p.head + Vector((0, 0, 0.06))
+            p.parent = eb["root"]
+            p.use_deform = False
+            ctl[(limb, s)] = (mid, t.name, p.name)
+    bpy.ops.object.mode_set(mode="POSE")
+    for (limb, s), (mid, tgt, pole) in ctl.items():
+        c = rig.pose.bones[f"{mid}_{s}"].constraints.new("IK")
+        c.name = f"IK_{limb}_{s}"
+        c.target = rig
+        c.subtarget = tgt
+        c.pole_target = rig
+        c.pole_subtarget = pole
+        c.pole_angle = math.radians(-90)
+        c.chain_count = 2
+        c.influence = 0.0
+        rig[f"ik_{limb}_{s}"] = 0.0
+    bpy.ops.object.mode_set(mode="OBJECT")
+    return [n for v in ctl.values() for n in v[1:]]
+
+
 def assign_weights(ob, names, Wrows, max_infl=4):
     Wr = np.asarray(Wrows, dtype=np.float64)
     groups = {n: ob.vertex_groups.new(name=n) for n in names}
@@ -1415,6 +1454,7 @@ def stage_assemble(name, cfg):
         mat.use_backface_culling = True
     out_dir = ROOT / "content" / "characters" / cfg["folder"]
     out_dir.mkdir(parents=True, exist_ok=True)
+    report["ik_controls"] = add_ik_controls(rig)
     blend = ROOT / "content" / "_cache" / f"{name}_human.blend"
     bpy.ops.wm.save_as_mainfile(filepath=str(blend))
     out = out_dir / f"{cfg['folder']}.glb"
@@ -1426,6 +1466,12 @@ def stage_assemble(name, cfg):
         rig.animation_data.nla_tracks.remove(tr)
     report["face_units"] = pose_unit_tracks(rig, mh.load_poseunits())
     export_glb(ROOT / "content" / "_cache" / f"{cfg['folder']}_faceunits.glb")
+    # rig source for animators (IK/FK controls, NLA clips, face units) next to the exported asset
+    src = out_dir / "source"
+    src.mkdir(exist_ok=True)
+    bpy.ops.wm.open_mainfile(filepath=str(blend))
+    bpy.ops.file.pack_all()
+    bpy.ops.wm.save_as_mainfile(filepath=str(src / f"{cfg['folder']}_rig.blend"), compress=True)
     tris = sum(sum(len(p.vertices) - 2 for p in o.data.polygons) for o in bpy.context.scene.objects
                if o.type == "MESH" and o.name != "fp_arms")
     report["triangles"] = tris

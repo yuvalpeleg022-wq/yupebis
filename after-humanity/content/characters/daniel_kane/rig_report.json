@@ -68,6 +68,16 @@
   }
  },
  "fp_arms_vertices": 3736,
+ "ik_controls": [
+  "ik_leg_l",
+  "pole_leg_l",
+  "ik_arm_l",
+  "pole_arm_l",
+  "ik_leg_r",
+  "pole_leg_r",
+  "ik_arm_r",
+  "pole_arm_r"
+ ],
  "face_units": [
   "Rest",
   "LeftBrowDown",
