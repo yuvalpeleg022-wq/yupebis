@@ -150,7 +150,54 @@ Also:
 | Chapter 1 start → end | Bot full route: **CHAPTER COMPLETE** in three separate runs (recorded; unrecorded A/B; unrecorded after the bounds fix). The encounter went through all states: awakening → chase → lucid → search → attack → death → checkpoint reload → stealth retry. |
 
 ## 9. Performance (software rendering only: Mesa llvmpipe, 4 vCPU, no GPU)
-PERF_TABLE
+All numbers were measured on this machine. They are CPU software-rendering numbers and say nothing
+definite about GPU performance.
+
+**A. Full Chapter 1 playthrough (bot, low preset, 1280×720, unrecorded, same machine, back to back)**
+
+| Build | Frames | Avg FPS | p50 ms | p95 ms | p99 ms | 1 % low FPS | Peak RSS MB |
+|---|---|---|---|---|---|---|---|
+| Category 1 baseline (`backup/ah-category1-baseline`) | 10 730 | **32.3** | 28.79 | 48.20 | 61.21 | 16.3 | 1 422 |
+| Category 1.1, first version (infinite character bounds) | 7 680 | 28.2 | 33.43 | 52.06 | 60.60 | 16.5 | 1 401 |
+| **Category 1.1, final** (finite bounds, distance-throttled face) | 8 684 | **31.6** | 29.27 | 51.64 | 62.88 | 15.9 | 1 402 |
+
+Profiles: `profiling/ab_baseline_*.json`, `ab_d02_*.json`, `ab_d02b_*.json`.
+
+- Median frame time: +0.5 ms. Encounter-heavy p95: +3.4 ms. Memory: −20 MB.
+- The first version's −4 ms was my own regression, found by this A/B: infinite bounds meant Okafor was
+  drawn from every room. It was fixed before the final runs.
+- The recorded run (x11grab encoder running alongside, first version) measured 26.5 FPS:
+  `profiling/d02_full_playthrough_*.json`.
+
+**B. Character close-up cost** (`tools/bench/character_bench.py`). Okafor fills much of the screen at
+2 m; she is playing `walk`, with power and the flashlight on. Average frame time in ms:
+
+| Preset / resolution | Rebuilt + face rig | Rebuilt, static face | Category 1 model | Room only (rebuilt run / Cat. 1 run) | Face rig update (Python) |
+|---|---|---|---|---|---|
+| low 1280×720 | 42.07 | 38.27 | 36.08 | 29.22 / 27.72 | 0.58 |
+| medium 1280×720 | 76.42 | 76.50 | 76.82 | 59.09 / 59.57 | 0.49 |
+| high 1280×720 | 137.17 | 137.06 | 136.84 | 116.29 / 114.71 | 0.50 |
+| low 1920×1080 | 63.11 | 62.26 | 63.11 | 53.75 / 54.21 | 0.50 |
+| medium 1920×1080 | 133.07 | 131.69 | 132.42 | 108.41 / 112.22 | 0.56 |
+| high 1920×1080 | 253.76 | 250.21 | 248.09 | 218.47 / 220.92 | 0.52 |
+
+Raw data: `profiling/d02_character_bench_720p_low_medium.txt`, `profiling/d02_character_bench_1080p_720p_high.txt`.
+
+- **Rendering + skinning** a close-up character costs about the same as Category 1 (−1.4 to +4.5 ms,
+  within run-to-run noise, apart from high 1080p where the 39k-triangle character with 2048² textures
+  is ≈ +4.5 ms).
+- **Animation blending** is C++ and part of these numbers.
+- **The facial animation** itself is the face rig's Python update: **0.5–0.6 ms per character per frame**.
+  In the showcase two rigs together averaged 0.80 ms (p95 1.17 ms) over 1 740 frames. Okafor's face
+  updates at ~7.5 Hz when she is more than 9 m from the camera.
+
+**C. Verdict.**
+- **60 FPS at 1080p is not achieved on this machine and is not claimed.** No GPU was available.
+- On this CPU rasteriser the character work costs ≈ 0–4.5 ms per frame on top of a 29–220 ms
+  scene-dependent frame.
+- A GPU measurement is still required: `tools/bench/perf_report.py` and `tools/bench/character_bench.py`
+  run unchanged on GPU hardware.
+
 
 ## 10. Lighting investigation (baked lighting)
 Investigated, **not implemented** in this directive:

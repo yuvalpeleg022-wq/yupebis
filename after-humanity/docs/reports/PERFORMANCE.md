@@ -60,3 +60,11 @@ Max frame times of 0.3–0.7 s are one-off hitches (checkpoint reload, first app
   512–1024 shadow map, one post pass) is modest by GPU standards; verifying 60 FPS @ 1080p and the
   120 FPS / 4K stretch goals requires running `tools/bench/perf_report.py` on GPU hardware.
 - Memory: 1.27–1.45 GB peak RSS during play (Python + Panda3D + decoded textures + llvmpipe buffers).
+
+## Category 1.1 (character upgrade) — measured
+See `docs/reports/CATEGORY1_1_REPORT.md` section 9 for the full tables. In short, on the same machine:
+- Full playthrough at low, 1280×720, unrecorded: Category 1 **32.3 FPS** (p50 28.8 ms) vs Category 1.1
+  **31.6 FPS** (p50 29.3 ms, p95 +3.4 ms during the encounter). Peak RSS 1 402 MB (−20 MB).
+- Close-up character cost at every preset and resolution is within −1.4 to +4.5 ms of the Category 1
+  model. The face rig update is 0.5–0.6 ms per character (Python).
+- Still CPU-only (llvmpipe); 60 FPS at 1080p is not achieved here and not claimed.
