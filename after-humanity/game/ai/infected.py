@@ -140,6 +140,8 @@ class Infected:
                   f"toward={beam_toward:.2f} crouch={pl.controller.crouching} noises={len(noises)}", flush=True)
         if s == DORMANT:
             self.play_anim("kneel_weep", loop=True, blend=0.6)
+            self.awakened = False            # back on her knees: the full encounter can happen again
+            self.awareness = 0.0
 
     def say(self, line, delay=0.0):
         def _go(task=None):
@@ -293,7 +295,11 @@ class Infected:
             else:
                 self.awareness = max(0.0, self.awareness - dt * 0.2)
             for (np_, loud, kind) in noises:
+                if kind in ("generator", "breaker"):
+                    continue                     # machinery through the walls doesn't rouse her
                 occl = not self._los(self.pos + Vec3(0, 0, 1.2), np_ + Vec3(0, 0, 1.0))
+                if occl and kind not in ("door_slam", "exit_bar", "shove"):
+                    continue                     # kneeling, hands over her face: only sharp sounds carry
                 if P.can_hear((self.pos.x, self.pos.y), (np_.x, np_.y), loud * (0.6 if kind in ("walk", "crouch") else 1.0), occl):
                     if kind in ("sprint", "door_slam", "exit_bar", "shove", "land") or loud >= 9:
                         self.awareness = 1.0

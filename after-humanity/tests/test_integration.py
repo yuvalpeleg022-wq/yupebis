@@ -117,6 +117,18 @@ def test_power_puzzle(game):
     assert g.doors.get("D5_reception_quarantine").unlocked
 
 
+def test_okafor_ignores_generator_through_walls(game):
+    from panda3d.core import Point3
+    g = game
+    ok = g.enemies[0]
+    assert ok.state == "dormant"
+    g.player.controller.teleport(Point3(25.6, 2.0, 0))      # generator room, far side of the walls
+    g.emit_noise(Point3(27.6, 1.6, 0), 25.0, "generator")
+    g.emit_noise(Point3(23.1, 2.6, 1.0), 9.0, "breaker")
+    run_for(g, 1.0)
+    assert ok.state == "dormant" and not ok.awakened
+
+
 def test_okafor_wakes_when_approached(game):
     from panda3d.core import Point3
     g = game
