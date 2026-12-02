@@ -1,5 +1,54 @@
 # Character production pipeline
 
+## Category 1.1 (current): AI identity on CC0 MakeHuman anatomy
+
+The Category 1 meshes were single fused AI scans: painted eyes, sealed mouth, mitten hands, torn hair
+blades. They are kept as the **identity source** only; anatomy, topology and rig now come from the CC0
+MakeHuman base mesh. One command per character rebuilds everything (≈ 1 min):
+
+```
+python3 tools/assets/fetch_makehuman.py                         # CC0 MakeHuman asset data -> content/_cache/makehuman
+python3 -I tools/blender/human/build_human.py --char okafor --stage all
+python3 -I tools/blender/human/build_human.py --char daniel --stage all
+python3 tools/showcase/extract_face_units.py                    # face pose units as seen by Panda3D
+python3 tools/lipsync/lipsync.py --all                          # viseme tracks (fine set + legacy channels)
+```
+
+Stages (`tools/blender/human/build_human.py`, settings in `characters.json`):
+
+1. **align** — orthographic albedo/solid renders of the AI mesh and the shaped MakeHuman base; 13 face
+   landmarks (iris centres, eye corners, subnasale, mouth corners, lips, nose tip, chin) measured on a
+   5 mm grid (`media/screenshots/d02_build/*_grid*`) and stored in `characters.json`.
+2. **fit** — macro shape targets (gender/age/muscle/weight/proportions, plus an eye-opening target);
+   skeleton-driven fit (torso: translation along the AI torso centre line; limbs: rotation + clamped
+   stretch onto the AI landmarks); head: least-squares affine on the 13 landmarks + Wendland-RBF residual
+   (bounded, no extrapolation); surface fit: rays along normals to the AI surface, hair/skin classified from
+   the AI albedo (scalp snaps to the hair surface minus hair thickness), eyelids / lips / nose wings / mouth
+   interior / hands / ears excluded and filled harmonically by a constrained Laplacian solve
+   (`min Σ w|F−D|² + λ Σ|Fi−Fj|²`); folded faces are relaxed (and, if stubborn, reverted) until < 12 remain.
+3. **bake** — AI albedo baked onto the MakeHuman UVs with Cycles (selected-to-active, tight + wide pass);
+   a dedicated 2048² head texture (head UV islands repacked) + 2048² body texture; misses inpainted;
+   eyelid islands repainted with the periorbital tone, mouth interior dark red, hands from forearm skin,
+   push-pull padding so mip levels never bleed black into small islands.
+4. **assemble** — eyeballs (seated against the lids by ray casting), 32 individual teeth on a dental arch,
+   gums, tongue (MakeHuman helper), hair shell (AI hair cards thickened → voxel remesh → smoothed → hair
+   albedo baked); game rig = Category 1 body bone names (so the animation library and game code are
+   unchanged) + 35 MakeHuman face bones (88 deforming joints ≤ simplepbr's 100); CC0 skin weights, 4
+   influences; finger rolls from each finger's flexion plane; IK/FK animator controls in the source
+   `.blend` (`content/characters/<c>/source/<c>_rig.blend`, IK constraints at influence 0); body clips from
+   `tools/blender/anim_library.py`; single-sided materials; export `<c>.glb` / `<c>_game.glb` (identical,
+   no morph targets → GPU skinning) + offline `_faceunits.glb` (one 2-frame clip per pose unit).
+
+Result: ≈ 39.2k triangles per character (body 26.8k, hair ≈ 3.7k, eyes 1.7k, teeth/gums/tongue ≈ 6.9k),
+90 joints in Panda3D, 2 × 2048² skin textures + eye and hair textures.
+QA renders: `media/screenshots/d02_build/`, `media/screenshots/d02_blender_validation.jpg`.
+
+The Category 1 pipeline below is kept for history.
+
+---
+
+## Category 1 (superseded)
+
 Status: **working and used for both Chapter 1 characters** (Miriam Okafor — infected nurse; Dr. Daniel Kane).
 Every step is scripted and reproducible; every automatic step is reported so an artist can inspect and correct it.
 

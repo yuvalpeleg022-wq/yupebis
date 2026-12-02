@@ -40,6 +40,15 @@ Windows: `run_game.bat`. Or directly: `python3 -m game.main`.
 Settings (pause menu): mouse sensitivity, invert Y, FOV, head bob, brightness, volumes, subtitles,
 graphics preset (low / medium / high), resolution. Saved to `save/settings.json`.
 
+## Category 1.1 — character upgrade
+Both characters were rebuilt with separate eyes, eyelids, mouth interior, teeth, tongue and
+five-finger hands, plus a bone-driven face. The face runs in the game with expressions, blinks, gaze and
+13-shape viseme lip sync. See `docs/reports/CATEGORY1_1_REPORT.md`.
+```bash
+python3 -m game.main --showcase                    # 58 s in-engine character showcase (real time)
+python3 -m game.main --showcase --capture out.mp4  # same, rendered at a fixed 30 fps and encoded
+```
+
 ## Project layout
 ```
 game/        runtime (Panda3D): core, player, world, ai, narrative, audio, ui, render, save, debug, bot
@@ -57,19 +66,23 @@ pip install bpy==5.1.2 pillow numpy            # Blender as a Python module
 python3 tools/assets/fetch_polyhaven.py        # CC0 textures + models -> content/_cache
 python3 -I tools/assets/optimize_props.py      # -> content/props
 python3 -I tools/blender/build_level.py        # -> content/levels/awakening
-python3 -I tools/blender/rig_character.py --in RAW.glb --out OUT.glb --height 1.66 --clips infected
+python3 tools/assets/fetch_makehuman.py        # CC0 MakeHuman asset data -> content/_cache/makehuman
+python3 -I tools/blender/human/build_human.py --char okafor --stage all   # rebuild a character (Category 1.1)
+python3 -I tools/blender/human/build_human.py --char daniel --stage all
+python3 tools/showcase/extract_face_units.py   # face pose units as the game sees them
 python3 tools/audio/build_audio.py             # 3D AI Studio audio -> content/audio
 python3 tools/lipsync/lipsync.py --all         # viseme tracks (needs espeak-ng)
 ```
 
 ## Testing
 ```bash
-python3 -m pytest -q tests                                           # logic unit tests
+xvfb-run -a python3 -m pytest -q tests                               # 34 tests (logic, engine integration, characters)
 xvfb-run -a python3 tools/bench/validate_level.py                    # doorways, nav connectivity, reachability
 xvfb-run -a python3 -m game.main --skip-menu --bot --quit-on-complete  # automated full playthrough
 tools/record_footage.sh media/footage/run --skip-menu --bot --quit-on-complete
 ```
 
 ## Status
-See `docs/reports/CATEGORY1_REPORT.md` for what is implemented, what is incomplete, and measured performance.
+See `docs/reports/CATEGORY1_REPORT.md` (Chapter 1) and `docs/reports/CATEGORY1_1_REPORT.md` (character
+upgrade) for what is implemented, what is incomplete, and measured performance.
 Engine choice (Panda3D instead of UPBGE in this environment) is explained in `docs/tech/TECH_DECISIONS.md`.

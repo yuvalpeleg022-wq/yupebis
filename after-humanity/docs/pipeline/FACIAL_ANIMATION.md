@@ -1,5 +1,32 @@
 # Facial animation & lip-sync pipeline
 
+## Category 1.1 (current) — bone-driven face rig in the running game
+
+| Part | Where | Status |
+|---|---|---|
+| Face anatomy | separate eyeballs (cornea bulge, procedural iris/sclera), upper + lower eyelids, separated lips, mouth bag, 32 teeth, gums, tongue (`tools/blender/human/`) | working |
+| Face rig | 35 deforming MakeHuman face joints (jaw, eye.L/R, orbicularis03/04 lids, oculi brows, levator cheeks/nose, oris lip ring, risorius corners, tongue chain) with CC0 weights | working |
+| Pose units | 59 MakeHuman face pose units (CC0), baked per character into `content/characters/<c>/<c>_face.json` by `tools/showcase/extract_face_units.py` (read back from the exported glTF in Panda3D, so the data matches what the game sees) | working |
+| Runtime | `game/characters/face.py` `FaceRig`: per frame, weights over units from expression blend + visemes + blinks + gaze + breathing; joint = rest ∘ exp(Σ w·r) — additive in rotation-vector space, GPU skinning unchanged | working, 0.4–0.6 ms/character (Python, measured) |
+| Expressions | neutral, fear, sadness, anger, pain, confusion, shock, crying, exhaustion, tension (+ `snarl` for the infected) with timed cross-blends (`set_expression`, `mix_expressions`) | working |
+| Visemes | rest, A, E, I, O, U, MBP, FV, L, SZ, TH, WQ, ETC — each a combination of jaw, lip-ring, corner, lip-press/roll and tongue units | working |
+| Lip-sync tracks | `tools/lipsync/lipsync.py` now also writes `viseme_targets` and per-frame `vis` weights for the fine set: diphthongs split (aɪ → A+I…), rounding/closures anticipated 1–2 frames (coarticulation), asymmetric attack/release, loudness-scaled openness, `rest` in pauses | regenerated for all 28 lines |
+| Emotion while speaking | expression weights on mouth units are reduced by up to 60 % while visemes are active; upper face (brows, lids, cheeks) keeps the emotion | working |
+| Blinks | 2.4–5.5 s (1.4–3.2 s when afraid), 15 % double blinks, lids close fully over the eye-opening bias | working |
+| Eyes | gaze toward a world point (player camera / camera) + saccades (faster when afraid); upper lids follow vertical gaze | working |
+| In-game use | Okafor (`game/ai/infected.py`): expression per AI state, plea / "...Run." lines lip-synced, eyes on the player during awakening, chase, attack, lucid moments | working |
+| Showcase | `python3 -m game.main --showcase [--capture out.mp4]` | working |
+
+Evidence: `media/screenshots/d02_after/okafor_face_sheet.jpg`, `daniel_face_sheet.jpg` (all expressions and
+visemes rendered by the Panda3D game renderer), `media/footage/d02_showcase_ingame_58s.mp4`,
+`media/footage/d02_gameplay_encounter_okafor.mp4`.
+
+The Category 1 description below is kept for history (jaw-only speech, morph keys on fused AI meshes).
+
+---
+
+## Category 1 (superseded)
+
 ## Components
 
 | Part | Where | Status |
