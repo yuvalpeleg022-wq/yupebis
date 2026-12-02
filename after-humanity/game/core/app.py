@@ -85,6 +85,16 @@ class Game:
         self.title = None
         self.cinematic = None
         self.ending = None
+        # upload every texture / vertex buffer / shader of the level and characters now, instead of
+        # hitching on the first frames that see them (also keeps the first seconds of play deterministic)
+        try:
+            gsg = base.win.get_gsg()
+            base.render.prepare_scene(gsg)
+            base.render2d.prepare_scene(gsg)
+            for _ in range(2):
+                base.graphics_engine.render_frame()
+        except Exception:
+            pass
         self.load_seconds = round(time.perf_counter() - t0, 2)
         self.profiler.context.update(dict(load_seconds=self.load_seconds, quality=settings.quality,
                                           resolution=settings.resolution, level_stats=self.level.stats,
