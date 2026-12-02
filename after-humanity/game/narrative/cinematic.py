@@ -84,6 +84,10 @@ class OpeningCinematic:
             return
         a = Actor(path_str(p))
         arms = a.find("**/fp_arms")
+        from panda3d.core import OmniBoundingVolume
+        for gn in a.find_all_matches("**/+GeomNode"):
+            gn.node().set_bounds(OmniBoundingVolume())
+            gn.node().set_final(True)
         if not arms.is_empty():
             # only the first-person arms: hide body, head parts, eyes, teeth, hair (Category 1.1 model)
             for gn in a.find_all_matches("**/+GeomNode"):
@@ -137,6 +141,30 @@ class OpeningCinematic:
         g.particles.dust_fall(Point3(2.2, 4.0, 0), 50, 1.3, 2.75)
         g.particles.dust_fall(Point3(1.6, 2.8, 0), 25, 1.0, 2.75)
 
+    # ------------------------------------------------------------------ body performance (Category 1.1)
+    GASPS = (8.35, 10.45, 13.3, 14.9, 31.9, 36.45)     # failed sit-up, second try, seeing the hands, "Who are you?", impact
+
+    @staticmethod
+    def _breath(t):
+        """Irregular breathing (metres of camera rise): ragged rhythm + sharp gasps, settling over time."""
+        calm = min(1.0, t / 30.0)
+        rate = 2.9 - 0.9 * calm
+        b = 0.010 * math.sin(t * rate) + 0.005 * math.sin(t * rate * 1.63 + 1.1) * (0.5 + 0.5 * math.sin(t * 0.7))
+        for g in OpeningCinematic.GASPS:
+            d = t - g
+            if 0 <= d < 1.2:
+                b += 0.018 * math.exp(-d * 3.0) * math.sin(min(math.pi, d * 9.0))
+        return b
+
+    @staticmethod
+    def _sway(t):
+        """Disorientation and micro head motion (degrees h, p, r)."""
+        dis = math.exp(-t / 18.0)
+        h = 1.8 * dis * math.sin(t * 0.43) + 0.35 * math.sin(t * 2.3 + 0.5) * (0.4 + dis)
+        p = 1.2 * dis * math.sin(t * 0.61 + 1.0) + 0.3 * math.sin(t * 3.1)
+        r = 3.0 * dis * math.sin(t * 0.37 + 0.3)
+        return Vec3(h, p, r)
+
     # ------------------------------------------------------------------ camera
     def _camera(self, t):
         """Hand-keyed camera performance (world space)."""
@@ -159,7 +187,10 @@ class OpeningCinematic:
         else:
             P.eyelid = min(1.0, 0.15 + (t - 6.7) * 0.9)
         P.blur = max(0.0, 1.0 - max(0.0, t - 5.0) / 6.0)
-        breathe = math.sin(t * 2.6) * 0.012
+        # disorientation: vision swims back out of focus a few times while he comes round
+        for c_ in (9.0, 15.5, 24.0):
+            P.blur = max(P.blur, 0.35 * math.exp(-((t - c_) / 0.7) ** 2))
+        breathe = self._breath(t)
         if t < 8.0:
             pos, hpr = bed + Vec3(0, 0, breathe), lying_hpr + Vec3(math.sin(t * 0.4) * 6, 0, 0)
         elif t < 9.6:            # first attempt to sit up fails
@@ -198,6 +229,9 @@ class OpeningCinematic:
             k = smooth((t - 37.0) / 1.5)
             pos = sit + (stand - sit) * k
             hpr = Vec3(0, 4 * (1 - k), 0)
+        # natural head motion + breathing-driven pitch, faded out so the hand-off pose is exact
+        fade = 1.0 - smooth((t - 36.8) / 1.4)
+        hpr = hpr + self._sway(t) * fade + Vec3(0, breathe * 40.0 * fade, 0)
         self.node.set_pos(self.base.render, pos)
         self.node.set_hpr(self.base.render, hpr)
 

@@ -34,6 +34,8 @@ def parse_args(argv=None):
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--shots", default="", help="comma-separated seconds at which to save screenshots")
     ap.add_argument("--shot-dir", default="", help="directory for --shots")
+    ap.add_argument("--showcase", action="store_true", help="in-engine character showcase (Category 1.1)")
+    ap.add_argument("--capture", default="", help="with --showcase: render at a fixed 30 fps and encode to this .mp4")
     return ap.parse_args(argv)
 
 

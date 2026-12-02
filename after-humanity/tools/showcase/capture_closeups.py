@@ -36,21 +36,21 @@ TARGETS = {"head": "head", "hand_r": "hand_r", "hand_l": "hand_l", "pelvis": "pe
 # target joint, target offset, duration, dialogue line, expression (new face only)
 SHOTS = [
     dict(name="okafor_face_front", char="okafor", clip="idle", target="head", toff=(0, 0.02, 0.07),
-         cam=(0.0, 0.58, -0.16), dur=6.2, lines=[(0.3, "ok_please_slow"), (3.4, "ok_run")], expr="fear"),
+         cam=(0.04, 0.60, -0.10), dur=6.2, lines=[(0.3, "ok_please_slow"), (3.4, "ok_run")], expr="fear"),
     dict(name="okafor_face_34", char="okafor", clip="kneel_weep", target="head", toff=(0, 0.02, 0.06),
-         cam=(0.36, 0.46, -0.18), dur=4.0, lines=[(0.4, "ok_sorry")], expr="crying"),
+         cam=(0.30, 0.44, -0.22), dur=4.0, lines=[(0.4, "ok_sorry")], expr="crying"),
     dict(name="okafor_hands", char="okafor", clip="clutch_head", target="hand_r", toff=(0, 0, 0),
          cam=(0.25, 0.45, 0.10), dur=3.0, lines=[], expr="pain"),
     dict(name="okafor_walk", char="okafor", clip="walk", target="pelvis", toff=(0, 0, -0.05),
-         cam=(1.9, 1.6, 0.25), dur=3.0, lines=[], expr="sadness"),
+         cam=(2.6, 2.0, 0.15), dur=3.0, lines=[], expr="sadness", fov=58),
     dict(name="okafor_run", char="okafor", clip="run", target="pelvis", toff=(0, 0, -0.05),
-         cam=(2.2, 1.2, 0.25), dur=2.2, lines=[], expr="anger"),
+         cam=(2.9, 1.6, 0.15), dur=2.2, lines=[], expr="anger", fov=58),
     dict(name="daniel_face_front", char="daniel", clip="idle", target="head", toff=(0, 0.02, 0.07),
-         cam=(0.0, 0.66, 0.02), dur=4.2, lines=[(0.4, "d_who_are_you"), (2.2, "d_breathe")], expr="confusion"),
+         cam=(0.04, 0.62, -0.02), dur=4.2, lines=[(0.4, "d_who_are_you"), (2.2, "d_breathe")], expr="confusion"),
     dict(name="daniel_hands", char="daniel", clip="fp_examine_hands", target="hand_r", toff=(0, 0, 0),
          cam=(0.15, 0.42, 0.12), dur=4.0, lines=[], expr="shock", clip_start=2.0),
     dict(name="daniel_walk", char="daniel", clip="walk", target="pelvis", toff=(0, 0, -0.05),
-         cam=(2.0, 1.7, 0.25), dur=3.0, lines=[], expr="exhaustion"),
+         cam=(2.8, 2.2, 0.15), dur=3.0, lines=[], expr="exhaustion", fov=58),
 ]
 
 CHARS = {"okafor": "infected_nurse", "daniel": "daniel_kane"}
@@ -63,6 +63,7 @@ def main(argv=None):
     ap.add_argument("--stills", default="")
     ap.add_argument("--res", default="1280x720")
     ap.add_argument("--only", default="", help="comma-separated shot names")
+    ap.add_argument("--models-dir", default="", help="load characters from here (e.g. the Category 1 models)")
     ap.add_argument("--variant", default="game", choices=["game", "full"],
                     help="which exported model to load (game = GPU-skinned runtime asset)")
     a = ap.parse_args(argv)
@@ -101,7 +102,12 @@ def main(argv=None):
     floor.set_color(0.05, 0.05, 0.055, 1)
     wall = base.render.attach_new_node(cm.generate())
     wall.set_pos(0, -3.0, 0)
-    wall.set_color(0.035, 0.037, 0.042, 1)
+    from panda3d.core import Material
+    for card, col in ((floor, (0.05, 0.05, 0.055, 1)), (wall, (0.03, 0.031, 0.035, 1))):
+        m = Material()
+        m.set_base_color(col)
+        m.set_roughness(0.9)
+        card.set_material(m, 1)
 
     # three-point showcase lighting (temporary, allowed for the demo)
     lights = []
@@ -143,10 +149,14 @@ def main(argv=None):
     actors = {}
     drivers = {}
     for key, folder in CHARS.items():
-        d = CHARACTERS / folder
+        d = (Path(a.models_dir) / folder) if a.models_dir else CHARACTERS / folder
         model = d / f"{folder}_game.glb" if a.variant == "game" and (d / f"{folder}_game.glb").exists() \
             else d / f"{folder}.glb"
         act = Actor(path_str(model))
+        from panda3d.core import OmniBoundingVolume
+        for gn in act.find_all_matches("**/+GeomNode"):      # skinned bounds are bind-pose only
+            gn.node().set_bounds(OmniBoundingVolume())
+            gn.node().set_final(True)
         act.reparent_to(base.render)
         act.hide()
         fp = act.find("**/fp_arms")
@@ -199,12 +209,17 @@ def main(argv=None):
         if shot.get("clip_start"):
             act.pose(clip, int(shot["clip_start"] * FPS))
             act.loop(clip, restart=0, fromFrame=int(shot["clip_start"] * FPS))
-        try:
-            tj = act.expose_joint(None, "modelRoot", TARGETS[shot["target"]])
-        except Exception:
-            tj = act
+        def joint(nm):
+            names = {j.get_name() for j in act.get_joints()}
+            return act.expose_joint(None, "modelRoot", nm) if nm in names else None
+        eyes = None
+        if shot["target"] == "head":
+            el, er = joint("eye.L") or joint("eye_l"), joint("eye.R") or joint("eye_r")
+            eyes = (el, er) if el is not None and er is not None else None
+        tj = joint(TARGETS[shot["target"]]) or act
         if a.face == "new" and shot.get("expr"):
             drv.set_expression(shot["expr"], 1.0, blend=0.0)
+        base.cam.node().get_lens().set_fov(shot.get("fov", 32))
         pending = list(shot["lines"])
         nframes = int(shot["dur"] * FPS)
         still_at = {nframes // 2}
@@ -220,7 +235,10 @@ def main(argv=None):
                     audio_events.append((t_global + t, p))
             drv.update(dt)
             # camera follows the target joint, offset in the character's frame
-            tp = tj.get_pos(base.render) + Vec3(*shot["toff"])
+            if eyes:
+                tp = (eyes[0].get_pos(base.render) + eyes[1].get_pos(base.render)) * 0.5 + Vec3(0, 0, -0.035)
+            else:
+                tp = tj.get_pos(base.render) + Vec3(*shot["toff"])
             cx, cy, cz = shot["cam"]
             drift = 0.015 * math.sin(t * 0.7)
             base.cam.set_pos(tp + Vec3(cx + drift, cy, cz))

@@ -41,6 +41,12 @@ class Infected:
         game_model = CHARACTERS / "infected_nurse" / "infected_nurse_game.glb"
         model = game_model if game_model.exists() else CHARACTERS / "infected_nurse" / "infected_nurse.glb"
         self.actor = Actor(path_str(model))
+        # GPU skinning keeps bind-pose bounds: close-range poses (lunge at the camera, kneeling) could be
+        # frustum-culled -> never cull her geometry (a single character; negligible cost)
+        from panda3d.core import OmniBoundingVolume
+        for gn in self.actor.find_all_matches("**/+GeomNode"):
+            gn.node().set_bounds(OmniBoundingVolume())
+            gn.node().set_final(True)
         self.root = game.level.root.attach_new_node("okafor")
         self.actor.reparent_to(self.root)
         self.actor.set_two_sided(False)

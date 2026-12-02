@@ -39,6 +39,7 @@ from .input import InputManager
 
 TITLE, CINEMATIC, PLAY, PAUSE, INVENTORY, DOCUMENT, BREAKER, DEAD, ENDING, DONE = (
     "title", "cinematic", "play", "pause", "inventory", "document", "breaker", "dead", "ending", "done")
+SHOWCASE = "showcase"
 
 
 class Game:
@@ -93,7 +94,12 @@ class Game:
         base.taskMgr.add(self._loop, "game_loop", sort=10)
         self.player.teleport_start = self._teleport_start
         self._teleport_start()
-        if args.checkpoint:
+        self.showcase = None
+        if getattr(args, "showcase", False):
+            from ..narrative.showcase import Showcase
+            self.set_state(SHOWCASE)
+            self.showcase = Showcase(self, capture=getattr(args, "capture", "") or "")
+        elif args.checkpoint:
             self.continue_game()
         elif args.skip_menu:
             self.new_game(skip_intro=args.skip_intro)
@@ -371,6 +377,9 @@ class Game:
         sim = s in (PLAY, CINEMATIC, DEAD, ENDING, DOCUMENT, BREAKER) and s not in (PAUSE, INVENTORY)
         if s == CINEMATIC and self.cinematic:
             self.cinematic.update(dt)
+        if s == SHOWCASE and self.showcase:
+            self.showcase.update(dt)
+            self.particles.update(dt)
         if s == ENDING and self.ending:
             self.ending.update(dt)
         if sim:
@@ -397,7 +406,8 @@ class Game:
         if self.level.update_visibility(cam_pos.x, cam_pos.y):
             self.events.emit("room", room=self.level.current_room.id)
         rooms = {self.level.current_room.id, *self.level.current_room.visible} if self.level.current_room else set()
-        self.lights.update(dt, cam_pos, rooms)
+        if s != SHOWCASE:
+            self.lights.update(dt, cam_pos, rooms)
         self.audio.update(dt)
         self.hud.update(dt)
         self.render.update(dt)
