@@ -7,3 +7,4 @@ media/footage/raw/
 save/
 *.part
 media/footage/*_frames/
+backups/
