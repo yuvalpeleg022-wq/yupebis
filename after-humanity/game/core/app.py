@@ -137,7 +137,7 @@ class Game:
         playing = s == PLAY
         self.player.enabled = playing
         self.input.capture_mouse(playing and not self.args.bot)
-        self.hud.set_visible(s in (PLAY, CINEMATIC, DEAD))
+        self.hud.set_visible(s in (PLAY, CINEMATIC, DEAD, ENDING, DONE))   # ending draws the title card
         if s != PLAY:
             self.interaction.cancel_hold()
             self.hud.set_prompt(None)

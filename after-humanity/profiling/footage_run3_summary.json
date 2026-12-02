@@ -1,0 +1,101 @@
+{
+ "profile": "/home/user/yupebis/after-humanity/profiling/footage_full_20261202_095600.json",
+ "summary": {
+  "frames": 10277,
+  "avg_ms": 32.09,
+  "avg_fps": 31.2,
+  "p50_ms": 30.22,
+  "p95_ms": 50.25,
+  "p99_ms": 61.58,
+  "max_ms": 704.41,
+  "fps_1pct_low": 16.2,
+  "rss_mb_now": 1434.7,
+  "rss_mb_peak": 1446.9
+ },
+ "state": "done",
+ "objective": "Get to the surface.",
+ "flags": {
+  "objective_key": "surface",
+  "said_jammed": true,
+  "recorder_plays": 1,
+  "said_reader": true,
+  "okafor_named": true,
+  "generator_running": true,
+  "power_on": true,
+  "okafor_spoke": true,
+  "exit_attempted": true,
+  "exit_open": true,
+  "exit_sealed": true
+ },
+ "okafor": [
+  [
+   "dormant->awakening",
+   "awakening->chase",
+   "chase->lucid",
+   "lucid->search",
+   "search->investigate",
+   "investigate->chase",
+   "chase->attack",
+   "attack->chase",
+   "chase->attack",
+   "attack->chase",
+   "chase->attack",
+   "attack->chase",
+   "chase->attack",
+   "attack->chase",
+   "chase->attack",
+   "attack->dormant",
+   "dormant->awakening",
+   "awakening->chase",
+   "chase->search",
+   "search->return",
+   "return->dormant"
+  ]
+ ],
+ "spoken": [
+  "rec_01",
+  "d_who_are_you",
+  "d_jammed",
+  "d_counting",
+  "d_chart",
+  "rec_01",
+  "d_you_wanted",
+  "d_please_work",
+  "d_xray",
+  "d_calder",
+  "d_maglock",
+  "d_pipes",
+  "d_card_reader",
+  "d_locked",
+  "d_okafor",
+  "d_someone_alive",
+  "ok_please",
+  "ok_please_slow",
+  "ok_run",
+  "ok_sorry",
+  "d_breathe",
+  "ok_please",
+  "ok_please_slow",
+  "ok_run",
+  "d_sorry",
+  "ok_where",
+  "ok_please2"
+ ],
+ "health": 100.0,
+ "inventory": {
+  "items": {
+   "recorder": 1,
+   "flashlight": 1,
+   "bandage": 2,
+   "keycard": 1
+  },
+  "documents": [
+   "patient_chart",
+   "okafor_log",
+   "visitor_log",
+   "shelter_directive",
+   "hale_memo",
+   "restore_procedure"
+  ]
+ }
+}

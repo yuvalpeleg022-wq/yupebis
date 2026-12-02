@@ -19,7 +19,7 @@ def main(argv):
     for i, (a, b) in enumerate(segs):
         p = tmp / f"part{i:02d}.mp4"
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{a}", "-to", f"{b}", "-i", src,
-                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-c:a", "aac", "-b:a", "160k",
+                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "24", "-c:a", "aac", "-b:a", "160k",
                         "-af", "afade=t=in:d=0.3", str(p)], check=True)
         parts.append(p)
     lst = tmp / "list.txt"
