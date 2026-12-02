@@ -9,12 +9,14 @@ from .config import SAVE_DIR
 QUALITY_PRESETS = {
     # max_lights includes the flashlight
     # render_scale: resolution of the 3D scene buffer relative to the window (upscaled in post)
+    # pcf: shadow-map filter radius in texels (0 = single tap); hemi: ambient multiplier (ground, sky)
+    # char_detail: character material tier (0 = albedo only, 1 = + normal/roughness maps, SSS, hair cards)
     "low": dict(max_lights=3, shadows=False, shadow_size=256, grain=0.035, chroma=0.0, fog=True, msaa=0,
-                render_scale=0.55),
+                render_scale=0.55, pcf=0.0, hemi=(0.75, 1.1), char_detail=1),
     "medium": dict(max_lights=5, shadows=True, shadow_size=512, grain=0.05, chroma=0.6, fog=True, msaa=0,
-                   render_scale=0.75),
+                   render_scale=0.75, pcf=1.0, hemi=(0.75, 1.1), char_detail=1),
     "high": dict(max_lights=8, shadows=True, shadow_size=1024, grain=0.055, chroma=1.0, fog=True, msaa=0,
-                 render_scale=1.0),
+                 render_scale=1.0, pcf=1.5, hemi=(0.75, 1.1), char_detail=1),
 }
 
 

@@ -8,3 +8,4 @@ media/footage/raw/
 *.part
 media/footage/*_frames/
 backups/
+tools/_models/

@@ -88,6 +88,9 @@ class RenderPipeline:
             use_occlusion_maps=False, enable_shadows=pre["shadows"], enable_fog=pre["fog"],
             msaa_samples=pre["msaa"], exposure=0.0, use_330=True, shadow_bias=0.004,
         )
+        from .shader_patches import install_defaults
+        from ..characters.materials import legacy_look
+        install_defaults(base.render, None if legacy_look() else pre)
         quad = self.pbr._post_process_quad
         shader = Shader.load(Shader.SL_GLSL, vertex=str(SHADER_DIR / "post.vert"),
                              fragment=str(SHADER_DIR / "post.frag"))

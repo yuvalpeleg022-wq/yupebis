@@ -4,6 +4,7 @@
     python3 -m game.main --showcase --capture out.mp4     # same, rendered at a fixed 30 fps and encoded
     AH_CHARACTERS_DIR=backups/d02_characters ...          # same shots with another set of character assets
     AH_SC_STILLS=dir                                      # also write full-resolution PNG stills (STILLS times)
+    AH_SC_STILL_TIMES=4.0,33.5 AH_SC_START=3.8 AH_SC_END=4.1 # look-dev: only these stills, short run
 
 Runs inside the game: the real level (Quarantine Chamber), the game's render pipeline (simplepbr +
 post-process), audio/dialogue tracks, the runtime FaceRig and (when the character has look bones) the
@@ -94,6 +95,9 @@ class Showcase:
             pass
         self.ok_face = FaceRig(self.ok, "infected_nurse", seed=3, root=root)
         self.dan_face = FaceRig(self.dan, "daniel_kane", seed=9, root=root)
+        from ..characters.materials import legacy_look
+        if legacy_look():                                   # BEFORE capture: Category 1.1 behaviour
+            self.ok_face.secondary = self.dan_face.secondary = False
         self.heads = {}
         try:
             from ..characters.head import HeadTracker
@@ -124,6 +128,8 @@ class Showcase:
         self.frame_ms = []
         self.stills_dir = os.environ.get("AH_SC_STILLS", "")
         self.stills = list(STILLS)
+        if os.environ.get("AH_SC_STILL_TIMES"):          # look-dev: custom still times
+            self.stills = sorted(float(x) for x in os.environ["AH_SC_STILL_TIMES"].split(","))
         self._build()
         self.debug = bool(os.environ.get("AH_SC_DEBUG"))
         start = float(os.environ.get("AH_SC_START", "0") or 0)
@@ -308,7 +314,7 @@ class Showcase:
             self.look("dan", "cam")
             for tt, dx in ((18.4, 0.5), (19.6, -0.5), (20.8, 0.0), (21.8, 0.25)):
                 self.at(tt, lambda dx=dx: self.look("dan", self.cam_point() + Vec3(0, dx, -0.15 * abs(dx))))
-        shot(17.0, 23.0, "dan", "face", (0.0, 0.34, 0.035), (0, 0.0, 0.012), 14,
+        shot(17.0, 23.0, "dan", "face", (0.0, 0.34, 0.0), (0, 0.0, -0.014), 16,
              "3  Daniel - eyes: blinks, saccades, gaze", d3)
 
         # 4. Daniel's hands
@@ -467,20 +473,16 @@ class Showcase:
             ca, sa = math.cos(ang), math.sin(ang)
             off_local = Vec3(off_local.x * ca - off_local.y * sa, off_local.x * sa + off_local.y * ca, off_local.z)
         if shot["joint"] == "face":
-            # head-aligned frame from the eye and head joints (keeps close-ups on the face when the
-            # head is bowed or turned): right/forward/up
+            # follow the head's yaw (eye axis against world up) so close-ups stay on the face when she
+            # turns her head; heights stay per shot
             left = el - er
+            left.z = 0
+            if left.length_squared() < 1e-8:
+                left = a.get_quat(R).xform(Vec3(-1, 0, 0))
             left.normalize()
-            up_a = (el + er) * 0.5 - self.joints[(shot["who"], "head")].get_pos(R)
-            up_a.normalize()
-            fwd = left.cross(up_a)
+            up = Vec3(0, 0, 1)
+            fwd = left.cross(up)
             fwd.normalize()
-            # do not follow strong head pitch fully: blend with the body frame
-            body_fwd = a.get_quat(R).xform(Vec3(0, 1, 0))
-            fwd = fwd * 0.65 + body_fwd * 0.35
-            fwd.normalize()
-            up = fwd.cross(left)
-            up.normalize()
             right = -left
             cam_pos = target + right * off_local.x + fwd * off_local.y + up * off_local.z
             cam_pos.z = max(cam_pos.z, 0.35)

@@ -136,6 +136,16 @@ class FaceRig:
         self.breath = 0.0
         self.extra = {}                       # direct unit overrides (e.g. tremble), cleared every frame
         self.cost_ms = 0.0
+        # Category 1.2 secondary motion (see _secondary): per-character brow / mouth asymmetry, partial
+        # blinks with variable speed, emotional breathing, lip tremble, jaw tension, hesitation gaze
+        self.secondary = True
+        self.asym = self.rng.uniform(0.08, 0.16) * (1 if self.rng.random() < 0.5 else -1)
+        self.blink_depth = 1.0
+        self.blink_dur = 1.0
+        self.blink_log: list[float] = []
+        self.sob_t = self.rng.uniform(1.5, 3.5)
+        self.sob_phase = -1.0
+        self.avert = 0.0
         self.apply(np.zeros(U))
 
     # ------------------------------------------------------------ control API
@@ -225,10 +235,16 @@ class FaceRig:
             self.blink_t = self.rng.uniform(1.4, 3.2) if fear > 0.4 else self.rng.uniform(2.4, 5.5)
             if self.rng.random() < 0.15:
                 self.blink_t = 0.25           # occasional double blink
+            # irregular blinks: some are partial, closing speed varies (slower when exhausted / sad)
+            tired = self.expr_w.get("exhaustion", 0) + self.expr_w.get("sadness", 0) * 0.5
+            self.blink_depth = 1.0 if self.rng.random() > 0.18 else self.rng.uniform(0.55, 0.8)
+            self.blink_dur = self.rng.uniform(0.85, 1.2) * (1.0 + 0.5 * min(1.0, tired))
+            self.blink_log.append(self.time)
         if self.blink_phase >= 0:
             self.blink_phase += dt
-            ph = self.blink_phase
+            ph = self.blink_phase / self.blink_dur
             c = ph / 0.07 if ph < 0.07 else (1.0 if ph < 0.10 else max(0.0, 1.0 - (ph - 0.10) / 0.12))
+            c *= self.blink_depth
             if ph > 0.22:
                 self.blink_phase = -1.0
             lid_open = w[self.uidx["LeftUpperLidOpen"]] if "LeftUpperLidOpen" in self.uidx else 0.0
@@ -241,6 +257,16 @@ class FaceRig:
             base = self._target_angles()
             jit = 2.5 + 4.0 * fear
             self.gaze_target = base + np.array([self.rng.uniform(-jit, jit), self.rng.uniform(-jit * 0.6, jit * 0.6)])
+            # hesitation: while speaking, or when sad / ashamed, the gaze breaks away (down and to the side)
+            # for a moment, then returns to the target
+            sad = self.expr_w.get("sadness", 0) + self.expr_w.get("crying", 0) * 0.6
+            p_avert = (0.22 if self.speaking else 0.0) + 0.18 * min(1.0, sad)
+            if self.secondary and self.look_point is not None and self.avert <= 0 and self.rng.random() < p_avert:
+                self.gaze_target = base + np.array([self.rng.choice((-1, 1)) * self.rng.uniform(7, 13),
+                                                    -self.rng.uniform(5, 10)])
+                self.saccade_t = self.rng.uniform(0.45, 1.1)
+                self.avert = self.saccade_t
+        self.avert -= dt
         self.gaze += (self.gaze_target - self.gaze) * min(1.0, dt * 25.0)
         yaw, pitch = float(np.clip(self.gaze[0], -28, 28)), float(np.clip(self.gaze[1], -20, 18))
         ay = max(self.amp.get("LeftEyeturnLeft", 18.0), 1.0)
@@ -255,17 +281,63 @@ class FaceRig:
         else:
             add({"LeftEyeDown": -pitch / ap, "RightEyeDown": -pitch / ap, "LeftUpperLidClosed": -pitch / 45.0,
                  "RightUpperLidClosed": -pitch / 45.0}, 1.0)
-        # breathing and micro-motion keep the face alive
-        self.breath += dt
-        add({"JawDrop": 0.015 + 0.015 * math.sin(self.breath * 1.6),
+        # breathing and micro-motion keep the face alive (faster, deeper when afraid / crying)
+        arousal = min(1.0, fear + self.expr_w.get("pain", 0) * 0.5) if self.secondary else 0.0
+        self.breath += dt * (1.0 + 1.4 * arousal)
+        add({"JawDrop": 0.015 + (0.015 + 0.02 * arousal) * math.sin(self.breath * 1.6),
              "LeftInnerBrowUp": 0.04 * math.sin(self.time * 0.37),
              "RightInnerBrowUp": 0.04 * math.sin(self.time * 0.41 + 1.0)}, 1.0)
+        if self.secondary:
+            self._secondary(w, dt, add, talking)
         add(self.rest_bias, 1.0)
         add(self.extra, 1.0)
         self.extra = {}
         np.clip(w, -0.2, 1.6, out=w)
         self.apply(w)
         self.cost_ms = (_t.perf_counter() - t0) * 1000.0
+
+    def _secondary(self, w, dt, add, talking):
+        """Category 1.2 emotional secondary motion: small, irregular, never cartoon-sized."""
+        ew = self.expr_w
+        t = self.time
+        fear = ew.get("fear", 0) + ew.get("shock", 0) * 0.7
+        cry = ew.get("crying", 0)
+        sad = ew.get("sadness", 0)
+        tense = ew.get("tension", 0) + 0.6 * ew.get("anger", 0) + 0.4 * fear
+        # lip / chin tremble (fear, crying): incommensurate sines = irregular 6-11 Hz shiver
+        tr = min(1.0, 0.6 * fear + cry + 0.4 * sad)
+        if tr > 0.05:
+            n1 = math.sin(t * 41.0) * 0.6 + math.sin(t * 57.3 + 1.3) * 0.4
+            n2 = math.sin(t * 47.9 + 0.7) * 0.6 + math.sin(t * 66.1) * 0.4
+            add({"lowerLipDown": 0.05 * tr * n1, "MouthLeftPullDown": 0.04 * tr * n2,
+                 "MouthRightPullDown": 0.04 * tr * n1, "ChinForward": 0.03 * tr * n2}, 1.0 - 0.7 * min(1.0, talking))
+        # jaw tension / clench (lips pressed, platysma) when not talking
+        if tense > 0.05 and talking < 0.3:
+            k = min(1.0, tense) * (0.8 + 0.2 * math.sin(t * 0.9))
+            add({"MouthLeftPlatysma": 0.10 * k, "MouthRightPlatysma": 0.10 * k, "lowerLipUp": 0.07 * k,
+                 "UpperLipBackward": 0.04 * k}, 1.0)
+        # sob hitches while crying: a quick catch of breath every few seconds
+        if cry > 0.4:
+            self.sob_t -= dt
+            if self.sob_t <= 0 and self.sob_phase < 0:
+                self.sob_phase = 0.0
+                self.sob_t = self.rng.uniform(1.8, 4.0)
+            if self.sob_phase >= 0:
+                self.sob_phase += dt
+                e = math.sin(min(1.0, self.sob_phase / 0.35) * math.pi)
+                add({"JawDrop": 0.07 * e, "LeftInnerBrowUp": 0.12 * e, "RightInnerBrowUp": 0.12 * e,
+                     "NoseWrinkler": 0.08 * e, "LeftUpperLidClosed": 0.08 * e, "RightUpperLidClosed": 0.08 * e}, cry)
+                if self.sob_phase > 0.35:
+                    self.sob_phase = -1.0
+        # asymmetry: one brow (and mouth corner) works harder than the other
+        a = self.asym
+        for left, right in (("LeftInnerBrowUp", "RightInnerBrowUp"), ("LeftOuterBrowUp", "RightOuterBrowUp"),
+                            ("LeftBrowDown", "RightBrowDown"), ("MouthLeftPullDown", "MouthRightPullDown"),
+                            ("MouthLeftPullSide", "MouthRightPullSide")):
+            il, ir = self.uidx.get(left), self.uidx.get(right)
+            if il is not None and ir is not None:
+                w[il] *= 1.0 + a
+                w[ir] *= 1.0 - a
 
     def _target_angles(self):
         """Gaze angles (deg) toward look_point, measured in the actor frame from the head joint

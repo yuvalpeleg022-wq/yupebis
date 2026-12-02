@@ -96,6 +96,20 @@ class Infected:
         except (OSError, KeyError, ValueError):
             self.face = None
         self.mouth = self.face if self.face is not None else MouthDriver(self.actor)
+        # Category 1.2: character materials (normal / roughness maps, SSS, alpha-tested hair) and the
+        # head / neck look-at joints.  Neither touches the root, so perception, navigation and attack
+        # timing are unchanged.
+        self.head = None
+        try:
+            from ..characters.materials import apply_character_materials, legacy_look
+            apply_character_materials(self.actor, game.settings.preset)
+            if self.face is not None and legacy_look():
+                self.face.secondary = False
+            from ..characters.head import HeadTracker
+            ht = HeadTracker(self.actor, face=self.face)
+            self.head = ht if ht.available and not legacy_look() else None
+        except ImportError:
+            self.head = None
         self.events: list[str] = []         # for the test bot / logs
         self.awakened = False
         self.play_anim("kneel_weep", loop=True, blend=0.0)
@@ -455,6 +469,13 @@ class Infected:
             if cam_d < 9.0 or self._face_n % 4 == 0 or self.mouth.speaking:
                 self.mouth.update(self._face_acc)
                 self._face_acc = 0.0
+            if self.head is not None:
+                self.head.update(dt)
+            far = cam_d > 6.0                       # hair LOD: ~30 % of the cards beyond 6 m
+            if far != getattr(self, "_hair_far", None):
+                self._hair_far = far
+                from ..characters.materials import set_hair_lod
+                set_hair_lod(self.actor, far)
         else:
             self.mouth.update(dt)
 
@@ -485,7 +506,14 @@ class Infected:
             self._face_target = target[0]
             f.mix_expressions(target[0], blend=target[1])
         looking = s in (AWAKENING, CHASE, ATTACK, LUCID) and not (s == AWAKENING and self.state_t < 0.6)
-        f.look_at(self.game.player.camera.eye_pos() if looking else None)
+        eye = self.game.player.camera.eye_pos()
+        f.look_at(eye if looking else None)
+        if self.head is not None:
+            # the head follows the eyes; while searching she scans toward where she last saw the player
+            tgt = eye if looking else None
+            if tgt is None and s in (SEARCH, INVESTIGATE) and self.last_seen is not None and self.sees is False:
+                tgt = Point3(self.last_seen.x, self.last_seen.y, 1.45)
+            self.head.set_target(tgt)
 
     def _animate_locomotion(self, dt):
         s = self.state

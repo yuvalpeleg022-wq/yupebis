@@ -131,6 +131,7 @@ class MHChar:
         for f in np.where(self.mouth_faces)[0]:
             mv[self.body_faces[f]] = True
         self.mouth_verts = mv
+        self.head_uv_rotate = cfg.get("head_uv") == "d03"
 
     def mh_to_game(self, P):
         return mh.to_game(P) * self.scale + self.offset
@@ -807,6 +808,13 @@ def build_fitted_body(M: MHChar, fit):
     isl.sort(key=lambda x: -np.prod(x[2] - x[1]))
     main = isl[0]
     mw, mh_ = main[2] - main[1]
+    if getattr(M, "head_uv_rotate", False) and mh_ > mw:
+        # Category 1.2: the main head island is taller than wide -> rotate it 90 degrees so it fills the
+        # texture width (about twice the texel density of the Category 1.1 layout)
+        loops = main[0]
+        c_ = uv[loops] - main[1]
+        uv[loops] = np.stack([mh_ - c_[:, 1], c_[:, 0]], 1) + main[1]
+        mw, mh_ = mh_, mw
     s_main = min(0.98 / mw, 0.80 / mh_)
     uv[main[0]] = (uv[main[0]] - main[1]) * s_main + np.array([0.01, 0.01])
     # small islands in a shelf along the top band
@@ -1084,7 +1092,7 @@ def seat_eyeball(c, r, bvh, gap=0.0007):
     return np.array(c + Vector((0, best, 0))), best
 
 
-def build_game_rig(M: MHChar, G, H):
+def build_game_rig(M: MHChar, G, H, look_bones=False):
     J = lambda n: M.joint(n, G)  # noqa: E731
     arm = bpy.data.armatures.new("rig")
     rig = bpy.data.objects.new("rig", arm)
@@ -1118,8 +1126,17 @@ def build_game_rig(M: MHChar, G, H):
     bone("spine_01", J("spine04____head"), J("spine03____head"), "pelvis", True)
     bone("spine_02", J("spine03____head"), J("spine01____head"), "spine_01", True)
     bone("spine_03", J("spine01____head"), J("neck01____head"), "spine_02", True)
-    bone("neck_01", J("neck01____head"), J("head____head"), "spine_03", True)
-    bone("head", J("head____head"), J("head____tail"), "neck_01", True)
+    if look_bones:
+        # Category 1.2: runtime look-at joints (no skin weights, never keyed by clips).  The game rotates
+        # them on top of the animation (game/characters/head.py) so the head/neck can track a target.
+        n0, h0 = J("neck01____head"), J("head____head")
+        bone("neck_look", n0, n0 + np.array([0, 0, 0.02]), "spine_03", roll_to=fwd)
+        bone("neck_01", n0, h0, "neck_look")
+        bone("head_look", h0, h0 + np.array([0, 0, 0.02]), "neck_01", roll_to=fwd)
+        bone("head", h0, J("head____tail"), "head_look")
+    else:
+        bone("neck_01", J("neck01____head"), J("head____head"), "spine_03", True)
+        bone("head", J("head____head"), J("head____tail"), "neck_01", True)
     for s, S in SIDES:
         sign = -1 if s == "l" else 1
         bone(f"clavicle_{s}", J(f"clavicle.{S}____head"), J(f"upperarm01.{S}____head"), "spine_03")
@@ -1260,7 +1277,8 @@ def export_glb(path):
     bpy.ops.export_scene.gltf(
         filepath=str(Path(path).resolve()), export_format="GLB",
         export_animations=True, export_animation_mode="NLA_TRACKS",
-        export_skins=True, export_morph=False,
+        export_skins=True, export_morph=False, export_tangents=True,
+        export_vertex_color="ACTIVE", export_all_vertex_colors=False,
         export_image_format="JPEG", export_jpeg_quality=88,
         export_def_bones=True, export_force_sampling=True, export_frame_step=1,
         export_all_influences=False, export_yup=True, export_apply=False,
@@ -1281,7 +1299,8 @@ def stage_assemble(name, cfg):
     names = list(fit["names"])
     W = fit["W"].astype(np.float64)
     body, head_face, headw = build_fitted_body(M, fit)
-    for mat in body.data.materials:
+    d03 = cfg.get("head_uv") == "d03"
+    for mat in ([] if d03 else body.data.materials):
         img = bpy.data.images.load(str(TEX_DIR / f"{name}_{mat.name}.png"))
         nt = mat.node_tree
         tex = nt.nodes.new("ShaderNodeTexImage")
@@ -1294,6 +1313,11 @@ def stage_assemble(name, cfg):
     for p in body.data.polygons:
         p.use_smooth = True
     report = {"character": name, "base": "MakeHuman hm08 (CC0)", "parts": {}}
+    if d03:
+        import d03 as D3
+        import strands as ST
+        D3.wire_skin_maps(body, name, TEX_DIR, report)
+    eye_info = {}
 
     # ---- eyes
     eyes = []
@@ -1305,14 +1329,23 @@ def stage_assemble(name, cfg):
         r = float(np.clip(hz / 2, 0.0115, 0.0128))
         c, shift = seat_eyeball(c, r, body_bvh)
         report["parts"].setdefault("eye_seat_shift_mm", {})[s] = round(shift * 1000, 2)
-        tex = PT.eye_texture(cfg["eye_color"], cfg["sclera_tint"], bloodshot=cfg.get("bloodshot", 0.0),
-                             seed=7 if s == "l" else 11)
-        img = PT.image_from_array(f"{name}_eye_{s}", tex, TEX_DIR / f"{name}_eye_{s}.png")
-        ob = PT.eyeball(f"eye_{s}", c, r, img)
-        ob.data.materials.append(PT.pbr_material(f"eye_{s}", rough=0.07, image=img, spec=0.8))
+        if d03:
+            tex, etn = D3.eye_maps(cfg["eye_color"], cfg["sclera_tint"], bloodshot=cfg.get("bloodshot", 0.0),
+                                   seed=7 if s == "l" else 11)
+            img = PT.image_from_array(f"{name}_eye_{s}", tex, TEX_DIR / f"{name}_eye_{s}_d03.png")
+            nimg = PT.image_from_array(f"{name}_eye_{s}_nrm", etn, TEX_DIR / f"{name}_eye_{s}_nrm_d03.png")
+            ob = PT.eyeball(f"eye_{s}", c, r, img)
+            ob.data.materials.append(D3.eye_material(f"eye_{s}", img, nimg))
+        else:
+            tex = PT.eye_texture(cfg["eye_color"], cfg["sclera_tint"], bloodshot=cfg.get("bloodshot", 0.0),
+                                 seed=7 if s == "l" else 11)
+            img = PT.image_from_array(f"{name}_eye_{s}", tex, TEX_DIR / f"{name}_eye_{s}.png")
+            ob = PT.eyeball(f"eye_{s}", c, r, img)
+            ob.data.materials.append(PT.pbr_material(f"eye_{s}", rough=0.07, image=img, spec=0.8))
         bind_rigid(ob, f"eye.{S}")
         eyes.append(ob)
         report["parts"][f"eye_{s}"] = {"radius_mm": round(r * 1000, 1), "centre": np.round(c, 4).tolist()}
+        eye_info[s] = (np.array(c), r)
 
     # ---- teeth, gums, tongue
     up = G[M.base.group_verts("helper-upper-teeth")]
@@ -1363,76 +1396,156 @@ def stage_assemble(name, cfg):
         assign_weights(ob, names, W[vids])
         lashes.append(ob)
 
-    # ---- hair shell from the AI hair blades + albedo bake
-    hair_f = ai_hair_faces(ai, cfg.get("hair_lum", 0.10))
-    # scalp patch of the fitted body, inflated by the hair thickness, closes the hair volume
-    scalp_v = fit["region_scalp"]
-    sp_faces = [f for f in M.body_faces if scalp_v[f].all()]
-    sp_ids = sorted({v for f in sp_faces for v in f})
-    remap = {v: k for k, v in enumerate(sp_ids)}
-    Nb = vertex_normals(G[:13380], M.body_faces)
-    sp_co = G[sp_ids] + Nb[sp_ids] * cfg.get("hair_thickness", 0.01) * 0.8
-    scalp_ob = mesh_object("_scalp", sp_co, [[remap[v] for v in f] for f in sp_faces])
-    hair = PT.hair_shell("hair", ai, hair_f, voxel=cfg.get("hair_voxel", 0.009), scalp=scalp_ob,
-                         thicken=cfg.get("hair_card_thicken", 0.012))
-    bpy.data.objects.remove(scalp_ob, do_unlink=True)
-    # bake hair colour from the hair cards only
-    bm = bmesh.new()
-    bm.from_mesh(ai.data)
-    bm.faces.ensure_lookup_table()
-    bmesh.ops.delete(bm, geom=[bm.faces[i] for i in np.where(~hair_f)[0]], context="FACES")
-    bm.to_mesh(ai.data)
-    bm.free()
-    for o in bpy.context.scene.objects:
-        o.select_set(False)
-    bpy.context.view_layer.objects.active = hair
-    hair.select_set(True)
-    bpy.ops.object.mode_set(mode="EDIT")
-    bpy.ops.mesh.select_all(action="SELECT")
-    bpy.ops.uv.smart_project(angle_limit=math.radians(66), island_margin=0.01)
-    bpy.ops.object.mode_set(mode="OBJECT")
-    hm = PT.pbr_material("hair", color=(0.05, 0.04, 0.035), rough=0.78, spec=0.35)
-    hair.data.materials.append(hm)
-    himg = bpy.data.images.new(f"{name}_hair", 1024, 1024, alpha=False)
-    nt = hm.node_tree
-    hn = nt.nodes.new("ShaderNodeTexImage")
-    hn.image = himg
-    nt.nodes.active = hn
-    sc = bpy.context.scene
-    sc.render.engine = "CYCLES"
-    sc.cycles.samples = 4
-    sc.render.bake.use_selected_to_active = True
-    sc.render.bake.cage_extrusion = 0.025
-    sc.render.bake.max_ray_distance = 0.06
-    sc.render.bake.margin = 8
-    for o in sc.objects:
-        o.select_set(False)
-    ai.select_set(True)
-    hair.select_set(True)
-    bpy.context.view_layer.objects.active = hair
-    bpy.ops.object.bake(type="DIFFUSE", pass_filter={"COLOR"}, use_clear=True)
-    himg.filepath_raw = str(TEX_DIR / f"{name}_hair.png")
-    himg.file_format = "PNG"
-    himg.save()
-    import cv2
-    hp = cv2.imread(str(TEX_DIR / f"{name}_hair.png"))
-    miss = (hp.sum(2) < 4).astype(np.uint8) * 255
-    hp = cv2.inpaint(hp, miss, 5, cv2.INPAINT_TELEA)
-    hmask = np.zeros(hp.shape[:2], np.uint8)
-    cv2.fillPoly(hmask, uv_face_polys(hair, hp.shape[0], range(len(hair.data.polygons))), 255)
-    hp = pushpull_pad(hp, hmask)
-    cv2.imwrite(str(TEX_DIR / f"{name}_hair.png"), hp)
-    himg.reload()
-    nt.links.new(hn.outputs["Color"], nt.nodes["Principled BSDF"].inputs["Base Color"])
-    hair.data.name = "hair"
-    bind_rigid(hair, "head")
-    report["parts"]["hair"] = {"triangles": sum(len(p.vertices) - 2 for p in hair.data.polygons)}
-    bpy.data.objects.remove(ai, do_unlink=True)
+    # ---- Category 1.2: hair cards, brows, lashes, tear line, scalp cap (tools/blender/human/d03.py)
+    hc = cfg.get("hair_cards") if d03 else None
+    extra_parts = []
+    if hc:
+        bpy.data.objects.remove(ai, do_unlink=True)
+        rng = np.random.default_rng(cfg.get("hair_seed", 5))
+        scan_p = ROOT / "content" / "_cache" / "3dai" / "d03" / f"{name}_head_aligned.glb"
+        ctx = D3.HairContext(scan_p, G, M.body_faces, fit["lm3d"], hc)
+        brow_cols = []
+        for i in (105, 66, 334, 296, 52, 282):
+            loc, _, fi, _ = ctx.sbvh.find_nearest(Vector(fit["lm3d"][i]))
+            brow_cols.append(ctx.color(fi, np.array(loc)))
+        brow_rgb = np.median(np.array(brow_cols), 0) * hc.get("brow_gain", 0.8)
+        hair_rgb = np.array(hc.get("rgb", ctx.hair_ref.tolist()))
+        lash_rgb = np.array(hc.get("lash_rgb", (0.035, 0.028, 0.024)))
+        atlas = ST.build_atlas(hair_rgb, brow_rgb, lash_rgb, seed=hc.get("seed", 3), grey=hc.get("grey", 0.0))
+        aimg = D3.atlas_image(f"{name}_strands", atlas, TEX_DIR / f"{name}_strands.png")
+        m_cards = D3.card_material("hair_cards", aimg, 0.38, hc.get("rough", 0.55))
+        m_brows = D3.card_material("brows", aimg, 0.40, 0.7)
+        m_lash = D3.card_material("lashes", aimg, 0.30, 0.6)
+        t0 = time.time()
+        cards, st = D3.build_cards(ctx, "hair_cards", hc["count"], hc["style"], rng, hc["step"], tuple(hc["lmax"]))
+        lod, st_lod = D3.build_cards(ctx, "hair_cards_lod", int(hc["count"] * 0.28), hc["style"], rng,
+                                     hc["step"] * 1.6, tuple(hc["lmax"]), width_scale=1.9, layers=["dense", "mid"])
+        for ob in (cards, lod):
+            ob.data.materials.append(m_cards)
+            bind_rigid(ob, "head")
+        report["parts"]["hair_cards"] = {**st, "seconds": round(time.time() - t0, 1)}
+        report["parts"]["hair_cards_lod"] = st_lod
+        report["parts"]["hair_colour_srgb"] = np.round(hair_rgb, 3).tolist()
+        # scalp cap ("hair"): the scalp faces under the hair, raised 0.8 mm, hair-root coloured
+        scalp_v = fit["region_scalp"] > 0.5
+        Nb = vertex_normals(G[:13380], M.body_faces)
+        cap_faces = []
+        for f in M.body_faces:
+            if not scalp_v[f].all():
+                continue
+            c_ = G[f].mean(0)
+            b_, n_ = ctx.body_nearest(c_)
+            t_, is_h, _ = ctx.outer(b_, n_)
+            if t_ is not None and is_h:
+                cap_faces.append(f)
+        sp_ids = sorted({v for f in cap_faces for v in f})
+        remap = {v: k for k, v in enumerate(sp_ids)}
+        hair = mesh_object("hair", G[sp_ids] + Nb[sp_ids] * 0.0008, [[remap[v] for v in f] for f in cap_faces])
+        hair.data.materials.append(PT.pbr_material("hair", color=tuple(np.clip(hair_rgb * 0.45, 0, 1) ** 2.2),
+                                                   rough=0.85, spec=0.25))
+        bind_rigid(hair, "head")
+        report["parts"]["hair"] = {"role": "scalp cap under the cards",
+                                   "triangles": sum(len(p.vertices) - 2 for p in hair.data.polygons)}
+        # brows
+        brows, Vb = D3.build_brows(ctx, rng, per_brow=hc.get("brow_count", 120))
+        brows.data.materials.append(m_brows)
+        assign_weights(brows, names, D3.weights_nearest(Vb, G[:13380], W[:13380]))
+        report["parts"]["brows"] = {"cards": len(brows.data.polygons) // 2,
+                                    "colour_srgb": np.round(brow_rgb, 3).tolist()}
+        # lashes + tear line on the lid margin
+        margins = D3.lid_margins(M, G[:13380], {s: eye_info[s][0] for s in eye_info})
+        lash_ob, Wl = D3.build_lashes(ctx, margins, G[:13380], W[:13380], rng,
+                                      length_up=hc.get("lash_len", 0.0095), length_lo=hc.get("lash_len", 0.0095) * 0.55)
+        lash_ob.data.materials.append(m_lash)
+        assign_weights(lash_ob, names, Wl)
+        report["parts"]["lashes"] = {"ribbons": sum(1 for s in margins for k in ("upper", "lower")
+                                                    if len(margins[s][k]) >= 3),
+                                     "margin_vertices": {s: {k: int(len(margins[s][k])) for k in ("upper", "lower")}
+                                                         for s in margins}}
+        tear, Wt = D3.build_tearline(margins, G[:13380], W[:13380], eye_info)
+        if tear is not None:
+            tear.data.materials.append(PT.pbr_material("tearline", color=(0.62, 0.42, 0.40), rough=0.06, spec=0.8))
+            assign_weights(tear, names, Wt)
+            extra_parts.append(tear)
+        extra_parts += [cards, lod, brows, lash_ob]
+        bpy.data.objects.remove(ctx.scan, do_unlink=True)
+        # cavity occlusion as vertex colour (teeth/gums/tongue by depth, body by ray-traced hemisphere)
+        D3.mouth_ao([(teeth_u, 1.0), (teeth_l, 1.0), (gums_u, 0.9), (gums_l, 0.9), (tongue, 0.75)], front_u)
+        t0 = time.time()
+        ao_mean, ao_min = D3.body_ao(body, eyes + [teeth_u, teeth_l, tongue], mouth_verts=M.mouth_verts)
+        report["body_ao"] = {"mean": round(ao_mean, 3), "min": round(ao_min, 3), "seconds": round(time.time() - t0, 1)}
+        log(f"d03 parts: cards {st} lod {st_lod} ao {report['body_ao']}")
+    if not hc:
+        # ---- hair shell from the AI hair blades + albedo bake
+        hair_f = ai_hair_faces(ai, cfg.get("hair_lum", 0.10))
+        # scalp patch of the fitted body, inflated by the hair thickness, closes the hair volume
+        scalp_v = fit["region_scalp"]
+        sp_faces = [f for f in M.body_faces if scalp_v[f].all()]
+        sp_ids = sorted({v for f in sp_faces for v in f})
+        remap = {v: k for k, v in enumerate(sp_ids)}
+        Nb = vertex_normals(G[:13380], M.body_faces)
+        sp_co = G[sp_ids] + Nb[sp_ids] * cfg.get("hair_thickness", 0.01) * 0.8
+        scalp_ob = mesh_object("_scalp", sp_co, [[remap[v] for v in f] for f in sp_faces])
+        hair = PT.hair_shell("hair", ai, hair_f, voxel=cfg.get("hair_voxel", 0.009), scalp=scalp_ob,
+                             thicken=cfg.get("hair_card_thicken", 0.012))
+        bpy.data.objects.remove(scalp_ob, do_unlink=True)
+        # bake hair colour from the hair cards only
+        bm = bmesh.new()
+        bm.from_mesh(ai.data)
+        bm.faces.ensure_lookup_table()
+        bmesh.ops.delete(bm, geom=[bm.faces[i] for i in np.where(~hair_f)[0]], context="FACES")
+        bm.to_mesh(ai.data)
+        bm.free()
+        for o in bpy.context.scene.objects:
+            o.select_set(False)
+        bpy.context.view_layer.objects.active = hair
+        hair.select_set(True)
+        bpy.ops.object.mode_set(mode="EDIT")
+        bpy.ops.mesh.select_all(action="SELECT")
+        bpy.ops.uv.smart_project(angle_limit=math.radians(66), island_margin=0.01)
+        bpy.ops.object.mode_set(mode="OBJECT")
+        hm = PT.pbr_material("hair", color=(0.05, 0.04, 0.035), rough=0.78, spec=0.35)
+        hair.data.materials.append(hm)
+        himg = bpy.data.images.new(f"{name}_hair", 1024, 1024, alpha=False)
+        nt = hm.node_tree
+        hn = nt.nodes.new("ShaderNodeTexImage")
+        hn.image = himg
+        nt.nodes.active = hn
+        sc = bpy.context.scene
+        sc.render.engine = "CYCLES"
+        sc.cycles.samples = 4
+        sc.render.bake.use_selected_to_active = True
+        sc.render.bake.cage_extrusion = 0.025
+        sc.render.bake.max_ray_distance = 0.06
+        sc.render.bake.margin = 8
+        for o in sc.objects:
+            o.select_set(False)
+        ai.select_set(True)
+        hair.select_set(True)
+        bpy.context.view_layer.objects.active = hair
+        bpy.ops.object.bake(type="DIFFUSE", pass_filter={"COLOR"}, use_clear=True)
+        himg.filepath_raw = str(TEX_DIR / f"{name}_hair.png")
+        himg.file_format = "PNG"
+        himg.save()
+        import cv2
+        hp = cv2.imread(str(TEX_DIR / f"{name}_hair.png"))
+        miss = (hp.sum(2) < 4).astype(np.uint8) * 255
+        hp = cv2.inpaint(hp, miss, 5, cv2.INPAINT_TELEA)
+        hmask = np.zeros(hp.shape[:2], np.uint8)
+        cv2.fillPoly(hmask, uv_face_polys(hair, hp.shape[0], range(len(hair.data.polygons))), 255)
+        hp = pushpull_pad(hp, hmask)
+        cv2.imwrite(str(TEX_DIR / f"{name}_hair.png"), hp)
+        himg.reload()
+        nt.links.new(hn.outputs["Color"], nt.nodes["Principled BSDF"].inputs["Base Color"])
+        hair.data.name = "hair"
+        bind_rigid(hair, "head")
+        report["parts"]["hair"] = {"triangles": sum(len(p.vertices) - 2 for p in hair.data.polygons)}
+        bpy.data.objects.remove(ai, do_unlink=True)
 
     # ---- rig + skinning
-    rig = build_game_rig(M, G, H)
+    rig = build_game_rig(M, G, H, look_bones=cfg.get("look_bones", False))
     assign_weights(body, names, W[:13380])
-    for ob in [body, tongue, teeth_u, teeth_l, gums_u, gums_l, hair] + eyes + lashes:
+    for ob in [body, tongue, teeth_u, teeth_l, gums_u, gums_l, hair] + eyes + lashes + extra_parts:
         parent_to_rig(ob, rig)
     report["bones"] = len(rig.data.bones)
     report["deform_bones"] = sum(1 for b in rig.data.bones if b.use_deform)
@@ -1451,7 +1564,7 @@ def stage_assemble(name, cfg):
     # single-sided materials: glTF doubleSided would make Panda draw the backs of the inner lid lining,
     # mouth bag and hair shell (they light black)
     for mat in bpy.data.materials:
-        mat.use_backface_culling = True
+        mat.use_backface_culling = not mat.get("d03_two_sided", False)
     out_dir = ROOT / "content" / "characters" / cfg["folder"]
     out_dir.mkdir(parents=True, exist_ok=True)
     report["ik_controls"] = add_ik_controls(rig)

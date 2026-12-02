@@ -156,7 +156,32 @@
    "expression/units/{race}/eye-right-opened-up": 0.45
   },
   "bloodshot": 0.75,
-  "face_rest_bias": {}
+  "face_rest_bias": {},
+  "head_uv": "d03",
+  "look_bones": true,
+  "hair_cards": {
+   "count": 640,
+   "style": "fall",
+   "step": 0.0095,
+   "lmax": [
+    0.1,
+    0.22
+   ],
+   "hair_tcap": 0.018,
+   "hair_curl": 0.16,
+   "lash_rgb": [
+    0.03,
+    0.028,
+    0.027
+   ],
+   "lash_len": 0.0088,
+   "brow_count": 90,
+   "rough": 0.6,
+   "seed": 4,
+   "hair_below_chin": 0.0
+  },
+  "refit_hair_min": 0.008,
+  "refit_hair_top": 0.011
  },
  "daniel": {
   "folder": "daniel_kane",
@@ -315,6 +340,30 @@
   },
   "bloodshot": 0.25,
   "ear_fill": true,
-  "face_rest_bias": {}
+  "face_rest_bias": {},
+  "head_uv": "d03",
+  "look_bones": true,
+  "hair_cards": {
+   "count": 720,
+   "style": "swept",
+   "step": 0.007,
+   "lmax": [
+    0.05,
+    0.095
+   ],
+   "hair_tcap": 0.016,
+   "hair_curl": 0.1,
+   "lash_rgb": [
+    0.06,
+    0.045,
+    0.035
+   ],
+   "lash_len": 0.0092,
+   "brow_count": 130,
+   "rough": 0.5,
+   "seed": 3
+  },
+  "refit_hair_min": 0.007,
+  "refit_hair_top": 0.016
  }
 }
