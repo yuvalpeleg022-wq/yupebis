@@ -29,7 +29,7 @@ file = $TMP/game_audio.wav
 EOF
 export DISPLAY=$DISP ALSOFT_CONF=$TMP/alsoft.conf AH_AUDIO_STAMP=$TMP/audio_start.txt
 date +%s.%N > "$TMP/video_start.txt"
-ffmpeg -y -v error -f x11grab -video_size "$RES" -framerate "$FPS" -i "$DISP" \
+ffmpeg -y -v error -f x11grab -draw_mouse 0 -video_size "$RES" -framerate "$FPS" -i "$DISP" \
        -c:v libx264 -preset ultrafast -crf 22 -pix_fmt yuv420p "$TMP/video.mp4" &
 FPID=$!
 set +e
