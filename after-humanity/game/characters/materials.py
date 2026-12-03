@@ -41,7 +41,10 @@ CARD_PARTS = {           # alpha-tested strand cards: cutoff, strand shading
     "lashes": (0.30, 0.0),
 }
 WET = {"tearline": {"u_spec_occl": 0.0}}
-SOFT_PASS = {"hair_cards", "hair_cards_lod", "brows"}
+SOFT_PASS = {"hair_cards", "hair_cards_lod", "brows", "lashes"}
+# strand highlight (primary, secondary, jitter) per part; brows are short, dense and seen at grazing angles in
+# close-ups, where the full hair highlight turns them into grey sticks
+CARD_SPEC = {"brows": (0.008, 0.012, 0.3)}
 
 
 def apply_character_materials(actor, preset=None, cinematic: bool = False) -> dict:
@@ -62,6 +65,8 @@ def apply_character_materials(actor, preset=None, cinematic: bool = False) -> di
             np_.set_shader_input("u_alpha_cutoff", cutoff)
             np_.set_shader_input("u_hair", strand)
             np_.set_shader_input("u_spec_occl", 1.0)      # root AO (vertex colour) also dims the highlights
+            if name in CARD_SPEC:
+                np_.set_shader_input("u_hair_spec", CARD_SPEC[name])
             np_.set_two_sided(True)
             np_.set_transparency(TransparencyAttrib.M_none, 1)
             np_.set_depth_write(True)

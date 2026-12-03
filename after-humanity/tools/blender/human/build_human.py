@@ -1330,12 +1330,13 @@ def stage_assemble(name, cfg):
         c, shift = seat_eyeball(c, r, body_bvh)
         report["parts"].setdefault("eye_seat_shift_mm", {})[s] = round(shift * 1000, 2)
         if d03:
-            tex, etn = D3.eye_maps(cfg["eye_color"], cfg["sclera_tint"], bloodshot=cfg.get("bloodshot", 0.0),
-                                   seed=7 if s == "l" else 11)
+            tex, etn, eorm = D3.eye_maps(cfg["eye_color"], cfg["sclera_tint"], bloodshot=cfg.get("bloodshot", 0.0),
+                                         seed=7 if s == "l" else 11)
             img = PT.image_from_array(f"{name}_eye_{s}", tex, TEX_DIR / f"{name}_eye_{s}_d03.png")
             nimg = PT.image_from_array(f"{name}_eye_{s}_nrm", etn, TEX_DIR / f"{name}_eye_{s}_nrm_d03.png")
+            oimg = PT.image_from_array(f"{name}_eye_{s}_orm", eorm, TEX_DIR / f"{name}_eye_{s}_orm_d03.png")
             ob = PT.eyeball(f"eye_{s}", c, r, img)
-            ob.data.materials.append(D3.eye_material(f"eye_{s}", img, nimg))
+            ob.data.materials.append(D3.eye_material(f"eye_{s}", img, nimg, oimg))
         else:
             tex = PT.eye_texture(cfg["eye_color"], cfg["sclera_tint"], bloodshot=cfg.get("bloodshot", 0.0),
                                  seed=7 if s == "l" else 11)
@@ -1415,7 +1416,7 @@ def stage_assemble(name, cfg):
         aimg = D3.atlas_image(f"{name}_strands", atlas, TEX_DIR / f"{name}_strands.png")
         m_cards = D3.card_material("hair_cards", aimg, 0.38, hc.get("rough", 0.55))
         m_brows = D3.card_material("brows", aimg, 0.40, 0.7)
-        m_lash = D3.card_material("lashes", aimg, 0.30, 0.6)
+        m_lash = D3.card_material("lashes", aimg, 0.30, 0.82, spec=0.12)      # matte: no grey sheen on the lashes
         t0 = time.time()
         ws = hc.get("width_scale", 1.0)
         cards, st = D3.build_cards(ctx, "hair_cards", hc["count"], hc["style"], rng, hc["step"], tuple(hc["lmax"]),
@@ -1470,7 +1471,7 @@ def stage_assemble(name, cfg):
         # lashes + tear line on the lid margin
         margins = D3.lid_margins(M, G[:13380], {s: eye_info[s][0] for s in eye_info})
         lash_ob, Wl = D3.build_lashes(ctx, margins, G[:13380], W[:13380], rng,
-                                      length_up=hc.get("lash_len", 0.0095), length_lo=hc.get("lash_len", 0.0095) * 0.55)
+                                      length_up=hc.get("lash_len", 0.0095), length_lo=hc.get("lash_len", 0.0095) * 0.45)
         lash_ob.data.materials.append(m_lash)
         assign_weights(lash_ob, names, Wl)
         report["parts"]["lashes"] = {"ribbons": sum(1 for s in margins for k in ("upper", "lower")
@@ -1487,7 +1488,10 @@ def stage_assemble(name, cfg):
         # cavity occlusion as vertex colour (teeth/gums/tongue by depth, body by ray-traced hemisphere)
         D3.mouth_ao([(teeth_u, 1.0), (teeth_l, 1.0), (gums_u, 0.9), (gums_l, 0.9), (tongue, 0.75)], front_u)
         t0 = time.time()
-        ao_mean, ao_min = D3.body_ao(body, eyes + [teeth_u, teeth_l, tongue], mouth_verts=M.mouth_verts)
+        lin_v = D3.lining_vertices(M, G[:13380], [eye_info[s][0] for s in eye_info])
+        ao_mean, ao_min = D3.body_ao(body, eyes + [teeth_u, teeth_l, tongue], mouth_verts=M.mouth_verts,
+                                     soft_verts=lin_v)
+        report["parts"]["lid_lining_ao_floor"] = {"vertices": int(len(lin_v)), "floor": 0.72}
         report["body_ao"] = {"mean": round(ao_mean, 3), "min": round(ao_min, 3), "seconds": round(time.time() - t0, 1)}
         log(f"d03 parts: cards {st} lod {st_lod} ao {report['body_ao']}")
     if not hc:

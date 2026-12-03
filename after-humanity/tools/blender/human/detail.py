@@ -289,8 +289,19 @@ def compose_head(name, cfg, M, fit, rep):
     else:
         fw = np.ones((size, size), np.float32)
     nbs = cv2.GaussianBlur(nb.astype(np.float32), (0, 0), 1.4 * size / 4096)
-    k_scan = (fw * cfg.get("scan_normal_gain", 0.75))[..., None]
-    nb = np.concatenate([nbs[..., :2] * k_scan, np.ones_like(nbs[..., 2:3])], -1)
+    # nasal sidewalls: the scan nose is baked at grazing angles there, which leaves stretched vertical ridges that
+    # light up as a white specular streak -> heavier blur and less weight on the sidewalls and the bridge
+    side = np.clip(gauss(P, L(196), 0.011) + gauss(P, L(419), 0.011) + 0.8 * gauss(P, L(6), 0.010)
+                   + 0.6 * gauss(P, L(197), 0.010), 0, 1)[..., None]
+    nbb = cv2.GaussianBlur(nb.astype(np.float32), (0, 0), 7.0 * size / 4096)
+    nbs = nbs * (1 - side) + nbb * side
+    k_scan = (fw * cfg.get("scan_normal_gain", 0.75))[..., None] * (1 - 0.55 * side)
+    xy = nbs[..., :2] * k_scan
+    # soft tilt clamp (~19 deg): large scan-vs-head deviations are geometry differences, not skin relief
+    tmax = 0.34
+    mag = np.linalg.norm(xy, axis=-1, keepdims=True)
+    xy = xy * (tmax * np.tanh(mag / tmax) / np.maximum(mag, 1e-6))
+    nb = np.concatenate([xy, np.ones_like(nbs[..., 2:3])], -1)
     nb /= np.linalg.norm(nb, axis=-1, keepdims=True)
     rep["scan_normal_face_fraction"] = round(float((fw[island] > 0.5).mean()), 3)
     pore_w = np.clip(0.55 + 0.45 * nose + 0.5 * cheeks + 0.45 * forehead + 0.3 * chin - 0.9 * lipm - 0.6 * eyes, 0.08, 1.6)
@@ -320,7 +331,8 @@ def compose_head(name, cfg, M, fit, rep):
 
     # ---- roughness + SSS mask
     sweat = cfg.get("sweat", 0.0)
-    rough = 0.63 - 0.10 * np.clip(nose + 0.6 * forehead, 0, 1) - 0.16 * lipm \
+    nose_side = np.clip(gauss(P, L(196), 0.011) + gauss(P, L(419), 0.011) + 0.8 * gauss(P, L(6), 0.010), 0, 1)
+    rough = 0.63 - 0.10 * np.clip(nose + 0.6 * forehead, 0, 1) * (1 - 0.6 * nose_side) - 0.16 * lipm \
         - sweat * (0.08 + 0.10 * np.clip(forehead + nose, 0, 1))
     rough += 0.04 * np.clip(-h, 0, 2)                            # pores slightly rougher
     stubble = island & (hsv[..., 2] < 110) & ~scalp_hair & (cheeks + chin + lipm > 0.05)

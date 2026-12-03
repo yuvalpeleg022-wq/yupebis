@@ -557,7 +557,8 @@ def _resample(P, n):
     return np.stack([np.interp(ts, s, P[:, k]) for k in range(3)], 1), ts, s
 
 
-def build_lashes(ctx, margins, G, W, rng, length_up=0.0095, length_lo=0.0055, segs=16):
+def build_lashes(ctx, margins, G, W, rng, length_up=0.0095, length_lo=0.0055, segs=16, root_out=0.0010,
+                 root_fwd=0.0007):
     Vs, Fs, UVs, Ns, Cs, Ws = [], [], [], [], [], []
     off = 0
     u0, v0, u1, v1 = ST.uv_rect("lash")
@@ -569,6 +570,9 @@ def build_lashes(ctx, margins, G, W, rng, length_up=0.0095, length_lo=0.0055, se
                 continue
             P, ts, s_ = _resample(G[ids], segs + 1)
             Wl = np.stack([np.interp(ts, s_, W[ids][:, j]) for j in range(W.shape[1])], 1)
+            # the lining/skin boundary sits on the back of the lid margin; lashes grow from its front edge, so
+            # move the roots out from the eyeball centre and forward (otherwise only the roots show, inside the eye)
+            P = P + _norm(P - c) * root_out + np.array([0, 1.0, 0]) * root_fwd
             sign = 1.0 if lid == "upper" else -1.0
             L = (length_up if lid == "upper" else length_lo)
             prof = 0.5 + 0.5 * np.sin(np.clip(ts, 0, 1) * math.pi * 0.85 + 0.25)
@@ -645,7 +649,22 @@ def mouth_ao(objs, front_y, depth=0.045, floor=0.22):
         set_point_colors(ob, np.repeat(a[:, None], 3, 1))
 
 
-def body_ao(body, extra_objs, n_rays=20, maxd=0.05, floor=0.45, mouth_verts=None, rng=None):
+def lining_vertices(M, G, eye_centres, radius=0.026):
+    """Body vertices of the MakeHuman lid linings (UV island u < 0.17) around the eyes."""
+    VT = M.base.VT
+    out = set()
+    for fi, f in enumerate(M.body_faces):
+        if np.all(VT[np.array(M.body_fuv[fi])][:, 0] < 0.17):
+            out.update(f)
+    v = np.array(sorted(out), int)
+    near = np.zeros(len(v), bool)
+    for c in eye_centres:
+        near |= np.linalg.norm(G[v] - np.asarray(c), axis=1) < radius
+    return v[near]
+
+
+def body_ao(body, extra_objs, n_rays=20, maxd=0.05, floor=0.45, mouth_verts=None, rng=None, soft_verts=None,
+            soft_floor=0.72):
     rng = rng or np.random.default_rng(2)
     me = body.data
     nv = len(me.vertices)
@@ -690,6 +709,8 @@ def body_ao(body, extra_objs, n_rays=20, maxd=0.05, floor=0.45, mouth_verts=None
     ao = np.clip(1.0 - 1.15 * occ, floor, 1.0)
     if mouth_verts is not None:
         ao[mouth_verts] = np.clip(1.0 - 1.6 * occ[mouth_verts], 0.12, 1.0)
+    if soft_verts is not None and len(soft_verts):
+        ao[soft_verts] = np.maximum(ao[soft_verts], soft_floor)
     # one smoothing pass over the mesh graph (removes ray noise)
     nb = [[] for _ in range(nv)]
     for f in faces:
@@ -719,11 +740,12 @@ def eye_maps(iris_rgb, sclera_rgb, size=1024, seed=3, bloodshot=0.0, pupil=0.112
     img[:] = scl[None, None]
     canthus = np.exp(-((np.abs(u) - 0.42) / 0.12) ** 2) * (np.abs(v) < 0.2)          # medial / lateral corners
     img = img * (1 - 0.10 * canthus[..., None]) + np.array([0.80, 0.62, 0.48]) * 0.10 * canthus[..., None]
-    img *= (1.0 - 0.30 * edge)[..., None]
+    img *= 1.0 - edge[..., None] * np.array([0.26, 0.33, 0.40])           # warm, not grey, toward the edges
     # the upper lid shades the top of the eyeball (MetaHuman-style eye occlusion, baked into the albedo;
     # the eye rotates only ~20 deg so the band stays under the lid)
     lid_sh = np.clip((-v - 0.04) / 0.22, 0, 1) ** 1.3
-    img *= (1.0 - 0.38 * lid_sh - 0.12 * np.clip((v - 0.16) / 0.2, 0, 1))[..., None]
+    shade = (0.38 * lid_sh + 0.16 * np.clip((v - 0.16) / 0.2, 0, 1))[..., None]
+    img *= 1.0 - shade * np.array([0.92, 1.0, 1.08])
     flush = np.exp(-((r - iris - 0.03) / 0.03) ** 2) * (0.25 + 0.6 * bloodshot)
     img = img * (1 - 0.18 * flush[..., None]) + np.array([0.78, 0.42, 0.40]) * 0.18 * flush[..., None]
     nz = cv2.GaussianBlur(rng.normal(0, 1, (size, size)).astype(np.float32), (0, 0), size / 180)
@@ -775,10 +797,13 @@ def eye_maps(iris_rgb, sclera_rgb, size=1024, seed=3, bloodshot=0.0, pupil=0.112
     s = 2.2
     n = np.stack([-gx * s, gy * s, np.ones_like(h)], -1)
     n /= np.linalg.norm(n, axis=-1, keepdims=True)
-    return np.clip(img, 0, 1), n * 0.5 + 0.5
+    # roughness: wet cornea (sharp catch-light), slightly rougher sclera (no broad white smear across the eye)
+    rough = 0.035 + 0.125 * np.clip((r - (iris + 0.01)) / 0.05, 0, 1) + 0.03 * np.clip(veins, 0, 1)
+    orm = np.stack([np.zeros_like(rough), rough, np.zeros_like(rough)], -1)
+    return np.clip(img, 0, 1), n * 0.5 + 0.5, orm
 
 
-def eye_material(name, alb_img, nrm_img):
+def eye_material(name, alb_img, nrm_img, orm_img=None):
     mat = bpy.data.materials.get(name) or bpy.data.materials.new(name)
     mat.use_nodes = True
     nt = mat.node_tree
@@ -794,6 +819,14 @@ def eye_material(name, alb_img, nrm_img):
     nt.links.new(tn.outputs["Color"], nm.inputs["Color"])
     nt.links.new(nm.outputs["Normal"], bsdf.inputs["Normal"])
     bsdf.inputs["Roughness"].default_value = 0.05            # wet cornea / tear film
+    if orm_img is not None:                                  # per-texel: cornea 0.035, sclera ~0.16
+        orm_img.colorspace_settings.name = "Non-Color"
+        to = nt.nodes.new("ShaderNodeTexImage")
+        to.image = orm_img
+        sep = nt.nodes.new("ShaderNodeSeparateColor")
+        nt.links.new(to.outputs["Color"], sep.inputs["Color"])
+        nt.links.new(sep.outputs["Green"], bsdf.inputs["Roughness"])
+        nt.links.new(sep.outputs["Blue"], bsdf.inputs["Metallic"])
     if "Specular IOR Level" in bsdf.inputs:
         bsdf.inputs["Specular IOR Level"].default_value = 0.9
     return mat

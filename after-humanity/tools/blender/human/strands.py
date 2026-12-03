@@ -143,7 +143,11 @@ def _lash_cell(rng, base):
         t = xs / max(length, 1)
         ys = y0 + (along - 0.45) * 160 * t ** 1.6 + (rng.random() - 0.5) * 40 * t
         polys.append(np.stack([xs, ys], 1).astype(np.int32))
-    cv2.polylines(mask, polys, False, 255, 5, cv2.LINE_AA)
+    # tapered: thick at the root, fine at the tip (a constant width reads as black blocks in close-up)
+    for pl in polys:
+        for k in range(len(pl) - 1):
+            th = max(1, int(round(4.0 * (1.0 - k / (len(pl) - 1)) ** 0.8)))
+            cv2.line(mask, tuple(int(x) for x in pl[k]), tuple(int(x) for x in pl[k + 1]), 255, th, cv2.LINE_AA)
     m = mask.astype(np.float32) / 255.0
     xx = np.linspace(0, 1, W)[None, :]
     m *= np.clip(1.1 - xx ** 1.5, 0, 1)
