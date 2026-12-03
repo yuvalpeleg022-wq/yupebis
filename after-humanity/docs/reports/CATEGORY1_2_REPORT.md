@@ -209,7 +209,7 @@ Deliverables (all in-game captures, nothing rendered in Blender):
 | `media/footage/d03_after_showcase_90s.mp4` | AFTER: final Category 1.2 assets, same shots, 1920×1080, 30 fps, 90 s |
 | `media/footage/d03_before_after_side_by_side_90s.mp4` | Both recordings side by side (2 × 960×540), frame-locked |
 | `media/screenshots/d03_before/`, `media/screenshots/d03_after/` | 13 full-resolution (1920×1080) stills each, from the same frames of the two recordings (4.0, 11.6, 20.0, 27.0, 33.5, 39.5, 44.6, 54.0, 63.5, 68.0, 71.5, 79.5, 88.0 s) |
-| `media/screenshots/d03_before_after_{faces,okafor,closeup_eyes,body_light}.jpg` | BEFORE / AFTER sheets built from those stills (identical cameras and lights); `closeup_eyes` is a crop of the face shots |
+| `media/screenshots/d03_before_after_{faces,okafor,closeup_eyes,body_light}.jpg` | BEFORE / AFTER sheets built from those stills (identical cameras and lights); `closeup_eyes` is a crop of the 4.0, 33.5 and 44.6 s face shots |
 | `media/screenshots/d03_mouth_fix.jpg` | The unlit-mouth bug (section 6): the same frame before and after the fix |
 | `profiling/d03_showcase_{before,after}_*.json` | Frame-time profile of each showcase recording (offline capture, not a frame-rate measurement) |
 
@@ -321,15 +321,21 @@ Raw data: `profiling/d03_character_bench.txt` (one JSON line per run, with p50/p
 11. **Daniel's face** is not seen during gameplay (first person). It is shown in the showcase.
 12. **Lip sync** is unchanged from Category 1.1 (espeak phonemes on the voiced spans, no forced aligner).
 13. **Eye corners and lids.** A thin dark gap or crescent can show between the lid and the eyeball at the
-    outer corner. It is clearest on Okafor's left eye when she looks sideways while pleading (44.6 s). This
-    is MakeHuman lid geometry; the eyeball is not occluded there by a corrective shape.
+    outer corner, and when Okafor's eyes look far sideways the pink inner lid lining shows as a large
+    flap above her left eye (clearest at 44.6 s; also at 33.5 s). This is MakeHuman lid geometry driven by
+    eye-follow bones; there is no corrective shape that keeps the lid on the eyeball.
 14. **Extreme eye close-up (shot 3).** At that magnification the upper lashes of the downcast eye read as
     a dense dark fringe, and the lid lining can show as a flap. At normal close-up distance both read
     correctly.
 15. **Nose.** A mild specular sheen remains on the nasal sidewall (it is also there in Category 1.1).
 16. **Okafor's hairline.** A stray strand crosses her forehead in some angles.
-17. **Teeth** are box crowns with one smoothing subdivision. In wide-open mouth shots (aggression) they
-    read as teeth now, but they are simple shapes: no translucent incisal edges and no individual wear.
+17. **Teeth** are box crowns with one smoothing subdivision. In wide-open mouth shots (aggression, 63.5 s)
+    they are lit and read as teeth now, instead of the grey plate of Category 1.1, but they still look too
+    pale, even and large, like a denture: no translucent incisal edges, no individual wear, and the
+    crowns are too regular.
 18. **Repository size.** The two character `.blend` files are about 70 MB each, under GitHub's 100 MB limit
     but above its 50 MB warning. Git LFS was not set up, because that changes the repository setup and
     was not authorized.
+19. **Neck under strong head turns.** When the head tracker and the performance clip turn and tilt
+    Okafor's head together (44.6 s), the skin between jaw and neck stretches into a hard line. Linear
+    skinning with no corrective shapes.
