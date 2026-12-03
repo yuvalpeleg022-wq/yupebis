@@ -197,7 +197,20 @@ and `AH_LOOK` differ.
 | 66–76 s | 9 locomotion (Okafor, Daniel walk and run) |
 | 76–90 s | 10 the game's horror lighting (level lights + flashlight) |
 
-Deliverables: «TBD»
+Deliverables (all in-game captures, nothing rendered in Blender):
+
+| File | Content |
+|---|---|
+| `media/footage/d03_before_showcase_90s.mp4` | BEFORE: Category 1.1 assets + `AH_LOOK=d02`, 1920×1080, 30 fps, 90 s |
+| `media/footage/d03_after_showcase_90s.mp4` | AFTER: final Category 1.2 assets, same shots, 1920×1080, 30 fps, 90 s |
+| `media/footage/d03_before_after_side_by_side_90s.mp4` | Both recordings side by side (2 × 960×540), frame-locked |
+| `media/screenshots/d03_before/`, `media/screenshots/d03_after/` | 13 full-resolution (1920×1080) stills each, from the same frames of the two recordings (4.0, 11.6, 20.0, 27.0, 33.5, 39.5, 44.6, 54.0, 63.5, 68.0, 71.5, 79.5, 88.0 s) |
+| `media/screenshots/d03_before_after_{faces,okafor,closeup_eyes,body_light}.jpg` | BEFORE / AFTER sheets built from those stills (identical cameras and lights); `closeup_eyes` is a crop of the face shots |
+| `media/screenshots/d03_mouth_fix.jpg` | The unlit-mouth bug (section 6): the same frame before and after the fix |
+| `profiling/d03_showcase_{before,after}_*.json` | Frame-time profile of each showcase recording (offline capture, not a frame-rate measurement) |
+
+The showcase is captured offline (every frame is rendered, then encoded), so the videos play at 30 fps even
+though this machine renders the high preset at about 1.5 frames per second (section 13).
 
 ## 12. Regression
 «TBD»

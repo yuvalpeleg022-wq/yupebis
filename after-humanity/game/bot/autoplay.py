@@ -173,6 +173,18 @@ class AutoPlayer:
                     if stalls >= 4 and math.hypot(x - self.pos.x, y - self.pos.y) < 1.2:
                         self.note("close enough; giving up on exact stand point")
                         break
+                    leaf = self._leaf_on_our_side() if stalls >= 2 else None
+                    if leaf is not None:
+                        # pinned behind an open door leaf (the route grid does not know door panels):
+                        # do what a player does -- close it, then push it open away from us
+                        self.note(f"door {leaf.id} swung toward us; closing it and reopening it away")
+                        for _ in range(2):
+                            yield from self.look_at(leaf.center.x, leaf.center.y, leaf.center.z - 0.1, tol=6)
+                            self.v.press("interact")
+                            yield
+                            yield from self.wait(1.0)
+                        last_p, stuck_t = Point3(self.pos), 0.0
+                        continue
                     self._nudge = -getattr(self, "_nudge", -1.0)
                     self.note(f"stuck near ({self.pos.x:.1f},{self.pos.y:.1f}); backing off")
                     self.v.move = (0.0, -1.0)
@@ -188,6 +200,20 @@ class AutoPlayer:
             yield
         self.stop()
         self.set_held("sprint", False)
+
+    def _leaf_on_our_side(self):
+        """An open door within reach whose panel has swung toward our side of the wall."""
+        for d in self.g.doors.doors.values():
+            if not d.is_open:
+                continue
+            c = d.center
+            if math.hypot(c.x - self.pos.x, c.y - self.pos.y) > 1.6:
+                continue
+            # wall "x": +angle swings the panel toward +Y; wall "y": +angle swings it toward -X
+            side = (self.pos.y - c.y) if d.wall == "x" else (c.x - self.pos.x)
+            if side * d.angle > 0:
+                return d
+        return None
 
     def _blocking_door(self, wx, wy):
         for d in self.g.doors.doors.values():
