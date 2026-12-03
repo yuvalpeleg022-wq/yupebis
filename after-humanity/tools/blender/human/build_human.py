@@ -1417,9 +1417,11 @@ def stage_assemble(name, cfg):
         m_brows = D3.card_material("brows", aimg, 0.40, 0.7)
         m_lash = D3.card_material("lashes", aimg, 0.30, 0.6)
         t0 = time.time()
-        cards, st = D3.build_cards(ctx, "hair_cards", hc["count"], hc["style"], rng, hc["step"], tuple(hc["lmax"]))
+        ws = hc.get("width_scale", 1.0)
+        cards, st = D3.build_cards(ctx, "hair_cards", hc["count"], hc["style"], rng, hc["step"], tuple(hc["lmax"]),
+                                   width_scale=ws)
         lod, st_lod = D3.build_cards(ctx, "hair_cards_lod", int(hc["count"] * 0.28), hc["style"], rng,
-                                     hc["step"] * 1.6, tuple(hc["lmax"]), width_scale=1.9, layers=["dense", "mid"])
+                                     hc["step"] * 1.6, tuple(hc["lmax"]), width_scale=1.9 * ws, layers=["dense", "mid"])
         for ob in (cards, lod):
             ob.data.materials.append(m_cards)
             bind_rigid(ob, "head")

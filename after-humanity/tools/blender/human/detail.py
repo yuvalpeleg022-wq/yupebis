@@ -231,13 +231,29 @@ def compose_head(name, cfg, M, fit, rep):
     eyes = gauss(P, L(468), 0.014) + gauss(P, L(473), 0.014)
     scalp_hair = island & (hsv[..., 2] < 95) & (P[..., 2] > (L(10)[2] - 0.015 if L(10) is not None else 9))
 
-    # ---- normal: scan bake + pores + fine wrinkles
+    # ---- normal: scan bake (face only) + pores + fine wrinkles
     tn, wn = d["tight_n"].astype(np.float32) / 65535, d["wide_n"].astype(np.float32) / 65535
     nb = np.where((tn[..., 3] > 0.5)[..., None], tn[..., :3], np.where((wn[..., 3] > 0.5)[..., None], wn[..., :3],
                                                                          np.array([0.5, 0.5, 1.0])))
     nb = nb * 2 - 1
     nb[lining | mouth | ~island] = (0, 0, 1)
     nb /= np.linalg.norm(nb, axis=-1, keepdims=True)
+    # the AI scan's surface is only trustworthy on the face itself: off the face (neck, scalp, behind the ears)
+    # its normals carry mesh noise and baked hair geometry -> fade to flat there, and soften the triangle noise
+    if lm is not None:
+        from scipy.spatial import cKDTree
+        lmv = lm[~np.isnan(lm).any(1)]
+        Plo = cv2.resize(P, (512, 512), interpolation=cv2.INTER_AREA).reshape(-1, 3)
+        dl, _ = cKDTree(lmv).query(Plo)
+        fw = np.clip(1.0 - (dl.reshape(512, 512) - 0.006) / 0.012, 0, 1).astype(np.float32)
+        fw = cv2.resize(cv2.GaussianBlur(fw, (0, 0), 4), (size, size), interpolation=cv2.INTER_LINEAR)
+    else:
+        fw = np.ones((size, size), np.float32)
+    nbs = cv2.GaussianBlur(nb.astype(np.float32), (0, 0), 1.4 * size / 4096)
+    k_scan = (fw * cfg.get("scan_normal_gain", 0.75))[..., None]
+    nb = np.concatenate([nbs[..., :2] * k_scan, np.ones_like(nbs[..., 2:3])], -1)
+    nb /= np.linalg.norm(nb, axis=-1, keepdims=True)
+    rep["scan_normal_face_fraction"] = round(float((fw[island] > 0.5).mean()), 3)
     pore_w = np.clip(0.55 + 0.9 * nose + 0.6 * cheeks + 0.45 * forehead + 0.3 * chin - 0.9 * lipm - 0.6 * eyes, 0.08, 1.6)
     pore_w[scalp_hair] *= 0.3
     h = pores(size, np.random.default_rng(3), scale=size / 4096) * pore_w
@@ -247,7 +263,7 @@ def compose_head(name, cfg, M, fit, rep):
         band = np.sin(2 * np.pi * (P[..., 2] - L(151)[2]) / 0.0065)
         brk = cv2.GaussianBlur(np.random.default_rng(5).random((size, size)).astype(np.float32), (0, 0), 40)
         brk = np.clip((brk - brk.mean()) / (brk.std() + 1e-6) * 0.8 + 0.3, 0, 1)
-        h += -1.6 * age * np.clip(band - 0.65, 0, None) * forehead * brk
+        h += -1.1 * age * np.clip(band - 0.7, 0, None) * forehead * brk
     for corner in (33, 263):
         c = L(corner)
         if c is None:
@@ -259,13 +275,13 @@ def compose_head(name, cfg, M, fit, rep):
         h += -2.2 * age * rays * np.exp(-((r - 0.012) / 0.007) ** 2) * (np.abs(rel[..., 1]) < 0.02)
     lines = np.clip(np.sin((P[..., 0]) / 0.0016 * np.pi) - 0.75, 0, None)
     h += -0.8 * age * lines * lipm
-    nd = height_to_normal(h.astype(np.float32), strength=cfg.get("pore_strength", 0.55))
+    nd = height_to_normal(h.astype(np.float32), strength=cfg.get("pore_strength", 0.38))
     nrm = udn(nb, nd)
     nrm[~island] = (0, 0, 1)
 
     # ---- roughness + SSS mask
     sweat = cfg.get("sweat", 0.0)
-    rough = 0.56 - 0.13 * np.clip(nose + 0.6 * forehead, 0, 1) - 0.18 * lipm \
+    rough = 0.63 - 0.10 * np.clip(nose + 0.6 * forehead, 0, 1) - 0.16 * lipm \
         - sweat * (0.08 + 0.10 * np.clip(forehead + nose, 0, 1))
     rough += 0.04 * np.clip(-h, 0, 2)                            # pores slightly rougher
     stubble = island & (hsv[..., 2] < 110) & ~scalp_hair & (cheeks + chin + lipm > 0.05)
@@ -388,7 +404,7 @@ def compose_body(name, cfg, M, fit, head_tone, rep):
     folds = cv2.GaussianBlur(np.abs(folds) / (np.abs(folds).std() + 1e-6), (0, 0), 3)
     edge = cv2.morphologyEx((cloth > 0.5).astype(np.uint8), cv2.MORPH_GRADIENT, np.ones((3, 3), np.uint8))
     hem = cv2.GaussianBlur(edge.astype(np.float32), (0, 0), 2.5) * 3.0
-    hp = pores(size, rng, scale=size / 2048 * 0.8)
+    hp = pores(size, rng, scale=size / 2048 * 0.5)
     knuckle = np.zeros((size, size), np.float32)
     for s in ("L", "R"):
         for k in range(1, 6):
@@ -396,13 +412,14 @@ def compose_body(name, cfg, M, fit, head_tone, rep):
                 j = M.joint(f"finger{k}-{seg}.{s}____head", GJ)
                 d_ = np.linalg.norm(P - j, axis=-1)
                 knuckle += np.exp(-(d_ / 0.006) ** 2) * (np.sin(d_ / 0.0011 * np.pi) * 0.5 + 0.5)
-    h = cloth * (0.6 * hf - 1.2 * folds + hem) + skin * (0.6 * hp - 1.5 * knuckle) + nail * 1.2
-    nrm = height_to_normal(h.astype(np.float32), strength=1.2)
+    # body skin texels are ~1.5 mm: real pores are far below that, so only a faint grain + knuckle creases
+    h = cloth * (0.6 * hf - 0.8 * folds + hem) + skin * (0.12 * hp - 0.9 * knuckle) + nail * 1.0
+    nrm = height_to_normal(h.astype(np.float32), strength=1.0)
     nrm[~island] = (0, 0, 1)
     # cloth shading: weave + fold occlusion darkens the albedo slightly; grime in folds
     alb = alb * (1 - cloth[..., None] * (0.05 * hf[..., None] + 0.06 * np.clip(folds[..., None] - 1, 0, 2)))
     alb = np.clip(alb, 0, 255)
-    rough = 0.88 * cloth + skin * (0.55 - cfg.get("sweat", 0.0) * 0.06) + 0.04 * np.clip(-hp, 0, 2) * skin
+    rough = 0.88 * cloth + skin * (0.62 - cfg.get("sweat", 0.0) * 0.06) + 0.04 * np.clip(-hp, 0, 2) * skin
     rough = rough * (1 - nail) + 0.3 * nail
     stains = (alb[..., 0] > alb[..., 1] * 1.6) & (cloth > 0.5)       # dark red blood on fabric
     rough[stains] = 0.55

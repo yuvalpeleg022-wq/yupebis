@@ -32,9 +32,9 @@
    0.08
   ],
   "sclera_tint": [
-   0.86,
-   0.8,
-   0.78
+   0.76,
+   0.69,
+   0.66
   ],
   "clips": "infected",
   "hair": "bun",
@@ -160,7 +160,7 @@
   "head_uv": "d03",
   "look_bones": true,
   "hair_cards": {
-   "count": 640,
+   "count": 760,
    "style": "fall",
    "step": 0.0095,
    "lmax": [
@@ -178,7 +178,13 @@
    "brow_count": 90,
    "rough": 0.6,
    "seed": 4,
-   "hair_below_chin": 0.0
+   "hair_below_chin": 0.0,
+   "rgb": [
+    0.075,
+    0.068,
+    0.066
+   ],
+   "width_scale": 0.8
   },
   "refit_hair_min": 0.008,
   "refit_hair_top": 0.011
@@ -215,9 +221,9 @@
    0.08
   ],
   "sclera_tint": [
-   0.92,
-   0.89,
-   0.86
+   0.8,
+   0.76,
+   0.72
   ],
   "clips": "survivor",
   "hair": "short",
@@ -344,7 +350,7 @@
   "head_uv": "d03",
   "look_bones": true,
   "hair_cards": {
-   "count": 720,
+   "count": 1150,
    "style": "swept",
    "step": 0.007,
    "lmax": [
@@ -361,7 +367,13 @@
    "lash_len": 0.0092,
    "brow_count": 130,
    "rough": 0.5,
-   "seed": 3
+   "seed": 3,
+   "rgb": [
+    0.23,
+    0.155,
+    0.105
+   ],
+   "width_scale": 0.62
   },
   "refit_hair_min": 0.007,
   "refit_hair_top": 0.016

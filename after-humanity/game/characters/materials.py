@@ -41,6 +41,7 @@ CARD_PARTS = {           # alpha-tested strand cards: cutoff, strand shading
     "lashes": (0.30, 0.0),
 }
 WET = {"tearline": {"u_spec_occl": 0.0}}
+SOFT_PASS = {"hair_cards", "hair_cards_lod", "brows"}
 
 
 def apply_character_materials(actor, preset=None, cinematic: bool = False) -> dict:
@@ -65,6 +66,18 @@ def apply_character_materials(actor, preset=None, cinematic: bool = False) -> di
             np_.set_transparency(TransparencyAttrib.M_none, 1)
             np_.set_depth_write(True)
             out[name] = {"u_alpha_cutoff": cutoff, "u_hair": strand}
+            if detail > 0 and name in SOFT_PASS and np_.find(name + "_soft").is_empty():
+                # second pass: the strand edges below the cutoff, alpha-blended over the opaque core
+                # (depth-tested, no depth write) -> soft hair silhouettes instead of hard cut-out blades
+                soft = np_.copy_to(np_)
+                soft.clear_transform()
+                soft.set_name(name + "_soft")
+                soft.set_shader_input("u_alpha_cutoff", 0.05, 10)
+                soft.set_shader_input("u_alpha_max", cutoff, 10)
+                soft.set_transparency(TransparencyAttrib.M_alpha, 10)
+                soft.set_depth_write(False, 10)
+                soft.set_bin("transparent", 0, 10)
+                out[name]["soft_pass"] = True
     lod = actor.find("**/hair_cards_lod")
     if not lod.is_empty():
         lod.hide()                        # swapped in by set_hair_lod() at distance

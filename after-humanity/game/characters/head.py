@@ -46,6 +46,25 @@ def _rot_quat(mat):
     return q
 
 
+def _rest_nets(bundle, names):
+    """Rest (bind) rotation of the named joints in character space: the joints' default local
+    matrices composed from the bundle root down (Panda3D row-vector order: net = local * parent_net)."""
+    from panda3d.core import CharacterJoint, Mat4
+    out = {}
+
+    def walk(group, parent_net):
+        for i in range(group.get_num_children()):
+            ch = group.get_child(i)
+            net = parent_net
+            if isinstance(ch, CharacterJoint):
+                net = Mat4(ch.get_default_value()) * parent_net
+                if ch.get_name() in names:
+                    out[ch.get_name()] = _rot_quat(net)
+            walk(ch, net)
+    walk(bundle, Mat4(bundle.get_root_xform()))
+    return out
+
+
 class HeadTracker:
     def __init__(self, actor, omega: float = 7.0, max_yaw: float = YAW_LIMIT, part: str = "modelRoot", face=None):
         self.actor = actor
@@ -72,12 +91,7 @@ class HeadTracker:
         self.neck = actor.expose_joint(None, part, "neck_01")
         self.head = actor.expose_joint(None, part, "head")
         self.char = self.spine.get_parent()
-        rest = {}
-        for nm in ("spine_03", "head"):
-            j = actor.get_joints(partName=part, jointName=nm)[0]
-            m = j.get_initial_net_transform_inverse()
-            m.invert_in_place()
-            rest[nm] = _rot_quat(m)
+        rest = _rest_nets(actor.get_part_bundle(part), ("spine_03", "head"))
         self.q_spine_rest_inv = Quat(rest["spine_03"])
         self.q_spine_rest_inv.invert_in_place()
         self.q_head_rest_inv = Quat(rest["head"])

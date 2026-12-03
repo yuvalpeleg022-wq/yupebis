@@ -4,22 +4,22 @@
  "parts": {
   "eye_seat_shift_mm": {
    "l": 1.5,
-   "r": 0.3
+   "r": -1.5
   },
   "eye_l": {
-   "radius_mm": 11.6,
+   "radius_mm": 11.5,
    "centre": [
-    -0.037700001150369644,
-    0.09300000220537186,
-    1.662500023841858
+    -0.035999998450279236,
+    0.09769999980926514,
+    1.663599967956543
    ]
   },
   "eye_r": {
    "radius_mm": 11.5,
    "centre": [
-    0.03550000116229057,
-    0.09300000220537186,
-    1.6622999906539917
+    0.034699998795986176,
+    0.09480000287294388,
+    1.6634999513626099
    ]
   },
   "teeth": {
@@ -27,12 +27,61 @@
    "lower": 16,
    "arch_half_width_mm": 29.0
   },
+  "hair_cards": {
+   "dense": 430,
+   "mid": 302,
+   "wisp": 201,
+   "fly": 83,
+   "triangles": 16624,
+   "seconds": 2.0
+  },
+  "hair_cards_lod": {
+   "dense": 167,
+   "mid": 121,
+   "triangles": 3150
+  },
+  "hair_colour_srgb": [
+   0.23,
+   0.155,
+   0.105
+  ],
   "hair": {
-   "triangles": 5000
+   "role": "scalp cap under the cards",
+   "triangles": 1386
+  },
+  "brows": {
+   "cards": 260,
+   "colour_srgb": [
+    0.5360000133514404,
+    0.453000009059906,
+    0.4269999861717224
+   ]
+  },
+  "lashes": {
+   "ribbons": 4,
+   "margin_vertices": {
+    "l": {
+     "upper": 14,
+     "lower": 16
+    },
+    "r": {
+     "upper": 14,
+     "lower": 14
+    }
+   }
   }
  },
- "bones": 112,
- "deform_bones": 88,
+ "skin_maps": [
+  "skin_head",
+  "skin_body"
+ ],
+ "body_ao": {
+  "mean": 0.896,
+  "min": 0.12,
+  "seconds": 3.1
+ },
+ "bones": 114,
+ "deform_bones": 90,
  "clips": {
   "idle": {
    "frames": 121,
@@ -140,6 +189,6 @@
   "TonguePointUp",
   "TonguePointDown"
  ],
- "triangles": 39196,
+ "triangles": 56708,
  "output": "content/characters/daniel_kane/daniel_kane.glb"
 }

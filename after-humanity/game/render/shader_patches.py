@@ -46,6 +46,7 @@ uniform float u_hair;
 uniform vec4 u_hair_lobes;
 uniform float u_alpha_cutoff;
 uniform float u_spec_occl;
+uniform float u_alpha_max;
 uniform vec2 u_hemi;
 uniform float u_pcf;
 """
@@ -75,7 +76,7 @@ NEW_SHADOW = """    light_space_coords.z -= global_shadow_bias;
 OLD_BASE = ("    vec4 base_color = p3d_Material.baseColor * v_color * p3d_ColorScale * "
             "(texture2D(p3d_TextureBaseColor, v_texcoord) + p3d_TexAlphaOnly);")
 NEW_BASE = OLD_BASE + """
-    if (base_color.a < u_alpha_cutoff) {
+    if (base_color.a < u_alpha_cutoff || base_color.a >= u_alpha_max) {
         discard;
     }
     float spec_occ = mix(1.0, clamp(dot(v_color.rgb, vec3(0.3333)), 0.0, 1.0), u_spec_occl);"""
@@ -92,14 +93,17 @@ OLD_ACC = "        color.rgb += func_params.n_dot_l * lightcol * (diffuse_contri
 NEW_ACC = """        if (u_hair > 0.5) {
             // Kajiya-Kay: highlight where the half vector is perpendicular to the strand
             vec3 strand = normalize(v_view_tbn[1]);
-            vec3 t1 = normalize(strand + n * u_hair_lobes.x);
-            vec3 t2 = normalize(strand + n * u_hair_lobes.y);
+            // per-strand highlight shift (strands in the atlas differ slightly in colour) breaks the
+            // single uniform band that flat cards would otherwise produce
+            float jit = fract(base_color.g * 197.0 + base_color.r * 61.0) - 0.5;
+            vec3 t1 = normalize(strand + n * (u_hair_lobes.x + 0.22 * jit));
+            vec3 t2 = normalize(strand + n * (u_hair_lobes.y + 0.30 * jit));
             float th1 = dot(t1, h);
             float th2 = dot(t2, h);
             float s1 = pow(sqrt(max(0.0, 1.0 - th1 * th1)), u_hair_lobes.z);
             float s2 = pow(sqrt(max(0.0, 1.0 - th2 * th2)), u_hair_lobes.w);
             float lit = smoothstep(-0.15, 0.35, dot(n, l));
-            vec3 hspec = (0.16 * s1 + 0.10 * s2 * clamp(base_color.rgb * 2.5, 0.0, 1.0)) * lit * spec_occ;
+            vec3 hspec = (0.055 * s1 + 0.05 * s2 * clamp(base_color.rgb * 3.0, 0.0, 1.0)) * lit * spec_occ;
             float hdiff = clamp(0.3 + 0.7 * dot(n, l), 0.0, 1.0);
             color.rgb += lightcol * (hdiff * diffuse_contrib + hspec) * shadow;
         } else {
@@ -118,6 +122,7 @@ DEFAULTS = {
     "u_hair_lobes": (0.10, -0.12, 90.0, 14.0),
     "u_alpha_cutoff": -1.0,
     "u_spec_occl": 0.0,
+    "u_alpha_max": 2.0,
     "u_hemi": (1.0, 1.0),
     "u_pcf": 0.0,
 }

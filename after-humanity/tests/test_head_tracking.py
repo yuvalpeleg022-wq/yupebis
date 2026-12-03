@@ -124,13 +124,22 @@ def test_tracking_on_top_of_animation():
         a.pose("kneel_weep", 20)
         a.update(force=True)
         anim_y, anim_p = ht.measured_head_angles()
-        ht.set_target(_target(a, ht, 35.0, 10.0))
+        tgt = _target(a, ht, 35.0, 10.0)
+        ht.set_target(tgt)
         for _ in range(150):
             ht.update(1 / 60)
             a.update(force=True)
         hy, hp = ht.measured_head_angles()
-        assert abs(hy - 35.0) < 6.0, (hy, anim_y)
-        assert abs(hp - 10.0) < 8.0, (hp, anim_p)
+        # the kneeling torso is pitched forward, so the target's angles are measured in the torso frame
+        fwd, up, left, _ = ht._basis()
+        d = ht.char.get_relative_point(a, tgt) - (ht.head.get_pos(ht.char) + up * 0.08)
+        d.normalize()
+        want_y, want_p = ht._angles(d, fwd, up, left)
+        assert abs(hy - want_y) < 6.0, (hy, want_y, anim_y)
+        # the clip holds the head down; the offset raises it by up to the +25 deg limit, toward the target
+        exp_p = anim_p + min(25.0, want_p - anim_p)
+        assert abs(hp - exp_p) < 8.0, (hp, exp_p, anim_p)
+        assert hp - anim_p > 15.0, (hp, anim_p)
     finally:
         a.cleanup()
 

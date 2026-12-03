@@ -321,7 +321,7 @@ class Showcase:
         def d4():
             self.play("dan", "fp_examine_hands", loop=False, start=1.6)
             dnf.set_expression("shock", 0.5, blend=0.4)
-        shot(23.0, 30.0, "dan", "hand_r", (0.06, 0.40, 0.16), (0, 0.04, 0.02), 32,
+        shot(23.0, 30.0, "dan", "hand_r", (0.30, 0.85, 0.08), (0, 0.0, 0.0), 30,
              "4  Daniel - hands, independent fingers", d4)
 
         # 5. Okafor before aggression
@@ -339,7 +339,7 @@ class Showcase:
             okf.set_expression("crying", 1.0, blend=0.3)
             self.look("ok", None)
             self.sfx("sfx/sfx_sobbing_loop.ogg", 0.7, dur=5.0)
-        shot(37.0, 42.0, "ok", "face", (0.30, 0.42, -0.22), (0, 0.0, -0.03), 30,
+        shot(37.0, 42.0, "ok", "face", (0.55, 0.80, -0.08), (0, 0.0, -0.06), 30,
              "6  Okafor - crying", o2)
 
         def o3():
@@ -401,7 +401,7 @@ class Showcase:
 
         def dan_walk(dt):
             self.dan.set_x(self.dan.get_x() + 1.35 * dt)
-        shot(70.0, 73.5, "dan", "pelvis", (2.7, 0.6, 0.15), (0, 0, 0.1), 44, "9  Daniel - walk", d5, dan_walk)
+        shot(70.0, 73.5, "dan", "pelvis", (-2.7, 0.6, 0.15), (0, 0, 0.1), 44, "9  Daniel - walk", d5, dan_walk)
 
         def d6():
             reset("dan", Point3(22.3, 8.3, 0), 0.0)

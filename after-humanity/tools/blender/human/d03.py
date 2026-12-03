@@ -254,6 +254,7 @@ class HairContext:
         self.center = np.array([cx, cy, float(self.lm[168][2])])   # between the eyes height, crown x/y
         self.ear_y = float(np.mean([self.lm[234][1], self.lm[454][1]]))
         self.ear_z = float(np.mean([self.lm[234][2], self.lm[454][2]]))
+        self.hairline_z = float(self.lm[10][2]) - 0.004
         log(f"hair ref colour {np.round(self.hair_ref, 3).tolist()} skin ref {np.round(self.skin_ref, 3).tolist()}")
 
     def color(self, fi, p):
@@ -384,6 +385,9 @@ def grow_strand(ctx, root, nb0, layer, style, rng, step, lmax):
         pts.append(q)
         nrm.append(nb)
         if L >= lmax or q[2] < ctx.chin_z - ctx.cfg.get("hair_below_chin", 0.0):
+            break
+        # loose strands must not wander across the face (forehead / eyes): stop them at the hairline
+        if layer in ("wisp", "fly") and q[1] > ctx.ear_y + 0.03 and q[2] < ctx.hairline_z:
             break
         sd = ctx.style(q, nb, style)
         d = _norm(0.55 * d + 0.45 * sd + rng.normal(0, curl, 3))
@@ -704,7 +708,11 @@ def eye_maps(iris_rgb, sclera_rgb, size=1024, seed=3, bloodshot=0.0, pupil=0.112
     img[:] = scl[None, None]
     canthus = np.exp(-((np.abs(u) - 0.42) / 0.12) ** 2) * (np.abs(v) < 0.2)          # medial / lateral corners
     img = img * (1 - 0.10 * canthus[..., None]) + np.array([0.80, 0.62, 0.48]) * 0.10 * canthus[..., None]
-    img *= (1.0 - 0.16 * edge)[..., None]
+    img *= (1.0 - 0.30 * edge)[..., None]
+    # the upper lid shades the top of the eyeball (MetaHuman-style eye occlusion, baked into the albedo;
+    # the eye rotates only ~20 deg so the band stays under the lid)
+    lid_sh = np.clip((-v - 0.04) / 0.22, 0, 1) ** 1.3
+    img *= (1.0 - 0.38 * lid_sh - 0.12 * np.clip((v - 0.16) / 0.2, 0, 1))[..., None]
     flush = np.exp(-((r - iris - 0.03) / 0.03) ** 2) * (0.25 + 0.6 * bloodshot)
     img = img * (1 - 0.18 * flush[..., None]) + np.array([0.78, 0.42, 0.40]) * 0.18 * flush[..., None]
     nz = cv2.GaussianBlur(rng.normal(0, 1, (size, size)).astype(np.float32), (0, 0), size / 180)
@@ -747,6 +755,7 @@ def eye_maps(iris_rgb, sclera_rgb, size=1024, seed=3, bloodshot=0.0, pupil=0.112
     img = img * (1 - m_iris[..., None]) + col * m_iris[..., None]
     m_pup = np.clip((pupil - r) / 0.004, 0, 1)
     img = img * (1 - m_pup[..., None]) + np.array([0.010, 0.009, 0.009]) * m_pup[..., None]
+    img *= (1.0 - 0.30 * lid_sh * m_iris)[..., None]               # lid shadow continues over the iris top
     # normal: fibre ridges + crypt pits in the iris, fine sclera micro-surface
     h = m_iris * (0.6 * fib - 1.2 * np.clip(crypts, 0, 1) - 0.8 * furrow) * (1 - m_pup) \
         + (1 - m_iris) * 0.25 * nz / (nz.std() + 1e-6)

@@ -3,23 +3,23 @@
  "base": "MakeHuman hm08 (CC0)",
  "parts": {
   "eye_seat_shift_mm": {
-   "l": 1.0,
-   "r": 1.5
+   "l": -1.5,
+   "r": 0.6
   },
   "eye_l": {
-   "radius_mm": 12.6,
+   "radius_mm": 12.4,
    "centre": [
-    -0.03880000114440918,
-    0.08789999783039093,
-    1.5085999965667725
+    -0.033900000154972076,
+    0.09189999848604202,
+    1.510599970817566
    ]
   },
   "eye_r": {
-   "radius_mm": 12.5,
+   "radius_mm": 12.4,
    "centre": [
-    0.03880000114440918,
-    0.08659999817609787,
-    1.510699987411499
+    0.03449999913573265,
+    0.09030000120401382,
+    1.5115000009536743
    ]
   },
   "teeth": {
@@ -27,12 +27,61 @@
    "lower": 16,
    "arch_half_width_mm": 27.0
   },
+  "hair_cards": {
+   "dense": 206,
+   "mid": 145,
+   "wisp": 91,
+   "fly": 39,
+   "triangles": 5414,
+   "seconds": 1.0
+  },
+  "hair_cards_lod": {
+   "dense": 72,
+   "mid": 59,
+   "triangles": 1132
+  },
+  "hair_colour_srgb": [
+   0.075,
+   0.068,
+   0.066
+  ],
   "hair": {
-   "triangles": 5000
+   "role": "scalp cap under the cards",
+   "triangles": 1304
+  },
+  "brows": {
+   "cards": 180,
+   "colour_srgb": [
+    0.6349999904632568,
+    0.6050000190734863,
+    0.6019999980926514
+   ]
+  },
+  "lashes": {
+   "ribbons": 4,
+   "margin_vertices": {
+    "l": {
+     "upper": 13,
+     "lower": 13
+    },
+    "r": {
+     "upper": 13,
+     "lower": 12
+    }
+   }
   }
  },
- "bones": 112,
- "deform_bones": 88,
+ "skin_maps": [
+  "skin_head",
+  "skin_body"
+ ],
+ "body_ao": {
+  "mean": 0.89,
+  "min": 0.12,
+  "seconds": 3.0
+ },
+ "bones": 114,
+ "deform_bones": 90,
  "clips": {
   "idle": {
    "frames": 121,
@@ -188,6 +237,6 @@
   "TonguePointUp",
   "TonguePointDown"
  ],
- "triangles": 39196,
+ "triangles": 43078,
  "output": "content/characters/infected_nurse/infected_nurse.glb"
 }
