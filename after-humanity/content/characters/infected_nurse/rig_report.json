@@ -32,7 +32,7 @@
    "mid": 394,
    "wisp": 265,
    "triangles": 16522,
-   "seconds": 4.1
+   "seconds": 4.2
   },
   "hair_cards_lod": {
    "dense": 193,
@@ -81,7 +81,7 @@
  "body_ao": {
   "mean": 0.902,
   "min": 0.12,
-  "seconds": 4.6
+  "seconds": 5.1
  },
  "bones": 114,
  "deform_bones": 90,
