@@ -33,7 +33,7 @@
    "wisp": 226,
    "fly": 91,
    "triangles": 19586,
-   "seconds": 4.0
+   "seconds": 4.2
   },
   "hair_cards_lod": {
    "dense": 182,
@@ -69,6 +69,10 @@
      "lower": 14
     }
    }
+  },
+  "lid_lining_ao_floor": {
+   "vertices": 606,
+   "floor": 0.72
   }
  },
  "skin_maps": [
@@ -76,9 +80,9 @@
   "skin_body"
  ],
  "body_ao": {
-  "mean": 0.896,
+  "mean": 0.908,
   "min": 0.12,
-  "seconds": 5.1
+  "seconds": 5.0
  },
  "bones": 114,
  "deform_bones": 90,

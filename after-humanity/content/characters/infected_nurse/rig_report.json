@@ -32,7 +32,7 @@
    "mid": 394,
    "wisp": 265,
    "triangles": 16522,
-   "seconds": 3.9
+   "seconds": 4.1
   },
   "hair_cards_lod": {
    "dense": 193,
@@ -68,6 +68,10 @@
      "lower": 12
     }
    }
+  },
+  "lid_lining_ao_floor": {
+   "vertices": 592,
+   "floor": 0.72
   }
  },
  "skin_maps": [
@@ -75,7 +79,7 @@
   "skin_body"
  ],
  "body_ao": {
-  "mean": 0.89,
+  "mean": 0.902,
   "min": 0.12,
   "seconds": 4.6
  },
