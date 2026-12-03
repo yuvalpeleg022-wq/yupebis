@@ -26,12 +26,16 @@ What was added:
   asymmetry, partial irregular blinks, arousal-driven breathing, a hesitating gaze and speech head motion.
 
 What was measured:
-- 60 tests pass: the 34 original tests unchanged, plus 26 new ones.
-- Chapter 1 completes with the bot: «TBD».
-- Performance was measured with the Category 1.1 method: «TBD».
+- 63 tests pass: the 34 original tests unchanged, plus 29 new ones.
+- Chapter 1 completes with the bot, BEFORE and AFTER, with the same encounter states, death, checkpoint
+  reload and stealth retry (section 12).
+- Performance was measured with the Category 1.1 method (section 13). Full Chapter 1 playthrough, low preset,
+  1280×720: 16.5 → 16.3 FPS average, p95 94.6 → 99.1 ms, peak memory 1 693 → 2 181 MB. A close-up character
+  costs about 19 ms more per frame at low and 34 ms more at medium; PCF shadow filtering adds 47–135 ms to
+  every frame at medium/high on this software renderer. **No GPU was available; 60 FPS at 1080p is not claimed.**
 
 The characters are clearly less plastic than in Category 1.1, but they are **not** at the level of the
-reference games. Section 12 lists what is still wrong and why.
+reference games. Section 14 lists what is still wrong and why.
 
 ---
 
@@ -213,10 +217,78 @@ The showcase is captured offline (every frame is rendered, then encoded), so the
 though this machine renders the high preset at about 1.5 frames per second (section 13).
 
 ## 12. Regression
-«TBD»
+| Check | Result |
+|---|---|
+| `xvfb-run -a python3 -m pytest -v tests` | **63 passed** (log: `docs/reports/d03_test_run.txt`). The **34 original tests are unchanged**: `git diff 293097f HEAD -- tests` only adds files. New: 28 in `tests/test_head_tracking.py` (head/neck tracker limits and rest pose, emotional secondary motion, material wiring, hair LOD, lighting presets, and `test_every_part_has_tangents` for both characters) and 1 in `tests/test_bot.py`. |
+| Chapter 1 start → end, BEFORE (Category 1.1 assets, `AH_LOOK=d02`) | Bot, full route, low preset, 1280×720: **CHAPTER COMPLETE** in 395 s wall time. Okafor went through every encounter state: dormant → awakening → chase → lucid → search → investigate → chase → attack (×5) → player death → checkpoint reload → awakening → chase → search → return → dormant (stealth retry). 25 lines spoken. |
+| Chapter 1 start → end, AFTER (final Category 1.2 assets) | Same bot, same settings: **CHAPTER COMPLETE** in 387 s. The same state sequence (4 attacks before the death; the attack count depends on timing), the same death → checkpoint reload → stealth retry, the same 25 lines, objective "Get to the surface.", every story flag set. |
+| Story, dialogue, objectives, level, AI, balance | Unchanged. Since Category 1.1 (`293097f`), `game/` changes are limited to the character, render and showcase code, `settings.py` (new preset keys) and the test bot (next row). `game/ai/infected.py` only gains presentation calls (materials, head tracker, hair LOD, the head target); its state machine, perception, navigation and attack code are unchanged. |
+| Test bot (fixed) | In two earlier Category 1.2 runs (the first gameplay recording and an AFTER performance run) the bot got stuck behind the security-office door (D6) and the chapter did not finish ("POWER NOT RESTORED"). Cause: the door had swung open toward the bot, and the bot's route grid does not know door panels, so it kept walking into the panel, backing off and nudging until the route timed out. This was a bot problem, not a game problem: a player simply closes the door. Fix in `game/bot/autoplay.py`: after two stalls next to an open door whose panel is on the bot's side, the bot closes the door and opens it again from where it stands, so the door swings away. `tests/bot_door_scenario.py` reproduces the situation: without the fix the bot failed in 2 of 2 runs (23–24 back-offs, 1.5 m short); with it, 2 of 2 succeeded. The recovery fired once in the final BEFORE playthrough, at that same door. |
+| Tangent check | The unlit-mouth bug (section 6) is now guarded by `test_every_part_has_tangents`: every geom of both characters must carry a tangent column. |
 
 ## 13. Performance (software rendering only: Mesa llvmpipe, 4 vCPU, no GPU)
-«TBD»
+Every number below was measured on this machine, with the Category 1.1 method (section 9 of that report):
+the same bot playthrough command and the same character benchmark. BEFORE and AFTER always run back to back
+on the same code, and differ only in the character assets and `AH_LOOK` (BEFORE: `AH_LOOK=d02
+AH_CHARACTERS_DIR=backups/d02_characters`). These are CPU software-rendering numbers and say nothing
+definite about GPU performance.
+
+**A. Full Chapter 1 playthrough** (bot, low preset, 1280×720, unrecorded, back to back):
+
+`python3 -m game.main --skip-menu --bot --quit-on-complete --quality low --res 1280x720 --no-audio --max-seconds 900`
+
+| Build | Frames | Avg FPS | p50 ms | p95 ms | p99 ms | 1 % low FPS | Peak RSS MB |
+|---|---|---|---|---|---|---|---|
+| BEFORE: Category 1.1 characters | 6 270 | **16.5** | 56.53 | 94.63 | 110.77 | 9.0 | 1 693 |
+| **AFTER: Category 1.2 characters** | 6 044 | **16.3** | 55.79 | 99.10 | 118.09 | 8.5 | 2 181 |
+
+Profiles: `profiling/ab_d03_before_20261203_144444.json`, `profiling/ab_d03_after_20261203_145111.json`.
+
+- Average: −0.2 FPS (+0.65 ms). Median: −0.7 ms (noise). p95: +4.5 ms and p99: +7.3 ms; these are the
+  frames with Okafor in view.
+- Memory: **+488 MB** peak RSS, from the 4096² albedo/normal and 2048² ORM maps of both characters
+  (uncompressed; see limitation 9).
+- Run-to-run noise: an earlier pair of runs with the pre-fix assets measured 17.6 (BEFORE) and 17.9 (AFTER)
+  FPS. Differences under about 1 FPS are not meaningful here.
+- Most of the playthrough is first person in rooms without Okafor, which is why the average barely
+  moves. The character cost shows in B.
+
+«CONTROL»
+
+**B. Character close-up cost** (`tools/bench/character_bench.py`, unchanged camera: Okafor fills much of the
+screen at 2 m, playing `walk`, power and flashlight on; 150 frames per condition, BEFORE and AFTER
+interleaved per configuration). Average frame time in ms:
+
+| Preset / resolution | BEFORE: character + face | AFTER: character + face + head tracker | AFTER, static face | Room only BEFORE / AFTER | Character cost BEFORE → AFTER (with face − room only) |
+|---|---|---|---|---|---|
+| low 1280×720 | 76.8 | 94.7 | 99.1 | 59.9 / 58.0 | 16.9 → 36.7 (+19.8) |
+| medium 1280×720 | 183.2 | 264.9 | 256.8 | 144.9 / 192.3 | 38.3 → 72.6 (+34.3) |
+| high 1280×720 | 366.6 | 485.8 | 490.1 | 309.9 / 395.0 | 56.8 → 90.7 (+34.0) |
+| low 1920×1080 | 135.8 | 153.9 | 154.7 | 112.1 / 111.6 | 23.7 → 42.3 (+18.5) |
+| medium 1920×1080 | 338.1 | 470.8 | 463.5 | 284.4 / 382.8 | 53.7 → 88.0 (+34.3) |
+| high 1920×1080 | 682.3 | 909.7 | 888.4 | 639.6 / 775.1 | 42.6 → 134.6 (+91.9) |
+
+Raw data: `profiling/d03_character_bench.txt` (one JSON line per run, with p50/p95).
+
+- **The character itself** (close-up, filling much of the screen) costs **+18 to +20 ms at low** and
+  **+34 ms at medium and high 720p**. High 1080p is +92 ms. The cost is per pixel: the second, alpha-blended
+  hair pass, the 1 100–1 200 hair cards, the brow and lash cards, and the longer skin shader (SSS wrap,
+  normal and ORM maps). At low, the room-only frame is unchanged (−1.8 / −0.5 ms).
+- **PCF shadow filtering** (9 shadow-map taps instead of 1) is on at medium and high. It applies to every
+  shadow-receiving surface, so the **room-only frame** also gets slower: +47 ms (medium 720p) up to
+  +135 ms (high 1080p). On a GPU this filter is cheap; on llvmpipe it is the largest single cost of this
+  directive. Setting `pcf` to 0 in `game/settings.py` restores single-tap shadows.
+- **Face rig + head tracker** (Python, per character per frame): face update **0.69–0.76 ms**, head
+  tracker **0.42–0.45 ms**. "Static face" versus "with face" is within the run-to-run noise.
+
+**C. Verdict.**
+- **60 FPS at 1080p is not achieved on this machine and is not claimed.** No GPU was available. The
+  showcase videos play at 30 fps only because they are captured offline (section 11).
+- In gameplay at the low preset the change is within noise on average, with +4.5 ms p95 and +488 MB
+  memory. Close-ups cost about +19 ms (low) to +34 ms (medium) per frame on this CPU rasteriser, plus the
+  PCF cost on every frame at medium/high.
+- A GPU measurement is still required: `tools/bench/perf_report.py` and `tools/bench/character_bench.py`
+  run unchanged on GPU hardware.
 
 ## 14. Limitations (honest)
 1. **Not at the reference level.** The characters are not comparable to RE2 Remake, RE Village, TLOU2
