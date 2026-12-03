@@ -1,0 +1,28 @@
+{
+ "character": "okafor",
+ "head_bake_coverage_tight": 0.631,
+ "head_bake_coverage_any": 0.982,
+ "lid_sclera_texels_removed": 481,
+ "forehead_strand_texels_removed": 490959,
+ "nape_texels_cleaned": 766175,
+ "scan_normal_face_fraction": 0.24,
+ "head_texture": {
+  "albedo": 4096,
+  "normal": 4096,
+  "orm": 2048
+ },
+ "head_skin_tone_rgb": [
+  153.0,
+  137.0,
+  134.0
+ ],
+ "body_nape_texels_cleaned": 74131,
+ "body_skin_fraction": 0.183,
+ "body_skin_retone_ratio": [
+  1.0399999618530273,
+  1.0210000276565552,
+  1.0130000114440918
+ ],
+ "nail_texels": 1796,
+ "body_texture": 2048
+}

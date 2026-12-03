@@ -1,6 +1,51 @@
 # Character production pipeline
 
-## Category 1.1 (current): AI identity on CC0 MakeHuman anatomy
+## Category 1.2 (current): 8K head scans, detail maps, hair cards, look-at joints
+
+Category 1.2 keeps the Category 1.1 anatomy, rig, face units, clips and lip-sync tracks (below) and adds a
+higher-resolution identity source for the heads plus the realism layers. Rebuild (after the 1.1 stages):
+
+```
+python3 -I tools/blender/human/headscan.py --char daniel        # scan -> head refit + 4K bakes (once per scan)
+python3 -I tools/blender/human/detail.py --char daniel          # 4K head albedo/normal + ORM, body maps
+python3 -I tools/blender/human/build_human.py --char daniel --stage assemble   # D03 parts, look bones, export
+python3 tools/showcase/extract_face_units.py                    # face pose units as seen by Panda3D
+```
+(Blender scripts run as `xvfb-run -a python3 -I ...` with `bpy` installed as a module.)
+
+1. **headscan** — 3D AI Studio head scan of the same identity (prompts below) → 478 MediaPipe landmarks on
+   front renders of the head and the scan, unprojected by ray casts → Umeyama similarity + compact RBF →
+   constrained refit of the MakeHuman head to the scan (mean landmark offset 3.1 / 3.5 mm) → Cycles
+   selected-to-active bakes at 4096 (diffuse colour, tangent-space normal, roughness), tight + wide cage.
+2. **detail** — composites the bakes: misses inpainted, eyeball colour removed from the lid linings, mouth
+   interior repainted, scan hair strands removed from the forehead, nape filled with skin tone; face-only scan
+   normals + procedural pores and age-scaled wrinkles; ORM (R = SSS mask, G = roughness); body: skin re-toned to
+   the new face, fingernails, cloth weave / folds / hem seams, roughness. Settings per character in
+   `characters.json` (`skin_age`, `nose_desat`, `nape_clean`, ...).
+3. **assemble (D03 parts)** — strand atlas (`strands.py`); hair cards grown from scalp roots inside the
+   scan's hair volume in layers (dense / mid / wisp / fly) with root AO, plus a ~30 % LOD set; textured scalp
+   cap; brow cards on the scan's brow landmarks; lid-margin lash ribbons skinned to the lids; tear line; eye
+   albedo + normal maps; ray-cast vertex AO; unweighted `neck_look` / `head_look` joints for the runtime
+   head tracker; tangents and vertex colours exported.
+
+Runtime: `game/characters/materials.py` (per-part shader inputs, soft hair pass, hair LOD),
+`game/render/shader_patches.py` (SSS, hair, alpha test, specular occlusion, hemispheric ambient, PCF),
+`game/characters/head.py` (HeadTracker), `game/characters/face.py` (`_secondary`: emotional motion).
+`AH_LOOK=d02` renders exactly as Category 1.1 (used for BEFORE captures).
+
+**3D AI Studio prompts (Category 1.2 head portraits, Nano Banana 2.1 image edit of each concept image, 3:4, 2K):**
+
+Daniel:
+> Use the man in this reference image as the identity. Create a photorealistic studio head-and-shoulders portrait photograph of this exact same man: same face shape, same nose, same eyes and eyebrows, same short slightly messy dark brown hair, same three-day stubble, age 38. He is exhausted and frightened: dark circles and slight puffiness under the eyes, pale tired skin, a small healing surgical scar near his left temple. Strict straight-on front view, head perfectly level and centered, looking directly into the camera, neutral relaxed expression, mouth closed, eyes open. The whole head including the top of the hair, both ears and the neck down to the collarbones is visible; he wears a worn pale-green hospital gown with a simple round neckline. Soft, even, flat diffuse lighting from all sides, no harsh shadows, no rim light, no specular hotspots, plain neutral mid-grey background. 85mm lens, f/8, tack-sharp focus, very high resolution natural skin detail with visible pores, fine wrinkles, natural skin colour variation and redness, individual stubble hairs and individual eyebrow hairs, no makeup, no retouching, no stylisation.
+
+Okafor:
+> Use the woman in this reference image as the identity. Create a photorealistic studio head-and-shoulders portrait photograph of this exact same woman: same gaunt face shape, same nose, same eyes and eyebrows, same short tangled dark hair, early forties. She is a real human hospital nurse who is sick with an infection, not a monster: sickly pale ashen skin with a faint grey undertone, subtle dark bluish veins faintly visible under the skin of the neck and temples, bloodshot watery eyes, reddened eyelids, dried tear stains on the cheeks, cracked dry lips, sweat sheen. Strict straight-on front view, head perfectly level and centered, looking directly into the camera, neutral exhausted expression, mouth closed, eyes open. The whole head including the top of the hair, both ears and the neck down to the collarbones is visible; she wears stained light-blue medical scrubs with a V-neck. Soft, even, flat diffuse lighting from all sides, no harsh shadows, no rim light, no specular hotspots, plain neutral mid-grey background. 85mm lens, f/8, tack-sharp focus, very high resolution natural skin detail with visible pores, fine wrinkles, natural skin colour variation, individual eyebrow hairs and individual strands of hair, no makeup, no retouching, no stylisation.
+
+Then **Hunyuan 3.6** image-to-3D on the chosen portrait with default settings (8K PBR; the scans have
+1.21 M / 1.34 M vertices). Results are in the 3D AI Studio dashboard as `AH_d03_daniel_head_8k` and
+`AH_d03_okafor_head_8k`.
+
+## Category 1.1: AI identity on CC0 MakeHuman anatomy
 
 The Category 1 meshes were single fused AI scans: painted eyes, sealed mouth, mitten hands, torn hair
 blades. They are kept as the **identity source** only; anatomy, topology and rig now come from the CC0

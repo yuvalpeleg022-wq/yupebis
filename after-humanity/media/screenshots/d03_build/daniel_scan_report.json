@@ -1,0 +1,7 @@
+{
+ "character": "daniel",
+ "scan": "content/_cache/3dai/d03/daniel_head.glb",
+ "scan_vertices": 1211380,
+ "alignment": "refit similarity (head geometry fitted to the scan)",
+ "similarity_scale": 0.53586
+}

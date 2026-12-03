@@ -1,0 +1,7 @@
+{
+ "character": "okafor",
+ "scan": "content/_cache/3dai/d03/okafor_head.glb",
+ "scan_vertices": 1337724,
+ "alignment": "refit similarity (head geometry fitted to the scan)",
+ "similarity_scale": 0.49045
+}

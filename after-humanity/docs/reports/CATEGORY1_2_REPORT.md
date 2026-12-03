@@ -1,0 +1,235 @@
+# AFTER HUMANITY — Category 1.2 report: final cinematic character polish
+
+Directive 03. Engine unchanged (Panda3D 1.10.16 + simplepbr 0.13 + panda3d-gltf). The character
+architecture is unchanged: the same CC0 MakeHuman bodies, skeleton, 35-bone face rig and pose units,
+body clips, lip-sync tracks and game code paths. No Category 2 work was started. NIGHT SHIFT is untouched.
+Story, dialogue, objectives, level layout, AI decisions and balance are unchanged.
+
+**Summary.**
+
+What changed:
+- **Skin, hair, eyes and lighting response.** Each head has a new 4096² albedo and normal map and a 2048²
+  ORM map. They were baked from a dedicated **8K head-and-shoulders scan** of the same identity (3D AI
+  Studio) onto the existing head UVs, with procedural pores and age-scaled wrinkles added.
+- **Patched PBR shader.** The game's shader gains a wrapped-diffuse SSS approximation, Kajiya-Kay hair
+  shading, alpha-tested cards with a soft edge pass, specular occlusion, hemispheric ambient and PCF
+  shadow filtering. Level geometry renders exactly as before.
+- **Hair.** About 1 100–1 200 alpha cards per character are grown inside the scan's hair volume, with a
+  near/far LOD.
+- **Brows, lashes and eyes.** 180–260 individual brow cards, lid-margin lashes and a tear line. The
+  procedural eyes gain iris fibres, crypts, furrows, sclera veins and a lid shadow.
+
+What was added:
+- A runtime **head/neck tracker** on two new unweighted joints. The eyes lead, the head follows, within
+  anatomical limits. Okafor looks at the player without turning her body.
+- **Emotional secondary motion** on the face: lip/chin tremble, jaw tension, sob hitches, brow and mouth
+  asymmetry, partial irregular blinks, arousal-driven breathing, a hesitating gaze and speech head motion.
+
+What was measured:
+- 60 tests pass: the 34 original tests unchanged, plus 26 new ones.
+- Chapter 1 completes with the bot: «TBD».
+- Performance was measured with the Category 1.1 method: «TBD».
+
+The characters are clearly less plastic than in Category 1.1, but they are **not** at the level of the
+reference games. Section 12 lists what is still wrong and why.
+
+---
+
+## 1. Preservation (done first)
+| Item | Result |
+|---|---|
+| Git backup | branch **`backup/ah-category1-1-approved`** (= commit `293097f`, the approved Category 1.1 state) |
+| Checksums | `docs/reports/d03_baseline_checksums.json`: SHA-256 of 41 files (characters, face data, 28 viseme tracks, dialogue, game code). Today: **28 identical** (all viseme tracks, dialogue and level data). **13 changed on purpose:** the two characters' `.glb`, `.blend`, face data and rig report, plus `infected.py`, `face.py` and `showcase.py` (sections 6–8). |
+| Category 1.1 assets for BEFORE | `backups/d02_characters/` (local copy of the approved `.glb` and face data). `AH_LOOK=d02` switches every new shading term, ambient and shadow filter back to the Category 1.1 values and turns off the new face motion and head tracking. BEFORE and AFTER therefore run through the same game build. |
+| Face rig data | Same 35 face joints and the same 59 pose-unit names. The units were re-extracted from the refitted head (the head moved 2.2–2.5 mm on average, section 2). All face and lip-sync tests pass unchanged. |
+| Tests | The 34 original tests (`test_logic.py`, `test_integration.py`, `test_characters.py`) are **unmodified** (`git diff 293097f -- tests` touches only the new `test_head_tracking.py`) |
+| Story / gameplay | No change to the screenplay, dialogue text, objectives, level, AI states, timings or damage. The head tracker never moves the actor root (asserted by a test). |
+
+## 2. Higher-quality character source: 3D AI Studio investigation
+The user asked for higher-quality character generation through 3D AI Studio and compatible pipelines.
+
+| Option | Finding | Used? |
+|---|---|---|
+| 3D AI Studio **image-to-3D (Hunyuan 3.6)** from a new **Nano Banana 2.1** head-and-shoulders portrait of each character (made from the original concept image) | Gives 8K PBR textures and ~1.2–1.3 M vertices for the head alone. In Category 1.1 the face covered a few hundred pixels of a 2K full-body texture. The mesh is still one fused surface: no eye openings, no mouth interior, hair fused to the scalp. So it can be a **texture and shape source**, but it cannot be a rigged character. | **Yes**, as the identity, texture and normal source for the heads |
+| Using the AI head mesh directly | It would lose the eyelids, mouth, teeth, rig, 59 face units and lip-sync, so it was rejected. Those are the systems the user asked to keep. | No |
+| MetaHuman | The authoring and export tools need Unreal Engine and an Epic account on a GPU workstation. None of these are available in this container (no GPU, no Unreal Editor). The user's references are for visual quality only. | No |
+| Paid character creators (Character Creator, Daz, marketplace heads) | Would need a purchase. The directive forbids purchases without authorization. | No |
+| CC0 MakeHuman (already the base) | Anatomy, topology, rig and weights, unchanged | Yes (unchanged) |
+
+Pipeline (`tools/blender/human/headscan.py`):
+1. Front orthographic renders of the fitted head and of the scan.
+2. 478 MediaPipe face landmarks on both renders, unprojected to 3D by ray casts. The eye-opening and
+   inner-lip points are excluded.
+3. A similarity transform plus a compact RBF warp aligns the scan to the head.
+4. Constrained **refit of the MakeHuman head** to the scan: 292–300 landmark pairs, mean landmark offset
+   3.1 mm (Daniel) and 3.5 mm (Okafor), mean head-vertex move 2.2–2.5 mm, 0 flipped faces.
+5. Cycles selected-to-active bakes at 4096 (tight + wide cage): diffuse colour, tangent-space normal,
+   roughness. Coverage is 98.2 %; misses are inpainted.
+
+Evidence: `media/screenshots/d03_build/*_refit_{old,new,scan}_{front,side}.png`,
+`*_lm_*.png` (landmarks) and `*_{scan,refit,detail}_report.json`. The raw scans (35–92 MB each) are
+cached locally in `content/_cache/3dai/d03/` and git-ignored, like every raw download.
+
+## 3. Skin
+`tools/blender/human/detail.py` (head 4096, body 2048):
+
+| Requirement | Result |
+|---|---|
+| Normal map | Head: the scan's baked normals on the face only (landmark-distance weight, gain 0.75), plus procedural pores (UDN blend). Body: knuckle creases, nail plates and fine pores on skin; weave, folds and hems on cloth. |
+| Roughness map | Head ORM green channel: base 0.63, T-zone −0.10, lips −0.16, stubble +0.08. Body skin 0.62, cloth 0.85, nails 0.3. |
+| Pores | Two-scale procedural pores, stronger on the nose (0.45) and cheeks (0.5), weaker elsewhere |
+| Wrinkles | Forehead lines, crow's feet and perioral lines, scaled by `skin_age` per character |
+| Colour variation | Comes from the 8K scan albedo (redness around the nose and eyes, undertone, stubble shadow on Daniel). The nose tone is pulled toward the face mean on Okafor (`nose_desat`). Body skin is re-toned to the new face across the neck seam. |
+| Scars | Daniel's healing surgical scar near the left temple (part of his character design) is in the 8K head scan and is **kept**. It survives the forehead clean-up and is visible in the final 4K albedo and the close-ups. Okafor's marks (blood, tear stains, veins) are only what her scan textures contain. **No procedural scars or scar normals were added.** |
+| SSS approximation | `u_sss`: per-channel wrapped N·L (red scatters furthest past the terminator) plus a normal blended toward the smooth vertex normal for diffuse only, so pores read in the specular. It is masked per texel by the ORM red channel (skin 1, scalp 0.3, cloth 0). This is an approximation, not a diffusion profile. |
+| Fingernails | Nail plates on the dorsal distal phalanges: albedo tint, raised normal, roughness 0.3 (1 743 / 1 796 texels) |
+| Identity | Daniel stays exhausted and vulnerable (stubble, dark circles, temple scar, pale). Okafor stays a real, sick human: grey-pale skin, red-rimmed bloodshot eyes, blood on the scrubs. Neither is a monster before the turn. |
+
+## 4. Hair, eyebrows, eyelashes
+`tools/blender/human/d03.py`, `strands.py`:
+
+| Requirement | Result |
+|---|---|
+| Cards with alpha | 2048² strand atlas (24 tone groups, per-strand jitter). Cards are grown from scalp roots along the scan's hair volume (ray casts), in layers. **Daniel:** dense 475, mid 340, wisp 226, fly 91 (19 586 tris). **Okafor:** dense 546, mid 394, wisp 265 (16 522 tris, a dense bob without flyaways). |
+| Layered strands | Dense under-layer, mid layer and wisps. Roots rise gradually from the scalp (no floating plates). Wisps stop at the hairline in front of the face. |
+| Scalp transition | A scalp cap under the cards uses the head and body skin textures per face (it copies the body UVs and materials), so partings and the nape show skin and scalp tone, not a flat colour. Root AO (vertex colour) darkens the cards near the scalp and also dims their highlights. |
+| Shading | Kajiya-Kay with two shifted lobes (white primary, tinted secondary), per-strand jitter, plus a 35 % GGX share. Two passes: an opaque core (alpha ≥ 0.38, depth write) and a soft edge pass (alpha 0.05–0.38, blended, no depth write), so silhouettes are soft rather than hard cut-out blades. |
+| LOD | `hair_cards_lod`, about 30 % of the cards (3 510 / 3 784 tris), swapped in beyond 6 m (`set_hair_lod`) |
+| Eyebrows | Individual cards following the scan brow landmarks: Daniel 260, Okafor 180 |
+| Eyelashes | Four ribbons per character (upper and lower per eye) on the lid-margin vertices, skinned to the lid bones, so they blink with the lids. The Category 1.1 lashes had been removed as black bars; these are tapered alpha strands. |
+
+## 5. Eyes
+| Requirement | Result |
+|---|---|
+| Iris detail | 1024² albedo + normal: warm collarette, six scales of radial fibres, 26 crypts, contraction furrows, limbal ring |
+| Corneal reflection | Cornea bulge from Category 1.1, roughness 0.05, specular 0.9. The key light shows as a catch-light. |
+| Moisture / tear line | A tear-line strip along the lower lid margin (glossy, no specular occlusion). Wet eyes at roughness 0.05. |
+| Sclera variation | Warm canthi, limbal flush, 40 fine and coarse veins (Okafor: more, bloodshot), micro-bumps. Sclera tints are darker than in Category 1.1 (Daniel 0.80/0.76/0.72, Okafor 0.76/0.69/0.66), so the eyes no longer glow white. |
+| Eye occlusion | Upper-lid shadow baked over the top of the sclera (−38 %) and iris (−30 %) |
+
+## 6. Mouth
+| Requirement | Result |
+|---|---|
+| Tooth anatomy | 16 + 16 individual crowns on a dental arch (Category 1.1), now with SSS 0.25 |
+| Gums, tongue | SSS 0.6 (pink, translucent look) |
+| Mouth lighting | Ray-cast cavity AO (`mouth_ao`) in vertex colours, which now also occludes **specular** (`u_spec_occl`). The mouth interior no longer reads grey-blue under the fill light. |
+
+## 7. Runtime head / neck tracking
+`game/characters/head.py`:
+- **Joints.** Two new joints without skin weights or animation keys: `neck_look` (between spine_03 and
+  neck_01) and `head_look` (between neck_01 and head). They carry an offset *added to* whatever the body
+  clip does, so walking, kneeling and attacks are unchanged.
+- **Frame.** The target is measured in the **torso frame**: spine_03's current pose, with rest rotations
+  taken from the joint defaults.
+- **Limits.** The clip's own head direction is measured every frame and only the difference is added,
+  within anatomical limits: **yaw ±70°, pitch −35° (down) to +25° (up)**, split 40 % neck and 60 % head.
+- **Smoothing.** A critically damped spring settles in about 0.6 s. The eyes (FaceRig, ~0.05 s) get
+  there first, so the eyes lead.
+- **Speech.** Speaking adds a small nod/tilt pattern.
+- **In the game.** Okafor's eyes and head follow the player during awakening, chase, attack and lucid
+  moments, and scan toward the last-seen point while searching. Her **body is not rotated by the
+  tracker**: the actor root, pelvis and spine are untouched (tested), so navigation, perception, attack
+  timing and balance are unchanged.
+
+Tests (`tests/test_head_tracking.py`):
+- yaw tracking at −45°, 30° and 55° (±5°)
+- limits (yaw stops at 60–72°, pitch ≤ 27° and ≥ −37°)
+- no snapping (< 6° per frame)
+- root, pelvis and spine unchanged
+- tracking on top of the kneeling clip (in the torso frame)
+- eyes lead the head (after 0.15 s the eyes are > 1.5 × the head's fraction)
+- speech head motion amplitude 0.5–8°
+
+## 8. Emotional performance
+`game/characters/face.py`, `_secondary()`. All terms are small and irregular, never cartoon-sized:
+
+| Requirement | Implementation | Test |
+|---|---|---|
+| Lip tremble | Incommensurate 6–11 Hz sines on the lower lip, mouth corners and chin. Scales with fear, crying and sadness; reduced while talking. | crying: ≥ 3 × the frame-to-frame motion of neutral, but each step < 0.12 |
+| Brow asymmetry | Per-character ±8–16 % left/right gain on the brow and mouth-corner units | ratio 1.05–1.5 |
+| Jaw tension | Platysma, lip press and upper-lip retraction under tension, anger or fear when not talking | — |
+| Irregular blinks | 18 % partial blinks (55–80 % closed), duration ×0.85–1.2, slower when tired or sad, 15 % double blinks, faster when afraid | intervals σ > 0.4 s, some < 85 % deep |
+| Emotional breathing | Breathing rate ×(1 + 1.4·arousal), deeper jaw motion when afraid or in pain, sob hitches every 1.8–4 s while crying | — |
+| Hesitation gaze | While speaking (22 %) or sad (18 %), the gaze breaks down and to the side for 0.45–1.1 s, then returns | — |
+| Speech head motion | `HeadTracker.speaking_for()` | amplitude test |
+
+## 9. Clothing
+- The body albedo gains weave shading and fold occlusion, with grime in the folds.
+- The normal map has a fabric weave, low-frequency folds and hem seams.
+- Roughness is 0.85 on cloth.
+- Okafor's blood stains on the scrubs are kept from the scan albedo.
+
+The clothing is still part of the body surface (no separate garment mesh, no cloth simulation).
+
+## 10. Lighting
+- **Physically plausible terms.** Wrapped skin diffuse, GGX specular (unchanged) and Kajiya-Kay hair.
+  The new specular occlusion stops highlights inside the mouth and nostrils.
+- **Hemispheric ambient.** Ground 0.75, sky 1.1 replaces the flat ambient term.
+- **Soft shadows.** PCF over 8 rotated Poisson taps plus the centre: radius 0 (low), 1.0 (medium) and
+  1.5 texels (high).
+- **Colour management.** Unchanged: linear-space lighting, sRGB textures, a linear-space grade, fitted
+  ACES tone map and a 2.2 output curve.
+- **AO.** Ray-cast per-vertex AO on the body, mouth AO and hair root AO. There is no screen-space AO;
+  on llvmpipe it would cost more than the whole character.
+- **Scalable presets.** `pcf`, `hemi` and `char_detail` in `game/settings.py`. `char_detail` 0 is
+  albedo only; 1 adds the normal and roughness maps, SSS and the soft hair pass.
+- **Not hidden by darkness.** Shots 1–9 of the showcase use a neutral key/rim/fill rig, so the faces are
+  fully readable. Shot 10 uses the game's own horror lighting (level lights + flashlight).
+
+## 11. Showcase and BEFORE / AFTER
+**In-game showcase, 90 s:** `python3 -m game.main --showcase --capture out.mp4 --res 1920x1080 --quality high`.
+It is the running game: the Quarantine Chamber, the game's renderer, FaceRig and HeadTracker. It is not
+a Blender render. BEFORE and AFTER use **identical cameras, lights and timing**. Only the character assets
+and `AH_LOOK` differ.
+
+| Time | Shot |
+|---|---|
+| 0–7 s | 1 Daniel, face, neutral light |
+| 7–17 s | 2 Daniel speaking ("Who are you?", "Breathe…"), irregular breathing |
+| 17–23 s | 3 Daniel's eyes, extreme close-up |
+| 23–30 s | 4 Daniel's hands |
+| 30–37 s | 5 Okafor before aggression |
+| 37–50 s | 6 crying and pleading (3 angles) |
+| 50–58 s | 7 tracking: the camera orbits, her eyes and head follow, her body stays |
+| 58–66 s | 8 transition into infected aggression |
+| 66–76 s | 9 locomotion (Okafor, Daniel walk and run) |
+| 76–90 s | 10 the game's horror lighting (level lights + flashlight) |
+
+Deliverables: «TBD»
+
+## 12. Regression
+«TBD»
+
+## 13. Performance (software rendering only: Mesa llvmpipe, 4 vCPU, no GPU)
+«TBD»
+
+## 14. Limitations (honest)
+1. **Not at the reference level.** The characters are not comparable to RE2 Remake, RE Village, TLOU2
+   or MetaHuman, and that is not claimed. The main gaps:
+   - **No GPU**, so no MSAA or TAA. Alpha-tested hair shimmers and has stair-stepped edges in motion;
+     the soft edge pass reduces this but does not replace temporal anti-aliasing.
+   - No screen-space SSS, no SSAO/GTAO, and shadow maps of at most 1024² (high preset).
+   - Head geometry is MakeHuman's (~13k vertices for the body); reference hero heads are much denser.
+   - The face rig is bones only, with no corrective blend shapes and no dynamic wrinkle maps. The
+     forehead and crow's-feet lines are static.
+2. **Okafor's nose** reads long and bulbous in some angles. That shape comes from the AI scan, which the
+   refit follows; only its tone was evened out.
+3. **Okafor's hair** is denser and no longer has a bare back of the head or forehead strands, but in
+   close-up it still looks somewhat clumpy and painterly. The cards follow the scan's hair volume, which
+   is itself coarse, and the strand atlas is procedural.
+4. **Rim light on Daniel's hair** produces some whitish streaks (the Kajiya-Kay primary lobe under back
+   light).
+5. **Hair sorting.** The soft pass is sorted per object, not per card, so a few overlapping strand edges
+   can draw in the wrong order.
+6. **SSS is an approximation**: wrapped diffuse plus normal softening. There is no light transmission
+   through ears or nostrils against a back light.
+7. **Scars**: none were added procedurally. Daniel's temple scar comes from the scan.
+8. **Clothing** is still part of the body surface. There is no garment mesh or cloth simulation.
+9. **Memory and size.** Each character carries two 4096² maps plus 2048² maps, uncompressed: about
+   300 MB of texture memory per character at RGBA8 with mipmaps (an estimate from the texture sizes, not
+   a measurement). A GPU build should use block compression (BC7/BC5). The `.glb` files went from
+   2.4–2.7 MB to 12.4–12.9 MB. Triangles went from 39 196 to 56 564 (Okafor) and 60 304 (Daniel), mostly
+   hair cards.
+10. **Performance**: no GPU was available, so **60 FPS at 1080p is not claimed** (section 13).
+11. **Daniel's face** is not seen during gameplay (first person). It is shown in the showcase.
+12. **Lip sync** is unchanged from Category 1.1 (espeak phonemes on the voiced spans, no forced aligner).

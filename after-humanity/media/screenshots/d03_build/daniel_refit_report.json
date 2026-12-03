@@ -1,0 +1,8 @@
+{
+ "pairs": 300,
+ "similarity_scale": 0.53586,
+ "landmark_offset_mm_mean": 3.11,
+ "snapped_vertices": 1397,
+ "flipped_faces_after_unfold": 0,
+ "head_vertex_move_mm_mean": 2.2
+}

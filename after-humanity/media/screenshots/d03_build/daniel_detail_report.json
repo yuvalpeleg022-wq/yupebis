@@ -1,0 +1,26 @@
+{
+ "character": "daniel",
+ "head_bake_coverage_tight": 0.631,
+ "head_bake_coverage_any": 0.982,
+ "lid_sclera_texels_removed": 1160,
+ "forehead_strand_texels_removed": 671104,
+ "scan_normal_face_fraction": 0.197,
+ "head_texture": {
+  "albedo": 4096,
+  "normal": 4096,
+  "orm": 2048
+ },
+ "head_skin_tone_rgb": [
+  127.0,
+  93.0,
+  81.0
+ ],
+ "body_skin_fraction": 0.286,
+ "body_skin_retone_ratio": [
+  0.7429999709129333,
+  0.7319999933242798,
+  0.75
+ ],
+ "nail_texels": 1743,
+ "body_texture": 2048
+}

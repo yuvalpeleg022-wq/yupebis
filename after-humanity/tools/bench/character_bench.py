@@ -7,6 +7,9 @@ Conditions
   hidden     Okafor hidden (the room alone)
   old        Category 1 character (AH_CHARACTERS_DIR=<dir with the old .glb>), jaw-only mouth driver
 
+Category 1.2: in new_face the HeadTracker (look-at joints) is also updated every frame when the character has
+one, tracking the camera.  For the Category 1.1 assets as BEFORE: AH_LOOK=d02 AH_CHARACTERS_DIR=backups/d02_characters
+
     xvfb-run -a -s "-screen 0 1920x1080x24" python3 tools/bench/character_bench.py --quality low --res 1280x720
     AH_CHARACTERS_DIR=/path/to/old_models ... --condition old
 Prints one JSON line: frame-time statistics (ms) per condition.
@@ -65,16 +68,24 @@ def main():
     cam.set_pos(base.render, 19.2, 11.4, 1.55)
     cam.look_at(base.render, 21.2, 11.4, 1.1)
     face = getattr(ok, "face", None)
+    head = getattr(ok, "head", None)
+    if head is not None:
+        head.set_target(cam.get_pos(base.render))
     out = {"quality": a.quality, "res": a.res, "frames": a.frames, "anim": anim,
            "model": os.environ.get("AH_CHARACTERS_DIR", "content/characters"),
+           "look": os.environ.get("AH_LOOK", "d03"), "head_tracker": head is not None,
            "renderer": base.win.get_gsg().get_driver_renderer()}
     for cond in a.conditions.split(","):
         ok.root.show() if cond != "hidden" else ok.root.hide()
         for _ in range(15):
             base.taskMgr.step()
-        ft, fc = [], []
+        ft, fc, hc = [], [], []
         for _ in range(a.frames):
             t0 = time.perf_counter()
+            if cond == "new_face" and head is not None:
+                t1 = time.perf_counter()
+                head.update(1 / 30)
+                hc.append((time.perf_counter() - t1) * 1000)
             if cond in ("new_face", "old") and face is not None:
                 face.update(1 / 30)
                 fc.append(face.cost_ms)
@@ -87,6 +98,8 @@ def main():
                      "p95_ms": round(ft[int(len(ft) * 0.95)], 2), "fps": round(1000 / (sum(ft) / len(ft)), 1)}
         if fc:
             out[cond]["face_update_ms"] = round(sum(fc) / len(fc), 3)
+        if hc:
+            out[cond]["head_update_ms"] = round(sum(hc) / len(hc), 3)
     print("BENCH " + json.dumps(out), flush=True)
     base.destroy()
 
