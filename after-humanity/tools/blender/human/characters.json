@@ -160,7 +160,7 @@
   "head_uv": "d03",
   "look_bones": true,
   "hair_cards": {
-   "count": 760,
+   "count": 1250,
    "style": "fall",
    "step": 0.0095,
    "lmax": [
@@ -178,16 +178,24 @@
    "brow_count": 90,
    "rough": 0.6,
    "seed": 4,
-   "hair_below_chin": 0.0,
+   "hair_below_chin": 0.07,
    "rgb": [
     0.075,
     0.068,
     0.066
    ],
-   "width_scale": 0.8
+   "width_scale": 0.62,
+   "layers": [
+    "dense",
+    "mid",
+    "wisp"
+   ],
+   "root_below_ear": 0.06
   },
   "refit_hair_min": 0.008,
-  "refit_hair_top": 0.011
+  "refit_hair_top": 0.011,
+  "nose_desat": 0.45,
+  "nape_clean": 0.035
  },
  "daniel": {
   "folder": "daniel_kane",

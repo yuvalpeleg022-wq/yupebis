@@ -330,7 +330,7 @@ def _root_candidates(ctx):
     cen = np.array([G[f].mean(0) for f in faces])
     lm10 = ctx.lm[10]
     front = cen[:, 1] > ctx.ear_y + 0.012
-    ok = (cen[:, 2] > ctx.ear_z - 0.035) & (~front | (cen[:, 2] > lm10[2] - 0.012))
+    ok = (cen[:, 2] > ctx.ear_z - ctx.cfg.get("root_below_ear", 0.035)) & (~front | (cen[:, 2] > lm10[2] - 0.012))
     ok &= cen[:, 2] > ctx.chin_z
     idx = np.where(ok)[0]
     area = np.array([np.linalg.norm(np.cross(G[faces[i][2]] - G[faces[i][0]], G[faces[i][1]] - G[faces[i][0]]))
@@ -367,17 +367,24 @@ def grow_strand(ctx, root, nb0, layer, style, rng, step, lmax):
     p = None
     L, misses = 0.0, 0
     q = root.copy()
+    last_t = 0.0
     while True:
         b, nb = ctx.body_nearest(q)
         t, hair, _ = ctx.outer(b, nb)
         if t is None:
-            break
-        if not hair:
+            # no scan surface along the normal (the skull touches / pokes through the scan's hair shell, typically
+            # at the back): keep the last height for up to two steps instead of killing the strand
+            misses += 1
+            if misses > 2 or not pts:
+                break
+            t, hair = last_t, True
+        elif not hair:
             misses += 1
             if misses > 1 or not pts:
                 break
         else:
             misses = 0
+        last_t = t
         depth = (1.0 - min(f, 1.0)) * min(max(t, 0.0), tcap)
         h = max(t - depth + max(f - 1.0, 0.0) * 0.04, gap)
         # hair leaves the scalp at a shallow angle: the strand rises to its layer height over its first

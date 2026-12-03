@@ -231,6 +231,14 @@ def compose_head(name, cfg, M, fit, rep):
     eyes = gauss(P, L(468), 0.014) + gauss(P, L(473), 0.014)
     scalp_hair = island & (hsv[..., 2] < 95) & (P[..., 2] > (L(10)[2] - 0.015 if L(10) is not None else 9))
 
+    # ---- nose tip: the scan's flushed, glossy-looking tip reads as swollen in game -> pull it toward the face tone
+    if cfg.get("nose_desat", 0.0) > 0 and L(1) is not None:
+        k = (np.clip(gauss(P, L(1), 0.012) + 0.6 * gauss(P, L(4), 0.01), 0, 1) * cfg["nose_desat"] * island)[..., None]
+        face_tone = tone.astype(np.float32)[None, None]
+        a32 = alb.astype(np.float32)
+        lum_r = a32.mean(-1, keepdims=True) / max(float(face_tone.mean()), 1.0)
+        alb = np.clip(a32 * (1 - k) + face_tone * lum_r * k, 0, 255).astype(np.uint8)
+
     # ---- stray scan hair strands painted across the forehead / temples (thin, dark, unsaturated lines above
     # the brows, outside the solid scalp-hair region) -> inpaint them; wounds (saturated red) are kept
     if L(105) is not None and L(334) is not None:
@@ -248,6 +256,19 @@ def compose_head(name, cfg, M, fit, rep):
         alb = cv2.inpaint(alb, strands * 255, 6, cv2.INPAINT_TELEA)
         scalp_hair = scalp_hair & ~(strands > 0)
         rep["forehead_strand_texels_removed"] = int(strands.sum())
+
+    # ---- nape: the scan's hair (and its background) baked onto the neck below the hair cards -> skin
+    if cfg.get("nape_clean", 0.0) > 0 and L(234) is not None and L(454) is not None:
+        ear_z = 0.5 * (L(234)[2] + L(454)[2])
+        ear_y = 0.5 * (L(234)[1] + L(454)[1])
+        nape = island & (P[..., 2] < ear_z - cfg["nape_clean"]) & (P[..., 1] < ear_y + 0.01) & \
+            ((hsv[..., 2] < 100) | (hsv[..., 1] < 25) & (hsv[..., 2] > 200))
+        nape = cv2.dilate(nape.astype(np.uint8), np.ones((9, 9), np.uint8))
+        nz_n = cv2.GaussianBlur(np.random.default_rng(8).normal(0, 1, alb.shape[:2]).astype(np.float32), (0, 0), 16)
+        fill = tone.astype(np.float32)[None, None] * (1 + 0.05 * nz_n / (nz_n.std() + 1e-6))[..., None]
+        k = cv2.GaussianBlur(nape.astype(np.float32), (0, 0), 4)[..., None]
+        alb = np.clip(alb.astype(np.float32) * (1 - k) + fill * k, 0, 255).astype(np.uint8)
+        rep["nape_texels_cleaned"] = int(nape.sum())
 
     # ---- normal: scan bake (face only) + pores + fine wrinkles
     tn, wn = d["tight_n"].astype(np.float32) / 65535, d["wide_n"].astype(np.float32) / 65535
@@ -366,6 +387,23 @@ def compose_body(name, cfg, M, fit, head_tone, rep):
     P, Nn = R[..., 0:3], R[..., 3:6]
     hand_m, fore_m, neck_m, foot_m, distal_m = (R[..., k] for k in range(6, 11))
     island = cov
+    # ---- nape: the scan's hair baked onto the back of the neck below the hair cards -> neck skin colour
+    lm = fit.get("lm3d")
+    if cfg.get("nape_clean", 0.0) > 0 and lm is not None:
+        ear_z = 0.5 * (lm[234][2] + lm[454][2])
+        ear_y = 0.5 * (lm[234][1] + lm[454][1])
+        a8 = np.clip(alb, 0, 255).astype(np.uint8)
+        hsv_b = cv2.cvtColor(a8, cv2.COLOR_RGB2HSV).astype(np.float32)
+        region = island & (P[..., 1] < ear_y + 0.01) & (P[..., 2] > ear_z - 0.12)
+        bad = region & ((hsv_b[..., 2] < 105) | ((hsv_b[..., 1] < 25) & (hsv_b[..., 2] > 200)))
+        bad = cv2.dilate(bad.astype(np.uint8), np.ones((9, 9), np.uint8)) * island.astype(np.uint8)
+        # whole UV islands can be hair here, so inpainting would only pull in the dark padding: fill with the
+        # measured skin tone (low-frequency variation) and feather the edge
+        nz_b = cv2.GaussianBlur(np.random.default_rng(7).normal(0, 1, alb.shape[:2]).astype(np.float32), (0, 0), 12)
+        fill = np.asarray(head_tone, np.float32)[None, None] * (1 + 0.05 * nz_b / (nz_b.std() + 1e-6))[..., None]
+        k = cv2.GaussianBlur(bad.astype(np.float32), (0, 0), 3)[..., None]
+        alb = alb * (1 - k) + fill * k
+        rep["body_nape_texels_cleaned"] = int(bad.sum())
     # ---- skin vs cloth (Lab nearest-prototype with region priors)
     lab = cv2.cvtColor(np.clip(alb, 0, 255).astype(np.uint8), cv2.COLOR_RGB2LAB).astype(np.float32)
     skin_ref = (hand_m + fore_m > 0.6) & island

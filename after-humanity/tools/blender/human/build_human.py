@@ -1419,7 +1419,7 @@ def stage_assemble(name, cfg):
         t0 = time.time()
         ws = hc.get("width_scale", 1.0)
         cards, st = D3.build_cards(ctx, "hair_cards", hc["count"], hc["style"], rng, hc["step"], tuple(hc["lmax"]),
-                                   width_scale=ws)
+                                   width_scale=ws, layers=hc.get("layers"))
         lod, st_lod = D3.build_cards(ctx, "hair_cards_lod", int(hc["count"] * 0.28), hc["style"], rng,
                                      hc["step"] * 1.6, tuple(hc["lmax"]), width_scale=1.9 * ws, layers=["dense", "mid"])
         for ob in (cards, lod):
@@ -1453,7 +1453,11 @@ def stage_assemble(name, cfg):
         cap_uv = [[tuple(buv[bls[fi] + k]) for k in range(len(f))] for fi, f in zip(cap_idx, cap_faces)]
         hair = mesh_object("hair", G[sp_ids] + Nb[sp_ids] * 0.0008, [[remap[v] for v in f] for f in cap_faces],
                            cap_uv)
-        hair.data.materials.append(body.data.materials[0])        # skin_head (scan albedo / normal / ORM)
+        for m_ in body.data.materials:                              # skin_head / skin_body, per source face
+            hair.data.materials.append(m_)
+        bmi = np.empty(len(body.data.polygons), dtype=np.int32)
+        body.data.polygons.foreach_get("material_index", bmi)
+        hair.data.polygons.foreach_set("material_index", bmi[np.array(cap_idx, dtype=np.int64)])
         bind_rigid(hair, "head")
         report["parts"]["hair"] = {"role": "scalp cap under the cards",
                                    "triangles": sum(len(p.vertices) - 2 for p in hair.data.polygons)}

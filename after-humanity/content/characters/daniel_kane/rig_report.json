@@ -28,17 +28,17 @@
    "arch_half_width_mm": 29.0
   },
   "hair_cards": {
-   "dense": 426,
-   "mid": 302,
-   "wisp": 201,
-   "fly": 87,
-   "triangles": 16926,
-   "seconds": 3.7
+   "dense": 475,
+   "mid": 340,
+   "wisp": 226,
+   "fly": 91,
+   "triangles": 19586,
+   "seconds": 4.0
   },
   "hair_cards_lod": {
-   "dense": 165,
-   "mid": 113,
-   "triangles": 3088
+   "dense": 182,
+   "mid": 133,
+   "triangles": 3784
   },
   "hair_colour_srgb": [
    0.23,
@@ -78,7 +78,7 @@
  "body_ao": {
   "mean": 0.896,
   "min": 0.12,
-  "seconds": 5.0
+  "seconds": 5.1
  },
  "bones": 114,
  "deform_bones": 90,
@@ -189,6 +189,6 @@
   "TonguePointUp",
   "TonguePointDown"
  ],
- "triangles": 56948,
+ "triangles": 60304,
  "output": "content/characters/daniel_kane/daniel_kane.glb"
 }
