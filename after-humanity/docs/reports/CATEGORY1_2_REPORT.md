@@ -32,7 +32,9 @@ What was measured:
 - Performance was measured with the Category 1.1 method (section 13). Full Chapter 1 playthrough, low preset,
   1280×720: 16.5 → 16.3 FPS average, p95 94.6 → 99.1 ms, peak memory 1 693 → 2 181 MB. A close-up character
   costs about 19 ms more per frame at low and 34 ms more at medium; PCF shadow filtering adds 47–135 ms to
-  every frame at medium/high on this software renderer. **No GPU was available; 60 FPS at 1080p is not claimed.**
+  every frame at medium/high on this software renderer. The host was 1.9× slower today than on 2 December
+  (the Category 1.1 commit, re-measured today, also drops from 31.6 to 16.8 FPS), so only same-day
+  pairs are compared. **No GPU was available; 60 FPS at 1080p is not claimed.**
 
 The characters are clearly less plastic than in Category 1.1, but they are **not** at the level of the
 reference games. Section 14 lists what is still wrong and why.
@@ -253,7 +255,30 @@ Profiles: `profiling/ab_d03_before_20261203_144444.json`, `profiling/ab_d03_afte
 - Most of the playthrough is first person in rooms without Okafor, which is why the average barely
   moves. The character cost shows in B.
 
-«CONTROL»
+**Control: why every number here is about half of Category 1.1's.** On 2 December the Category 1.1
+build measured 31.6 FPS in this playthrough and 29.2 ms room-only in the bench. Today BEFORE measures
+16.5 FPS and 59.9 ms. To separate machine speed from code, the **Category 1.1 commit itself (`293097f`)**
+was run today with the same commands, in a separate worktree:
+
+| Run (low preset, 1280×720) | Playthrough avg FPS | p50 ms | p95 ms | p99 ms | 1 % low | Peak RSS MB | Bench room only ms | Bench character + face ms |
+|---|---|---|---|---|---|---|---|---|
+| Category 1.1 commit, 2 December | 31.6 | 29.27 | 51.64 | 62.88 | 15.9 | 1 402 | 29.22 | 42.07 |
+| Category 1.1 commit, **today** | 16.8 | 54.71 | 94.48 | 114.78 | 8.7 | 1 461 | 57.01 | 72.26 |
+| Category 1.2 code, BEFORE look, today | 16.5 | 56.53 | 94.63 | 110.77 | 9.0 | 1 693 | 59.85 | 76.78 |
+| Category 1.2 code, AFTER, today | 16.3 | 55.79 | 99.10 | 118.09 | 8.5 | 2 181 | 58.02 | 94.74 |
+
+Profiles: `profiling/ab_d02_control_today_20261203_152150.json`, `profiling/d03_control_d02_code_bench.txt`.
+
+- The same Category 1.1 code is **1.9× slower today** than on 2 December. The cause is outside the code: a
+  more loaded or different host (the container has 4 vCPUs both days; the CPU model was not recorded on
+  2 December). Comparisons are only valid within one session, which is why every BEFORE/AFTER pair above
+  was run back to back.
+- On today's machine, the Category 1.2 code with the BEFORE look is within noise of the Category 1.1 code
+  (16.5 vs 16.8 FPS, 59.9 vs 57.0 ms room-only). The new code paths cost nothing when the old look is
+  used. BEFORE uses 232 MB more memory than the Category 1.1 commit; the cause
+  was not measured.
+- The control run also shows the bot trap from section 12 with the **old** bot: it was caught in the same
+  corner pocket for 43 s (13 back-offs) before it got out by chance, and then completed the chapter.
 
 **B. Character close-up cost** (`tools/bench/character_bench.py`, unchanged camera: Okafor fills much of the
 screen at 2 m, playing `walk`, power and flashlight on; 150 frames per condition, BEFORE and AFTER
