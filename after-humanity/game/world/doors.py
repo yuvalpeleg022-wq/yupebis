@@ -1,4 +1,9 @@
-"""Hinged doors with locks, kinematic collision and AI interaction."""
+"""Hinged doors with locks, kinematic collision and AI interaction.
+
+A moving door never swings into the player: before each step the panel is tested against the player's capsule
+and the step is shortened (or skipped) so the panel stops just short of it; it carries on once the player has
+moved (Category 1 closure fix).  ``push_out`` gives the controller the way out if the player is ever inside a
+panel (for example after a checkpoint restores a door angle)."""
 from __future__ import annotations
 
 import math
@@ -10,6 +15,21 @@ from .. import config as C
 
 PANEL = {"standard": "door_standard", "metal": "door_metal", "quarantine": "door_quarantine",
          "heavy": "door_heavy"}
+
+
+PANEL_HALF_T = 0.04          # half thickness of the collision box
+PANEL_HEIGHT = 2.1
+STOP_MARGIN = 0.024          # gap left between a stopped panel and the player's capsule
+
+
+def _rect_offset(px, py, cx, cy, ux, uy, hx, hy):
+    """Offset (dx, dy) from the nearest point of a rectangle (centre, unit axis u, half extents along u and
+    its normal) to a point; (0, 0) when the point is inside, together with the local coordinates."""
+    dx, dy = px - cx, py - cy
+    a, b = dx * ux + dy * uy, -dx * uy + dy * ux
+    ca, cb = max(-hx, min(hx, a)), max(-hy, min(hy, b))
+    la, lb = a - ca, b - cb
+    return la * ux - lb * uy, la * uy + lb * ux, a, b
 
 
 class Door:
@@ -57,6 +77,7 @@ class Door:
         world.attach_rigid_body(self.body)
         self.slam = False
         self.ai_pushing = 0.0
+        self.blocked = False                  # stopped by the player this frame
         self._apply()
 
     @property
@@ -95,17 +116,70 @@ class Door:
     def _apply(self):
         self.hinge.set_h(self.base_h + self.angle)
 
-    def update(self, dt) -> str | None:
-        """Returns an event string ('opened'/'closed') when motion finishes."""
+    # ------------------------------------------------------------ panel geometry
+    def panel_rect(self, angle: float | None = None):
+        """The collision box seen from above at `angle`: centre, unit axis along the panel, half extents."""
+        h = math.radians(self.base_h + (self.angle if angle is None else angle))
+        ux, uy = math.cos(h), math.sin(h)
+        hx, hy = self.root.get_x(), self.root.get_y()
+        return (hx + ux * self.width / 2, hy + uy * self.width / 2, ux, uy, self.width / 2, PANEL_HALF_T)
+
+    def overlap(self, feet: Point3, radius: float, height: float, angle: float | None = None) -> float:
+        """How deep (m) a vertical capsule standing at `feet` reaches into the panel; 0 when clear."""
+        if feet.z >= self.base_z + PANEL_HEIGHT or feet.z + height <= self.base_z:
+            return 0.0
+        dx, dy, _, _ = _rect_offset(feet.x, feet.y, *self.panel_rect(angle))
+        return max(0.0, radius - math.hypot(dx, dy))
+
+    def push_out(self, feet: Point3, radius: float, height: float) -> Vec3:
+        """Horizontal move that takes a capsule out of the panel (zero when it is clear)."""
+        if feet.z >= self.base_z + PANEL_HEIGHT or feet.z + height <= self.base_z:
+            return Vec3(0, 0, 0)
+        cx, cy, ux, uy, hx, hy = self.panel_rect()
+        dx, dy, a, b = _rect_offset(feet.x, feet.y, cx, cy, ux, uy, hx, hy)
+        d = math.hypot(dx, dy)
+        if d >= radius:
+            return Vec3(0, 0, 0)
+        if d > 1e-6:
+            return Vec3(dx / d, dy / d, 0) * (radius - d)
+        # centre inside the box: leave through the nearer face of the panel
+        side = 1.0 if b >= 0 else -1.0
+        nx, ny = -uy * side, ux * side
+        return Vec3(nx, ny, 0) * (radius + hy - abs(b))
+
+    # ------------------------------------------------------------ motion
+    def update(self, dt, blocker=None) -> str | None:
+        """Returns an event string ('opened'/'closed') when motion finishes.
+
+        blocker: (feet, radius, height) of the player's capsule.  A step that would push the panel further into
+        the capsule is shortened to where the panel just clears it; the door waits there (``blocked``) and moves
+        on when the player is out of the way.  A step that moves the panel away from the player is never held."""
+        self.blocked = False
         if self.angle == self.target:
             return None
         step = self.speed * dt
-        if abs(self.target - self.angle) <= step:
-            self.angle = self.target
-            self._apply()
-            return "closed" if self.angle == 0.0 else "opened"
-        self.angle += step if self.target > self.angle else -step
+        new = self.target if abs(self.target - self.angle) <= step else \
+            self.angle + (step if self.target > self.angle else -step)
+        if blocker is not None:
+            feet, radius, height = blocker
+            r = radius + STOP_MARGIN
+            now = self.overlap(feet, r, height)
+            if self.overlap(feet, r, height, new) > now + 1e-6:
+                lo, hi = 0.0, 1.0               # largest fraction of the step that does not reach further in
+                for _ in range(8):
+                    mid = (lo + hi) / 2
+                    if self.overlap(feet, r, height, self.angle + (new - self.angle) * mid) > now + 1e-6:
+                        hi = mid
+                    else:
+                        lo = mid
+                self.angle += (new - self.angle) * lo
+                self._apply()
+                self.blocked = True
+                return None
+        self.angle = new
         self._apply()
+        if self.angle == self.target:
+            return "closed" if self.angle == 0.0 else "opened"
         return None
 
 
@@ -124,10 +198,18 @@ class DoorSystem:
                 best, bd = d, dist
         return best
 
-    def update(self, dt):
+    def update(self, dt, blocker=None):
+        """blocker: (feet, radius, height) of the player's capsule; doors stop short of it."""
         events = []
         for d in self.doors.values():
-            ev = d.update(dt)
+            ev = d.update(dt, blocker)
             if ev:
                 events.append((d, ev))
         return events
+
+    def push_out(self, feet: Point3, radius: float, height: float) -> Vec3:
+        """Sum of the moves that take a capsule out of every door panel it is inside."""
+        push = Vec3(0, 0, 0)
+        for d in self.doors.values():
+            push += d.push_out(feet, radius, height)
+        return push

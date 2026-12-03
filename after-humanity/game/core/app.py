@@ -69,6 +69,7 @@ class Game:
         self.nav = self._build_nav()
         self.inventory = Inventory()
         self.player = Player(self)
+        self.player.controller.doors = self.doors     # doors stop short of the player; push-out if inside
         self.particles = Particles(base)
         self.dialogue = DialogueManager(self)
         self.enemies = [Infected(self, self.level.data["infected_start"])]
@@ -398,7 +399,8 @@ class Game:
                 self.player.update(dt)
             else:
                 self.player.flashlight.update(dt)
-            for ev_door, ev in self.doors.update(dt):
+            c = self.player.controller
+            for ev_door, ev in self.doors.update(dt, (c.pos, c.radius, c.height)):
                 pass
             if s in (PLAY, DEAD, DOCUMENT, BREAKER, ENDING):
                 for e in self.enemies:

@@ -4,7 +4,9 @@
 - step-up / step-down for stairs (STEP_HEIGHT), slope limit
 - gravity, jumping, coyote time
 - crouch with headroom check
-- depenetration when a moving door pushes into the player
+- a door panel never ends up inside the player: doors stop short of the capsule (world/doors.py), and if the
+  player is ever inside a panel anyway (e.g. a checkpoint restores a door angle) the controller steps out,
+  with a sweep against the walls so it can never be pushed through one
 Positions are the *feet* position (capsule bottom) in world space.
 """
 from __future__ import annotations
@@ -29,6 +31,8 @@ class CharacterController:
         self.on_ground = False
         self._coyote = 0.0
         self.mask = BitMask32.bit(C.BIT_WORLD) | BitMask32.bit(C.BIT_DOOR)
+        self.world_mask = BitMask32.bit(C.BIT_WORLD)
+        self.doors = None           # DoorSystem, set by the game once the level is loaded
         self._shapes = {h: BulletCapsuleShape(radius, h - 2 * radius, ZUp)
                         for h in (C.PLAYER_HEIGHT_STAND, C.PLAYER_HEIGHT_CROUCH)}
         self.ghost = BulletGhostNode("player_ghost")
@@ -48,11 +52,12 @@ class CharacterController:
     def _center(self, feet: Point3) -> Point3:
         return Point3(feet.x, feet.y, feet.z + self.height * 0.5)
 
-    def _sweep(self, a: Point3, b: Point3):
+    def _sweep(self, a: Point3, b: Point3, mask=None):
         if (b - a).length_squared() < 1e-12:
             return None
         r = self.world.sweep_test_closest(self.shape, TransformState.make_pos(self._center(a)),
-                                          TransformState.make_pos(self._center(b)), self.mask, 0.0)
+                                          TransformState.make_pos(self._center(b)),
+                                          self.mask if mask is None else mask, 0.0)
         return r if r.has_hit() else None
 
     def teleport(self, feet: Point3) -> None:
@@ -61,12 +66,12 @@ class CharacterController:
         self.ghost_np.set_pos(self._center(self.pos))
 
     # ------------------------------------------------------------ movement
-    def _slide(self, start: Point3, delta: Vec3, horizontal: bool) -> Point3:
+    def _slide(self, start: Point3, delta: Vec3, horizontal: bool, mask=None) -> Point3:
         pos = Point3(start)
         for _ in range(4):
             if delta.length_squared() < 1e-10:
                 break
-            hit = self._sweep(pos, pos + delta)
+            hit = self._sweep(pos, pos + delta, mask)
             if hit is None:
                 pos += delta
                 break
@@ -217,28 +222,19 @@ class CharacterController:
         self.ghost_np.set_pos(self._center(self.pos))
 
     def _depenetrate(self) -> None:
+        """Step out of any door panel the capsule is inside.  The move is a slide against the walls only (the
+        panel itself is excluded, we are inside it), so it stops at a wall instead of passing through it.
+        (The earlier version ran a filtered Bullet contact test whose masks never matched, so it never acted.)"""
+        # keep the ghost (what enemies see and hit) at the current stance height, as before
         self.ghost_np.set_pos(self._center(self.pos))
         self.ghost.remove_shape(self.ghost.get_shape(0))
         self.ghost.add_shape(self.shape)
-        res = self.world.contact_test(self.ghost, True)
-        push = Vec3(0, 0, 0)
-        for c in res.get_contacts():
-            node0 = c.get_node0()
-            mp = c.get_manifold_point()
-            d = mp.get_distance()
-            if d >= -0.001:
-                continue
-            n = Vec3(mp.get_normal_world_on_b())
-            if node0 != self.ghost:
-                n = -n
-            n.z = 0.0
-            if n.length_squared() < 1e-8:
-                continue
-            n.normalize()
-            push += n * (-d)
-        if push.length_squared() > 1e-8:
-            if push.length() > 0.25:
-                push.normalize()
-                push *= 0.25
-            self.pos += Vec3(push.x, push.y, 0)
-
+        if self.doors is None:
+            return
+        push = self.doors.push_out(self.pos, self.radius + SKIN, self.height)
+        if push.length_squared() < 1e-10:
+            return
+        if push.length() > 0.25:
+            push.normalize()
+            push *= 0.25
+        self.pos = self._slide(self.pos, push, True, self.world_mask)
