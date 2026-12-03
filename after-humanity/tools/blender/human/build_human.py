@@ -1431,8 +1431,8 @@ def stage_assemble(name, cfg):
         # scalp cap ("hair"): the scalp faces under the hair, raised 0.8 mm, hair-root coloured
         scalp_v = fit["region_scalp"] > 0.5
         Nb = vertex_normals(G[:13380], M.body_faces)
-        cap_faces = []
-        for f in M.body_faces:
+        cap_faces, cap_idx = [], []
+        for fi, f in enumerate(M.body_faces):
             if not scalp_v[f].all():
                 continue
             c_ = G[f].mean(0)
@@ -1440,11 +1440,20 @@ def stage_assemble(name, cfg):
             t_, is_h, _ = ctx.outer(b_, n_)
             if t_ is not None and is_h:
                 cap_faces.append(f)
+                cap_idx.append(fi)
         sp_ids = sorted({v for f in cap_faces for v in f})
         remap = {v: k for k, v in enumerate(sp_ids)}
-        hair = mesh_object("hair", G[sp_ids] + Nb[sp_ids] * 0.0008, [[remap[v] for v in f] for f in cap_faces])
-        hair.data.materials.append(PT.pbr_material("hair", color=tuple(np.clip(hair_rgb * 0.45, 0, 1) ** 2.2),
-                                                   rough=0.85, spec=0.25))
+        # the cap carries the head's own scan texture (the scan's hair, painted onto the scalp) instead of a
+        # flat colour, so gaps between cards show hair, not a dark plate
+        buv = np.empty(len(body.data.loops) * 2, dtype=np.float32)
+        body.data.uv_layers.active.data.foreach_get("uv", buv)
+        buv = buv.reshape(-1, 2)
+        bls = np.empty(len(body.data.polygons), dtype=np.int64)
+        body.data.polygons.foreach_get("loop_start", bls)
+        cap_uv = [[tuple(buv[bls[fi] + k]) for k in range(len(f))] for fi, f in zip(cap_idx, cap_faces)]
+        hair = mesh_object("hair", G[sp_ids] + Nb[sp_ids] * 0.0008, [[remap[v] for v in f] for f in cap_faces],
+                           cap_uv)
+        hair.data.materials.append(body.data.materials[0])        # skin_head (scan albedo / normal / ORM)
         bind_rigid(hair, "head")
         report["parts"]["hair"] = {"role": "scalp cap under the cards",
                                    "triangles": sum(len(p.vertices) - 2 for p in hair.data.polygons)}

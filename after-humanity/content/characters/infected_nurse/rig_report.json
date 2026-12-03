@@ -28,17 +28,17 @@
    "arch_half_width_mm": 27.0
   },
   "hair_cards": {
-   "dense": 206,
-   "mid": 145,
-   "wisp": 91,
-   "fly": 39,
-   "triangles": 5414,
-   "seconds": 1.0
+   "dense": 202,
+   "mid": 151,
+   "wisp": 90,
+   "fly": 38,
+   "triangles": 5374,
+   "seconds": 2.0
   },
   "hair_cards_lod": {
    "dense": 72,
-   "mid": 59,
-   "triangles": 1132
+   "mid": 48,
+   "triangles": 966
   },
   "hair_colour_srgb": [
    0.075,
@@ -78,7 +78,7 @@
  "body_ao": {
   "mean": 0.89,
   "min": 0.12,
-  "seconds": 3.0
+  "seconds": 5.1
  },
  "bones": 114,
  "deform_bones": 90,
@@ -237,6 +237,6 @@
   "TonguePointUp",
   "TonguePointDown"
  ],
- "triangles": 43078,
+ "triangles": 42872,
  "output": "content/characters/infected_nurse/infected_nurse.glb"
 }

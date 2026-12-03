@@ -359,6 +359,7 @@ def _sample_roots(ctx, rng, n, idx, area):
 def grow_strand(ctx, root, nb0, layer, style, rng, step, lmax):
     f = LAYERS[layer][0]
     tcap = ctx.cfg.get("hair_tcap", 0.016)
+    rise = ctx.cfg.get("hair_rise", 0.65)
     gap = 0.0015
     pts, nrm = [], []
     d = ctx.style(root, nb0, style)
@@ -379,6 +380,9 @@ def grow_strand(ctx, root, nb0, layer, style, rng, step, lmax):
             misses = 0
         depth = (1.0 - min(f, 1.0)) * min(max(t, 0.0), tcap)
         h = max(t - depth + max(f - 1.0, 0.0) * 0.04, gap)
+        # hair leaves the scalp at a shallow angle: the strand rises to its layer height over its first
+        # centimetres instead of starting in mid-air (a floating root shows the scalp under the card)
+        h = min(h, gap + rise * L)
         q = b + nb * h
         if p is not None:
             L += float(np.linalg.norm(q - p))

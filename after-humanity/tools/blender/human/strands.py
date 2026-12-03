@@ -57,7 +57,7 @@ def _hair_cell(rng, kind, base, root_dark, tip_light, grey=0.0):
     W, H = CELL_W * S, CELL_H * S
     col = np.zeros((H, W, 3), np.float32)
     acc = np.zeros((H, W), np.float32)
-    groups = 10
+    groups = 24                     # strand groups with their own tone: individual strands read apart
     for g in range(groups):
         mask = np.zeros((H, W), np.uint8)
         polys = []
@@ -80,7 +80,7 @@ def _hair_cell(rng, kind, base, root_dark, tip_light, grey=0.0):
         yy = np.linspace(0, 1, H)[:, None]
         m *= alpha * np.clip(1.15 - yy ** 3 * 0.55, 0, 1)
         # per-group colour: root-dark to tip-light gradient + jitter
-        v = rng.normal(0, 0.06, 3)
+        v = rng.normal(0, 0.15) + rng.normal(0, 0.025, 3)   # mostly value, a little hue
         c0 = np.clip(base * (root_dark + v), 0, 1)
         c1 = np.clip(base * (tip_light + v), 0, 1)
         if grey > 0 and rng.random() < grey:

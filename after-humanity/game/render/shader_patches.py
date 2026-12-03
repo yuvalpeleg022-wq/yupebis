@@ -47,6 +47,7 @@ uniform vec4 u_hair_lobes;
 uniform float u_alpha_cutoff;
 uniform float u_spec_occl;
 uniform float u_alpha_max;
+uniform vec3 u_hair_spec;
 uniform vec2 u_hemi;
 uniform float u_pcf;
 """
@@ -95,7 +96,7 @@ NEW_ACC = """        if (u_hair > 0.5) {
             vec3 strand = normalize(v_view_tbn[1]);
             // per-strand highlight shift (strands in the atlas differ slightly in colour) breaks the
             // single uniform band that flat cards would otherwise produce
-            float jit = fract(base_color.g * 197.0 + base_color.r * 61.0) - 0.5;
+            float jit = (fract(base_color.g * 197.0 + base_color.r * 61.0) - 0.5) * u_hair_spec.z;
             vec3 t1 = normalize(strand + n * (u_hair_lobes.x + 0.22 * jit));
             vec3 t2 = normalize(strand + n * (u_hair_lobes.y + 0.30 * jit));
             float th1 = dot(t1, h);
@@ -103,9 +104,11 @@ NEW_ACC = """        if (u_hair > 0.5) {
             float s1 = pow(sqrt(max(0.0, 1.0 - th1 * th1)), u_hair_lobes.z);
             float s2 = pow(sqrt(max(0.0, 1.0 - th2 * th2)), u_hair_lobes.w);
             float lit = smoothstep(-0.15, 0.35, dot(n, l));
-            vec3 hspec = (0.055 * s1 + 0.05 * s2 * clamp(base_color.rgb * 3.0, 0.0, 1.0)) * lit * spec_occ;
+            vec3 hspec = (u_hair_spec.x * s1 + u_hair_spec.y * s2 * clamp(base_color.rgb * 3.0, 0.0, 1.0)) * lit * spec_occ;
             float hdiff = clamp(0.3 + 0.7 * dot(n, l), 0.0, 1.0);
-            color.rgb += lightcol * (hdiff * diffuse_contrib + hspec) * shadow;
+            // plus a share of the regular GGX lobe (broad sheen that ties neighbouring cards together)
+            color.rgb += lightcol * (hdiff * diffuse_contrib + hspec
+                                     + 0.35 * func_params.n_dot_l * spec_contrib * spec_occ) * shadow;
         } else {
             vec3 ndl_d = clamp((vec3(dot(n_diff, l)) + sss_wrap) / (vec3(1.0) + sss_wrap), 0.0, 1.0);
             color.rgb += lightcol * (ndl_d * diffuse_contrib + func_params.n_dot_l * spec_contrib * spec_occ) * shadow;
@@ -123,6 +126,7 @@ DEFAULTS = {
     "u_alpha_cutoff": -1.0,
     "u_spec_occl": 0.0,
     "u_alpha_max": 2.0,
+    "u_hair_spec": (0.02, 0.03, 0.3),
     "u_hemi": (1.0, 1.0),
     "u_pcf": 0.0,
 }

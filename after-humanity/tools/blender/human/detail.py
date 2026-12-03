@@ -231,6 +231,24 @@ def compose_head(name, cfg, M, fit, rep):
     eyes = gauss(P, L(468), 0.014) + gauss(P, L(473), 0.014)
     scalp_hair = island & (hsv[..., 2] < 95) & (P[..., 2] > (L(10)[2] - 0.015 if L(10) is not None else 9))
 
+    # ---- stray scan hair strands painted across the forehead / temples (thin, dark, unsaturated lines above
+    # the brows, outside the solid scalp-hair region) -> inpaint them; wounds (saturated red) are kept
+    if L(105) is not None and L(334) is not None:
+        lum = cv2.cvtColor(alb, cv2.COLOR_RGB2GRAY)
+        ks = int(17 * size / 4096) | 1
+        bh = cv2.morphologyEx(lum, cv2.MORPH_BLACKHAT, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (ks, ks)))
+        brow_z = 0.5 * (L(105)[2] + L(334)[2])
+        brows = sum(gauss(P, L(i), 0.011) for i in (70, 63, 105, 66, 107, 300, 293, 334, 296, 336) if L(i) is not None)
+        ko = int(25 * size / 4096) | 1
+        scalp_solid = cv2.morphologyEx(scalp_hair.astype(np.uint8), cv2.MORPH_OPEN,
+                                       cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (ko, ko))) > 0
+        strands = island & (P[..., 2] > brow_z + 0.006) & ~scalp_solid & ~lining & (bh > 30) & \
+            (hsv[..., 1] < 110) & (brows < 0.25)
+        strands = cv2.dilate(strands.astype(np.uint8), np.ones((5, 5), np.uint8))
+        alb = cv2.inpaint(alb, strands * 255, 6, cv2.INPAINT_TELEA)
+        scalp_hair = scalp_hair & ~(strands > 0)
+        rep["forehead_strand_texels_removed"] = int(strands.sum())
+
     # ---- normal: scan bake (face only) + pores + fine wrinkles
     tn, wn = d["tight_n"].astype(np.float32) / 65535, d["wide_n"].astype(np.float32) / 65535
     nb = np.where((tn[..., 3] > 0.5)[..., None], tn[..., :3], np.where((wn[..., 3] > 0.5)[..., None], wn[..., :3],
@@ -254,7 +272,7 @@ def compose_head(name, cfg, M, fit, rep):
     nb = np.concatenate([nbs[..., :2] * k_scan, np.ones_like(nbs[..., 2:3])], -1)
     nb /= np.linalg.norm(nb, axis=-1, keepdims=True)
     rep["scan_normal_face_fraction"] = round(float((fw[island] > 0.5).mean()), 3)
-    pore_w = np.clip(0.55 + 0.9 * nose + 0.6 * cheeks + 0.45 * forehead + 0.3 * chin - 0.9 * lipm - 0.6 * eyes, 0.08, 1.6)
+    pore_w = np.clip(0.55 + 0.45 * nose + 0.5 * cheeks + 0.45 * forehead + 0.3 * chin - 0.9 * lipm - 0.6 * eyes, 0.08, 1.6)
     pore_w[scalp_hair] *= 0.3
     h = pores(size, np.random.default_rng(3), scale=size / 4096) * pore_w
     # fine wrinkles: forehead lines (broken), crow's feet, lip lines
