@@ -40,6 +40,15 @@ DAN_POS = Point3(20.6, 11.0, 0.0)
 DAN_H = -90.0
 # full-resolution stills for inspection (seconds)
 STILLS = [4.0, 11.6, 20.0, 27.0, 33.5, 39.5, 44.6, 54.0, 63.5, 68.0, 71.5, 79.5, 88.0]
+# Face shots are framed and lit from the two eye pivots.  Directive 04 moved the eye joints onto the eyeball
+# centres (0.6-1.5 mm along the eye axis), which turned that eye-to-eye axis by up to 1.8 degrees and the key
+# light with it.  These are the earlier pivot positions in the eye joints' parent space (special05.L/.R, metres,
+# measured from the Category 1.2 assets), so face shots keep the camera and lighting of the existing footage
+# with either asset version.  Characters or rigs not listed here use the eye joints themselves.
+FACE_ANCHORS = {
+    "infected_nurse": {"L": (0.0, 0.0, 0.115619), "R": (0.0, 0.0, 0.116095)},
+    "daniel_kane": {"L": (0.0, 0.0, 0.120122), "R": (0.0, 0.0, 0.128365)},
+}
 
 
 def characters_root() -> Path:
@@ -111,6 +120,7 @@ class Showcase:
         for nm, a in (("ok", self.ok), ("dan", self.dan)):
             for j in ("head", "hand_r", "hand_l", "pelvis", "eye.L", "eye.R"):
                 self.joints[(nm, j)] = a.expose_joint(None, "modelRoot", j)
+            self._face_anchors(nm, a, "infected_nurse" if nm == "ok" else "daniel_kane")
         self.cur_anim = {"ok": None, "dan": None}
         self.track_cam = {"ok": False, "dan": False}
         self.lighting = "showcase"
@@ -140,6 +150,24 @@ class Showcase:
             self.stills = [s for s in self.stills if s >= start]
         if capture or self.stills_dir:
             self._start_capture()
+
+    def _face_anchors(self, nm, actor, folder):
+        """Replace the eye joints used for face framing by fixed points in their parent joints (FACE_ANCHORS)."""
+        anchors = FACE_ANCHORS.get(folder)
+        if not anchors or any(self.joints[(nm, f"eye.{s}")] is None for s in anchors):
+            return
+        actor.update(force=True)
+        new = {}
+        for s, pos in anchors.items():
+            parent = actor.expose_joint(None, "modelRoot", f"special05.{s}")
+            if parent is None or parent.is_empty():
+                return
+            if (self.joints[(nm, f"eye.{s}")].get_pos(parent) - Point3(*pos)).length() > 0.005:
+                return                                      # a different rig: keep the eye joints
+            n = parent.attach_new_node(f"face_anchor.{s}")
+            n.set_pos(*pos)
+            new[(nm, f"eye.{s}")] = n
+        self.joints.update(new)
 
     # ------------------------------------------------------------------ lights
     def _lights(self):

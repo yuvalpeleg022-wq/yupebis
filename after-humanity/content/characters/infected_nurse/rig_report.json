@@ -32,7 +32,7 @@
    "mid": 394,
    "wisp": 265,
    "triangles": 16522,
-   "seconds": 3.9
+   "seconds": 2.5
   },
   "hair_cards_lod": {
    "dense": 193,
@@ -74,6 +74,14 @@
    "floor": 0.72
   }
  },
+ "lid_skin_recolour": {
+  "tone_bgr": [
+   123.0,
+   126.0,
+   147.0
+  ],
+  "zone_px": 44278
+ },
  "skin_maps": [
   "skin_head",
   "skin_body"
@@ -81,8 +89,13 @@
  "body_ao": {
   "mean": 0.902,
   "min": 0.12,
-  "seconds": 5.0
+  "seconds": 3.5
  },
+ "eye_pivot_moved_mm": {
+  "l": 1.5,
+  "r": 0.6
+ },
+ "neck_weight_smoothing_verts": 831,
  "bones": 114,
  "deform_bones": 90,
  "clips": {

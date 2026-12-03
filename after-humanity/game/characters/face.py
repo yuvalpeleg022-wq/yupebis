@@ -85,6 +85,9 @@ MOUTH_UNITS = {"JawDrop", "JawDropStretched", "LipsKiss", "lowerLipUp", "lowerLi
                "TongueUp", "TonguePointUp"}
 
 
+LID_FOLLOW = 0.25          # share of the eye's horizontal turn that the lids follow (about the eye's axis)
+
+
 def _expmap(v):
     a = math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2])
     if a < 1e-9:
@@ -117,6 +120,7 @@ class FaceRig:
         self.rest_bias = data.get("rest_bias", {})
         self.rest_q = [LQuaternionf(*data["rest"][j]["q"]) for j in self.joints]
         self.rest_p = [Vec3(*data["rest"][j]["p"]) for j in self.joints]
+        self._fix_lid_follow(jidx, data.get("lid_follow", LID_FOLLOW))
         self.ctrl = [actor.control_joint(None, "modelRoot", j) for j in self.joints]
         self.rng = random.Random(seed)
         self.expr_w = {"neutral": 1.0}       # current blend
@@ -149,6 +153,24 @@ class FaceRig:
         self.apply(np.zeros(U))
 
     # ------------------------------------------------------------ control API
+    def _fix_lid_follow(self, jidx, k: float):
+        """Horizontal gaze: the lids turn about the eye's own axis, by a fraction k of the eye's angle.
+
+        The source pose units turn the upper and lower lid joints by about half of the eye's angle, but for one
+        gaze direction about other axes (the lower lid also twists ~8 deg).  The lids then tilt off the eyeball
+        and their pink inner lining shows beside the iris when the character looks sideways (Okafor, Category
+        1.2 showcase 44.6 s).  Unit rotations are parent-frame rotation vectors (q = rest * exp(r), Panda order)
+        and the eye and lid joints share one parent, so the lid's turn is simply k times the eye's.  The eye
+        joints themselves, blinks, lid open/close and expressions are untouched."""
+        for u in ("LeftEyeturnLeft", "LeftEyeturnRight", "RightEyeturnLeft", "RightEyeturnRight"):
+            side = "L" if u.startswith("Left") else "R"
+            if u not in self.uidx or f"eye.{side}" not in jidx:
+                continue
+            ui, ei = self.uidx[u], jidx[f"eye.{side}"]
+            for lid in (f"orbicularis03.{side}", f"orbicularis04.{side}"):
+                if lid in jidx:
+                    self.R[ui, jidx[lid]] = self.R[ui, ei] * k
+
     def set_expression(self, name: str, intensity: float = 1.0, blend: float = 0.4):
         self.expr_target = {name: intensity} if name != "neutral" else {"neutral": 1.0}
         if blend <= 0:

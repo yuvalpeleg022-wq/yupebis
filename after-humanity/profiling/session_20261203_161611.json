@@ -1,0 +1,79 @@
+{
+ "label": "session",
+ "summary": {
+  "frames": 1,
+  "avg_ms": 0.0,
+  "avg_fps": 0,
+  "p50_ms": 0.0,
+  "p95_ms": 0.0,
+  "p99_ms": 0.0,
+  "max_ms": 0.0,
+  "fps_1pct_low": 0,
+  "rss_mb_now": 2178.1,
+  "rss_mb_peak": 2200.9
+ },
+ "per_second": [
+  {
+   "t": 23.79,
+   "tag": "showcase",
+   "fps": 0.0,
+   "avg_ms": 2546.18,
+   "max_ms": 2546.18,
+   "rss_mb": 2161.0
+  },
+  {
+   "t": 25.81,
+   "tag": "showcase",
+   "fps": 0.5,
+   "avg_ms": 2013.81,
+   "max_ms": 2013.81,
+   "rss_mb": 2177.4
+  },
+  {
+   "t": 26.85,
+   "tag": "showcase",
+   "fps": 1.0,
+   "avg_ms": 1047.65,
+   "max_ms": 1047.65,
+   "rss_mb": 2177.9
+  },
+  {
+   "t": 28.14,
+   "tag": "showcase",
+   "fps": 2.3,
+   "avg_ms": 429.98,
+   "max_ms": 495.82,
+   "rss_mb": 2178.0
+  },
+  {
+   "t": 31.21,
+   "tag": "showcase",
+   "fps": 0.7,
+   "avg_ms": 1530.87,
+   "max_ms": 2613.73,
+   "rss_mb": 2178.0
+  }
+ ],
+ "context": {
+  "load_seconds": 17.13,
+  "quality": "high",
+  "resolution": [
+   1920,
+   1080
+  ],
+  "level_stats": {
+   "prop_instances": 119,
+   "unique_models": 82,
+   "colliders": 136
+  },
+  "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+  "gl_version": "4.5 (Compatibility Profile) Mesa 25.2.8-0ubuntu0.24.04.5"
+ },
+ "pid": 1137,
+ "events": [
+  "state",
+  "room"
+ ],
+ "wall_seconds": 32.1,
+ "final_state": "showcase"
+}

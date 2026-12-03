@@ -1,0 +1,74 @@
+Directive 04: Chapter 1 bot playthroughs, 2026-12-03, all on the same host and with the same command:
+  xvfb-run -a -s '-screen 0 1280x720x24' python3 -m game.main --skip-menu --bot --quit-on-complete --quality low --res 1280x720 --no-audio --max-seconds 900
+(runs 2 and 3 add --summary-out; filtered bot log lines, unedited)
+
+== D04 run 1 (final D04 code and assets)
+[bot    0.0s] waiting for the opening cinematic
+[bot   41.8s] control handed to player
+[bot  161.7s] stuck near (19.1,2.4); backing off
+[bot  217.2s] power restored
+[bot  239.5s] approaching the crying woman
+[bot  240.4s] okafor: awakening (she turns)
+[bot  245.5s] attempt 1: RUN for the exit
+[bot  251.7s] through the exit (health 100); okafor chase
+[bot  260.8s] top landing z=3.61
+[bot  262.8s] state ending
+[bot  276.1s] CHAPTER COMPLETE
+[bot  276.1s] route finished
+avg FPS 28.3
+
+== D04 run 2 (final D04 code and assets)
+[bot    0.0s] waiting for the opening cinematic
+[bot   41.7s] control handed to player
+[bot  159.5s] stuck near (19.1,2.4); backing off
+[bot  163.9s] stuck near (17.6,2.4); backing off
+[bot  194.7s] stuck near (17.4,4.0); backing off
+[bot  218.4s] power restored
+[bot  240.0s] approaching the crying woman
+[bot  241.0s] okafor: awakening (she turns)
+[bot  246.0s] attempt 1: RUN for the exit
+[bot  251.1s] shove (stamina 55, okafor attack)
+[bot  252.5s] shove (stamina 28, okafor attack)
+[bot  254.3s] shove (stamina 4, okafor attack)
+[bot  254.7s] player died
+[bot  257.9s] death screen -> reload checkpoint
+[bot  275.4s] attempt 1 failed; waiting for checkpoint reload
+[bot  276.4s] attempt 2: stealth (crouched, light off)
+[bot  303.2s] forcing the exit bar (okafor dormant, 6.0 m away)
+[bot  307.7s] through the exit; okafor awakening
+[bot  316.9s] top landing z=3.61
+[bot  318.9s] state ending
+[bot  332.2s] CHAPTER COMPLETE
+[bot  332.2s] route finished
+avg FPS 30.1 | lines spoken 26 | objective: Get to the surface. | health 100
+okafor states: dormant->awakening / awakening->chase / chase->lucid / lucid->search / search->investigate / investigate->chase / chase->attack / attack->chase / chase->attack / attack->chase / chase->attack / attack->chase / chase->attack / attack->chase / chase->attack / attack->dormant / dormant->awakening / awakening->chase / chase->search / search->return / return->dormant
+
+== Control: commit 7fcd065 (before Directive 04)
+[bot    0.0s] waiting for the opening cinematic
+[bot   42.0s] control handed to player
+[bot   47.2s] stuck near (2.0,3.2); backing off
+[bot  160.8s] stuck near (19.1,2.4); backing off
+[bot  165.2s] stuck near (19.1,2.4); backing off
+[bot  198.4s] stuck near (17.8,4.8); backing off
+[bot  200.4s] door D6_maint_security swung toward us; closing it and reopening it away
+[bot  224.7s] power restored
+[bot  242.9s] stuck near (17.7,6.2); backing off
+[bot  250.0s] approaching the crying woman
+[bot  250.9s] okafor: awakening (she turns)
+[bot  255.9s] attempt 1: RUN for the exit
+[bot  260.6s] shove (stamina 46, okafor attack)
+[bot  262.0s] shove (stamina 19, okafor chase)
+[bot  264.6s] player died
+[bot  264.8s] shove (stamina 4, okafor attack)
+[bot  267.9s] death screen -> reload checkpoint
+[bot  285.4s] attempt 1 failed; waiting for checkpoint reload
+[bot  286.4s] attempt 2: stealth (crouched, light off)
+[bot  295.5s] stuck near (17.7,6.2); backing off
+[bot  318.8s] forcing the exit bar (okafor dormant, 6.0 m away)
+[bot  323.3s] through the exit; okafor awakening
+[bot  332.5s] top landing z=3.61
+[bot  334.5s] state ending
+[bot  347.8s] CHAPTER COMPLETE
+[bot  347.8s] route finished
+avg FPS 28.5 | lines spoken 27 | objective: Get to the surface. | health 100
+okafor states: dormant->awakening / awakening->chase / chase->lucid / lucid->search / search->investigate / investigate->chase / chase->attack / attack->chase / chase->attack / attack->chase / chase->attack / attack->chase / chase->attack / attack->chase / chase->attack / attack->dormant / dormant->awakening / awakening->chase / chase->search / search->return / return->dormant

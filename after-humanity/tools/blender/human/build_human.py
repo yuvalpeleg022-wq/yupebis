@@ -1092,7 +1092,8 @@ def seat_eyeball(c, r, bvh, gap=0.0007):
     return np.array(c + Vector((0, best, 0))), best
 
 
-def build_game_rig(M: MHChar, G, H, look_bones=False):
+def build_game_rig(M: MHChar, G, H, look_bones=False, pivots=None):
+    """pivots: {bone: head position} overrides (bone moved rigidly, direction and length kept)."""
     J = lambda n: M.joint(n, G)  # noqa: E731
     arm = bpy.data.armatures.new("rig")
     rig = bpy.data.objects.new("rig", arm)
@@ -1170,6 +1171,10 @@ def build_game_rig(M: MHChar, G, H, look_bones=False):
         par = M.skel.bones[b]["parent"]
         h, t = M.bone_ht(b, G)
         bone(b, h, t, par if par in eb else "head", deform=b in weighted)
+    for b, head in (pivots or {}).items():
+        if b in eb:
+            d = Vector(head) - eb[b].head
+            eb[b].head, eb[b].tail = eb[b].head + d, eb[b].tail + d
     bpy.ops.object.mode_set(mode="OBJECT")
     rig.data["finger_axis"] = "Z_signed"
     return rig
@@ -1316,7 +1321,12 @@ def stage_assemble(name, cfg):
     if d03:
         import d03 as D3
         import strands as ST
-        D3.wire_skin_maps(body, name, TEX_DIR, report)
+        alb_override = {}
+        if cfg.get("calm_lids"):
+            alb_override["skin_head"] = D3.calm_lid_skin(body, fit["W"][:13380], list(fit["names"]),
+                                                         TEX_DIR / f"{name}_skin_head_d03.png",
+                                                         TEX_DIR / f"{name}_skin_head_d04.png", report)
+        D3.wire_skin_maps(body, name, TEX_DIR, report, alb_override)
     eye_info = {}
 
     # ---- eyes
@@ -1363,8 +1373,14 @@ def stage_assemble(name, cfg):
     gums_l = PT.gum_strip("gums_lower", False, front_u - 0.0028, front_u - 0.0028 - 0.042 * sc_, half_w - 0.0025,
                           edge_l - 0.0078 * sc_, sc_)
     # linear albedo of real enamel is ivory, well below white; Okafor's (sick, nights on the ward) duller
-    enamel = PT.pbr_material("teeth", color=(0.74, 0.69, 0.58) if name == "daniel" else (0.64, 0.58, 0.46),
-                             rough=0.3, spec=0.6)
+    enamel_rgb = (0.74, 0.69, 0.58) if name == "daniel" else (0.64, 0.58, 0.46)
+    if d03:
+        # D04: enamel detail maps (mottling, growth bands, roughness variation) instead of one flat colour
+        t_alb, t_orm = D3.teeth_maps(enamel_rgb, seed=5 if name == "daniel" else 6)
+        enamel = D3.teeth_material("teeth", PT.image_from_array(f"{name}_teeth", t_alb, TEX_DIR / f"{name}_teeth_d04.png"),
+                                   PT.image_from_array(f"{name}_teeth_orm", t_orm, TEX_DIR / f"{name}_teeth_orm_d04.png"))
+    else:
+        enamel = PT.pbr_material("teeth", color=enamel_rgb, rough=0.3, spec=0.6)
     gum_m = PT.pbr_material("gums", color=(0.55, 0.22, 0.23), rough=0.38, spec=0.6)
     for ob in (teeth_u, teeth_l):
         ob.data.materials.append(enamel)
@@ -1564,8 +1580,23 @@ def stage_assemble(name, cfg):
         bpy.data.objects.remove(ai, do_unlink=True)
 
     # ---- rig + skinning
-    rig = build_game_rig(M, G, H, look_bones=cfg.get("look_bones", False))
-    assign_weights(body, names, W[:13380])
+    # D04: the eyeballs were seated along +Y against the lid linings (seat_eyeball, up to 1.5 mm), but the eye
+    # joints stayed at the MakeHuman eye centre, so each eyeball turned about a point up to 1.5 mm in front of or
+    # behind its own centre and swung sideways into one canthus at full gaze (and away from the other).  The eye
+    # joints, and the upper / lower lid joints that share their pivot, now sit at the seated centre.
+    pivots = {}
+    for s, S in SIDES:
+        if s in eye_info:
+            for b in (f"eye.{S}", f"orbicularis03.{S}", f"orbicularis04.{S}"):
+                pivots[b] = eye_info[s][0]
+    report["eye_pivot_moved_mm"] = {s: round(float(np.linalg.norm(eye_info[s][0] - M.joint(f"eye.{S}____head", G)))
+                                             * 1000, 2) for s, S in SIDES if s in eye_info}
+    rig = build_game_rig(M, G, H, look_bones=cfg.get("look_bones", False), pivots=pivots)
+    Wb = W[:13380]
+    if d03:
+        Wb, n_neck = D3.smooth_neck_weights(Wb, names, M.body_faces, pos=G[:13380])
+        report["neck_weight_smoothing_verts"] = n_neck
+    assign_weights(body, names, Wb)
     for ob in [body, tongue, teeth_u, teeth_l, gums_u, gums_l, hair] + eyes + lashes + extra_parts:
         parent_to_rig(ob, rig)
     report["bones"] = len(rig.data.bones)

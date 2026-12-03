@@ -2,6 +2,7 @@
  "_note": "Per-character settings for tools/blender/human/build_human.py. Offsets are metres in GAME space (x right=-left, y forward, z up) and were tuned by comparing front/side albedo renders of the AI identity mesh with the fitted MakeHuman base (media/screenshots/d02_build/*_align.png).",
  "okafor": {
   "folder": "infected_nurse",
+  "calm_lids": true,
   "raw": "content/_cache/3dai/infected_nurse_raw.glb",
   "height": 1.66,
   "macro": {

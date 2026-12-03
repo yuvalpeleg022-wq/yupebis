@@ -39,6 +39,14 @@ What was measured:
 The characters are clearly less plastic than in Category 1.1, but they are **not** at the level of the
 reference games. Section 14 lists what is still wrong and why.
 
+**Directive 04 (section 15).** Four targeted fixes, each with its remaining limitations:
+- doors no longer swing through or trap the player (8 new regression tests);
+- Okafor's pink inner eyelid in side gaze;
+- the jaw/neck weight step;
+- teeth colour and roughness.
+
+Combined verification video: `media/footage/d04_verification_combined.mp4`.
+
 ---
 
 ## 1. Preservation (done first)
@@ -350,6 +358,9 @@ Raw data: `profiling/d03_character_bench.txt` (one JSON line per run, with p50/p
     outer corner, and when Okafor's eyes look far sideways the pink inner lid lining shows as a large
     flap above her left eye (clearest at 44.6 s; also at 33.5 s). This is MakeHuman lid geometry driven by
     eye-follow bones; there is no corrective shape that keeps the lid on the eyeball.
+    *Directive 04:* the pink lining is fixed (section 15.2). The lid now reads as skin, and the eye turns
+    about its centre. The lid still drapes over the top of the iris in extreme side gaze. During a blink in
+    side gaze, the outer corner of the eyeball stays outside the closed lid; the D03 footage shows the same.
 14. **Extreme eye close-up (shot 3).** At that magnification the upper lashes of the downcast eye read as
     a dense dark fringe, and the lid lining can show as a flap. At normal close-up distance both read
     correctly.
@@ -359,12 +370,16 @@ Raw data: `profiling/d03_character_bench.txt` (one JSON line per run, with p50/p
     they are lit and read as teeth now, instead of the grey plate of Category 1.1, but they still look too
     pale, even and large, like a denture: no translucent incisal edges, no individual wear, and the
     crowns are too regular.
+    *Directive 04:* the colour, translucency and roughness now vary (section 15.4). The box crown shape and
+    the pink gum between the crowns remain.
 18. **Repository size.** The two character `.blend` files are about 70 MB each, under GitHub's 100 MB limit
     but above its 50 MB warning. Git LFS was not set up, because that changes the repository setup and
     was not authorized.
 19. **Neck under strong head turns.** When the head tracker and the performance clip turn and tilt
     Okafor's head together (44.6 s), the skin between jaw and neck stretches into a hard line. Linear
     skinning with no corrective shapes.
+    *Directive 04:* the weight step under the jaw is diffused over the neck (section 15.3). The steepest
+    weight changes are 30–40 % lower, but the visible change in the showcase is small.
 20. **Found, not fixed (Category 1 player controller).** While investigating the bot test I found that the
     player's depenetration step (`CharacterController._depenetrate` in `game/player/controller.py`) never sees any contact: it runs a filtered
     contact test, and the player ghost's collide mask (player bit) shares no bit with the walls or the door
@@ -373,3 +388,168 @@ Raw data: `profiling/d03_character_bench.txt` (one JSON line per run, with p50/p
     into the player (Okafor can push doors), nothing pushes the player out. The fix is small (the contact test has to
     include walls and door panels), but it changes gameplay physics, which this directive does not cover, so it is
     reported here and left for an approved change.
+    *Directive 04:* fixed and covered by regression tests (section 15.1, commit `0840c65`).
+
+## 15. Directive 04: final targeted fixes
+Scope: four targeted corrections only. The characters were rebuilt from the existing pipeline with the
+same sources (no regeneration, no new scans). Story, dialogue, enemy AI, balance, the environment and NIGHT
+SHIFT are unchanged, and no Category 2 work was started. Visual baseline: the existing AFTER footage
+`media/footage/d03_after_showcase_90s.mp4`. The D04 footage uses the same showcase shots, cameras and lights.
+
+### 15.1 Door collision (`game/world/doors.py`, `game/player/controller.py`, commit `0840c65`)
+**Before:**
+- A swinging door ignored the player. A closing door, the scripted D8 slam and a door that Okafor pushes
+  open from the other side passed straight through the player's capsule: 30 cm panel overlap, the full
+  capsule radius.
+- The controller's depenetration never ran. Its filtered contact test used the player ghost's mask, which
+  shares no bit with walls or door panels (section 14, item 20). So nothing pushed the player back out.
+
+**Fix:**
+- Before each step, a moving door tests its panel against the player's capsule. If the step would hit the
+  capsule, the door stops just short of it (the step is bisected) and holds until the player moves.
+- The push-out from a door panel is a slide against the walls only, so it can never carry the player
+  through a wall.
+- The player physics system is otherwise unchanged.
+
+**Tests** (`tests/test_doors.py` → `tests/door_scenarios.py`; one game instance in a separate process):
+- 8 checks:
+  - normal open/close;
+  - closing into the player;
+  - D8 slam into the player;
+  - AI fast open into the player;
+  - push-out of a player embedded in a panel;
+  - squeezed between panel and wall without passing through the wall;
+  - a locked door;
+  - checkpoint restore with doors saved wide open (player in no panel and no wall).
+- Panel overlaps are measured from the hinge and the door angle, independently of the collision code.
+- Before the fix, 4 of the 8 checks failed.
+
+**In-game recordings** (`tools/showcase/record_door_demo.py`; scripted door commands in the running game; the
+panel/capsule overlap is shown on screen, measured the same way):
+
+| Scene | Before the fix (`7fcd065`) | After |
+|---|---|---|
+| D3 closes on the player standing in its swing | swings through the player, overlap 30.0 cm | holds at 79°, overlap 0.0 cm |
+| D8 scripted slam with the player in the doorway | — | holds at 79°, overlap 0.0 cm |
+| D6 pushed open fast from the corridor side (Okafor's move) | — | holds at −21°, overlap 0.0 cm |
+| D7 locked, player pressed against it | — | stays at 0°, capsule 5.2 cm from the door plane |
+
+**Gameplay note for the owner (not changed):** a player standing in a door's swing on Okafor's side now
+holds that door short of open (about −21°). Her AI is unchanged: it waits while the door is not open and
+retries the fast open every 0.55 s. So she waits until the player steps away; before the fix, the door
+swung through the player. If she should force the door or attack through the gap, that is an AI and balance
+change that needs approval.
+
+### 15.2 Okafor's eyelid in sideways gaze
+**Problem:** In shot 6 (44.6–45.5 s) the pink inner surface of the left upper lid showed as a flap above the
+eye, with a peach band on the eyeball beside the iris. There were four causes, each with a fix:
+1. **Lid skin colour.** The scan bake left the eyelid skin pink, and in side gaze the lid fold turns that skin
+   toward the camera. Fix (`calm_lid_skin`, Okafor only, `"calm_lids": true`): the main face UV island's
+   lid-weighted skin (44 278 px of the 4096² albedo) is repainted with her skin tone. The original coarse
+   shading (−15/+5 %) and fine detail are kept, damped where the painted iris would otherwise show through,
+   and the edge is feathered.
+2. **Eye pivot.** The eye and lid joints sat 0.6–1.5 mm off the seated eyeball centre, so turning the eye slid
+   it under the lid. Fix: both characters' eye and lid joints now sit at the eyeball centre. The remaining
+   offset is 0 mm (`eye_pivot_moved_mm` in `rig_report.json`).
+3. **Lid follow tilted the lids off the eyeball.** The source eye-turn pose units turned the lid bones by
+   about half the eye's angle, but about other axes (the lower lid also twisted about 8°). Fix
+   (`game/characters/face.py`, `LID_FOLLOW = 0.25`): in the four eye-turn units the lids now turn by a
+   quarter of the eye's angle about the same axis. The eye bones, blinks, lid open/close and expressions
+   are untouched.
+4. **Peach band.** The sclera's warm-brown edge tint turned toward the light at full side gaze. Fix: the edge
+   tint is reduced (×0.88/0.85/0.81 instead of ×0.74/0.67/0.60), and the veins fade out before the
+   silhouette, where the planar projection stretched them.
+
+**Result:** at 44.6 and 45.5 s the lid reads as skin instead of pink lining. The band beside the iris is
+lighter and has no stretched veins, but it still reads warm and cream-coloured in the strongest side gaze.
+**Remaining:** the lid geometry still drapes over the top of the iris in extreme side gaze. It is
+MakeHuman lid geometry on bones, without corrective shapes.
+
+### 15.3 Jaw and neck
+The MakeHuman neck weights meet the jaw and head weights within about 1 cm under the chin. A sharp head turn
+therefore folded the skin along one line.
+
+**Fix** (`smooth_neck_weights`):
+- The split between spine_03, neck_01 and the head group (head + jaw) is diffused over a few centimetres
+  (Laplacian smoothing weighted by edge length).
+- It only acts on the vertices with neck weight and one ring around them: 831 vertices for each character
+  (same topology).
+- The face, the jaw opening, the shoulders and each vertex's other weights are unchanged.
+- Skin with a large jaw share (chin, lips) keeps its head-group weight, so it stays with the rigid teeth and
+  gums.
+
+The rig is not rebuilt.
+
+Measured on the glb (head-group weight change per metre across neck edges):
+
+| | p95 D03 → D04 | p99 D03 → D04 | max D03 → D04 |
+|---|---|---|---|
+| Okafor | 20.7 → 16.6 | 31.4 → 22.0 | 68 → 39.4 |
+| Daniel | 19.5 → 15.8 | 41.7 → 27.1 | 120 → 73.1 |
+
+**Honest result:** in the showcase frames the visible difference is small. The hardest step is softer, but
+linear skinning under a strong turn still compresses the skin under the jaw. Corrective shapes would be the
+next step; they were not added (that is a rig change).
+
+### 15.4 Teeth
+**Before:** one enamel colour with a cool edge / warm neck tint and ±5 % brightness per crown, and one
+roughness value (0.3). It read as a uniform white denture.
+
+**Now** (vertex colour + new 256² tileable enamel albedo and roughness maps):
+- translucent grey-blue incisal edges;
+- an ivory body;
+- darker ochre necks at the gums;
+- darker contact areas between crowns;
+- per-crown brightness and warmth, with warmer canines and darker back teeth;
+- enamel mottling, growth bands and flecks;
+- roughness 0.20–0.45 instead of one value.
+
+Measured on the glb (front 40 % of vertices):
+
+| | luminance CV, D03 → D04 | chroma std., D03 → D04 |
+|---|---|---|
+| Okafor | 0.139 → 0.216 | 0.044 → 0.10 |
+| Daniel | 0.150 → 0.232 | 0.045 → 0.10 |
+
+**Remaining:** the crowns are still box crowns with one subdivision. In the wide-open snarl they are more
+regular than real teeth, and pink gum shows between them.
+
+### 15.5 A showcase side effect, found and fixed
+The first D04 capture showed a dark grey patch beside Okafor's chin at 45.5 s. It was not in the baseline.
+
+**Bisection** (stills from the same frame):
+- D04 assets with the D03 skin weights: patch.
+- D04 assets with the D03 teeth: patch.
+- D03 assets with the D04 code: no patch.
+- D04 assets with the D03 eye joints: no patch.
+
+**Cause:** the showcase frames and lights its face shots from the two eye joints. Moving the eye pivots
+(15.2, item 2) turned that eye-to-eye axis by up to 1.8°, and the key light with it. At the new light angle,
+a hard self-shadow from the key light's shadow map fell on her chin. The patch was a lighting side effect of
+the showcase camera rig, not an asset defect.
+
+**Fix** (`game/narrative/showcase.py`, `FACE_ANCHORS`): face shots are anchored on the earlier pivot
+positions, fixed in the eye joints' parent space. Cameras and lights are now identical to the baseline
+footage with either asset version. Gameplay does not use these anchors.
+
+**Limitation:** the shadow itself shows how sensitive the shadow maps are at grazing light. The same kind of
+self-shadow can appear on a face whenever a light reaches it at that angle.
+
+### 15.6 Verification
+| Check | Result |
+|---|---|
+| `xvfb-run -a python3 -m pytest -v tests`, run once after all corrections | **78 passed** in 167 s (log: `docs/reports/d04_test_run.txt`). The **63 existing tests are unchanged**: `git diff 7fcd065 -- tests` only adds tests. New: 8 door checks (`tests/test_doors.py`) and 7 character checks in `tests/test_characters.py` (eye and lid pivots at the eyeball centre ×2, lids follow gaze about the eye axis, enamel colour and roughness variation ×2, neck weight gradient at least 20 % below D03 ×2). |
+| Chapter 1 start → end | Three bot runs today, same host, same command (low preset, 1280×720), all **CHAPTER COMPLETE**. Filtered logs: `docs/reports/d04_ch1_bot_runs.txt`. **D04 run 1:** the bot escaped on its first attempt (through the exit at full health, no death), complete at 276 s. **D04 run 2:** Okafor caught the bot on its first attempt → death → checkpoint reload → stealth retry, complete at 332 s. **Control** (commit `7fcd065`, before Directive 04, same host): the same as run 2, complete at 348 s. Okafor's state sequence was **identical** in D04 run 2 and the control (21 transitions, 5 attacks). Objective "Get to the surface.", health 100 at the end, 26 and 27 lines spoken (her search barks are random). Run 1 is run-to-run timing variance: the bot flees on its own frame clock, and the same code and assets produced both outcomes. Two runs cannot measure whether the first-attempt escape rate changed. |
+| Story, dialogue, enemy AI, balance | Unchanged. Directive 04 changes in `game/`: `world/doors.py` and `player/controller.py` (door collision, 15.1), `characters/face.py` (lid follow), `narrative/showcase.py` (face anchors), and `core/app.py` (door collision wiring, 15.1). `game/ai/` and `game/bot/` are not changed. |
+| Combined video | `media/footage/d04_verification_combined.mp4`, 36 s, 1920×1080, 30 fps, 21.6 MB, game renders only. It contains: a title card; the eyelid at 0.5× speed (shot 6, 43.6–47.0 s), the neck (shot 7, 50–58 s) and the teeth (shot 8, 60–66 s), each as existing D03 footage beside the D04 capture of the same frames, full frame on top and the same crop enlarged below; the door BEFORE (`7fcd065`) beside AFTER for the closing door; then a 2×2 grid of the other door scenes after the fix. Only shots 6–8 (42–66 s) were re-rendered; the existing 90 s footage is the baseline, as directed. |
+| Stills | `media/screenshots/d04_vs_d03_shot6_44.6_45.5_48.0.jpg` and `d04_vs_d03_shot7_8_55.5_61.0_62.5.jpg`: D03 footage frames (left) and D04 frames (right), with the same camera and light. |
+| Performance | Not re-measured for Directive 04 (see 15.7). |
+
+### 15.7 Limitations after Directive 04
+- Section 14, items 13, 17, 19 and 20 are updated as described in 15.1–15.4.
+- The lid recolour (15.2, item 1) is applied to Okafor only, as the directive names her. Daniel's lid
+  albedo is unchanged; the pivot and lid-follow fixes apply to both characters.
+- Performance was not re-measured for Directive 04. The changes add no geometry; two 256² teeth maps per
+  character and one more lid rotation per eye-turn unit are not expected to change frame time measurably,
+  but this was not measured.
+- The door-holding behaviour in 15.1 is a balance question for the owner.

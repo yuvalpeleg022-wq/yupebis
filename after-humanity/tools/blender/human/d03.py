@@ -46,10 +46,10 @@ def _load_img(path, non_color=False):
     return img
 
 
-def wire_skin_maps(body, name, tex_dir, rep):
+def wire_skin_maps(body, name, tex_dir, rep, alb_override=None):
     done = []
     for mat in body.data.materials:
-        alb = tex_dir / f"{name}_{mat.name}_d03.png"
+        alb = (alb_override or {}).get(mat.name) or tex_dir / f"{name}_{mat.name}_d03.png"
         nrm = tex_dir / f"{name}_{mat.name}_nrm_d03.png"
         orm = tex_dir / f"{name}_{mat.name}_orm_d03.png"
         if not (alb.exists() and nrm.exists() and orm.exists()):
@@ -656,8 +656,16 @@ def mouth_ao(objs, front_y, depth=0.040, floor=0.14, power=1.3, teeth=None, seed
         a = (floor + (1 - floor) * k) * extra
         rgb = np.repeat(a[:, None], 3, 1)
         if ob in teeth:
+            # D04 enamel variation (was: cool incisal / warm cervical tint and +-5 % per crown, which read as one
+            # uniform white denture): translucent grey-blue incisal edges, ivory body, darker ochre necks at the
+            # gums, darker contact areas between neighbouring crowns, and per-crown brightness / warmth, with
+            # canines warmer and back teeth darker
             t = np.clip(np.abs(co[:, 2] - teeth[ob]) / 0.0095, 0, 1)[:, None]       # 0 incisal edge .. 1 cervical
-            tint = (1 - t) * np.array([0.90, 0.93, 0.98]) + t * np.array([1.0, 0.93, 0.80])
+            incisal = np.clip(1 - t / 0.32, 0, 1) ** 1.5
+            cervical = np.clip((t - 0.5) / 0.5, 0, 1)
+            tint = np.ones((len(co), 3))
+            tint = tint * (1 - incisal) + incisal * np.array([0.76, 0.79, 0.86])
+            tint = tint * (1 - cervical) + cervical * np.array([0.84, 0.68, 0.45])
             bm = bmesh.new()
             bm.from_mesh(me)
             bm.verts.ensure_lookup_table()
@@ -674,9 +682,218 @@ def mouth_ao(objs, front_y, depth=0.040, floor=0.14, power=1.3, teeth=None, seed
                     stack.extend(e.other_vert(w) for e in w.link_edges if crown[e.other_vert(w).index] < 0)
             bm.free()
             ids = np.unique(crown)
-            gain = dict(zip(ids, 1.0 + rng.uniform(-0.05, 0.05, len(ids))))
-            rgb = rgb * tint * np.array([gain[c] for c in crown])[:, None]
+            fac = np.ones((len(co), 3))
+            for cid in ids:
+                m = crown == cid
+                c = co[m].mean(0)
+                lateral = abs(float(c[0]))                         # distance from the midline
+                gain = 1.0 + rng.uniform(-0.14, 0.09) - 0.20 * np.clip((lateral - 0.011) / 0.014, 0, 1)
+                warm = rng.uniform(-0.05, 0.08) + (0.09 if 0.010 < lateral < 0.017 else 0.0)    # ~canines
+                # contact areas: the crown's two ends along its widest horizontal axis
+                d = co[m][:, :2] - c[:2]
+                ev, evec = np.linalg.eigh(d.T @ d)
+                s_ax = np.abs(d @ evec[:, -1])
+                s_ax = s_ax / max(float(s_ax.max()), 1e-6)
+                prox = 1.0 - 0.35 * np.clip((s_ax - 0.5) / 0.5, 0, 1) ** 1.5
+                fac[m] = (gain * prox)[:, None] * np.array([1 + warm, 1 + 0.25 * warm, 1 - 1.3 * warm])
+            rgb = rgb * tint * fac
         set_point_colors(ob, np.clip(rgb, 0, 1))
+
+
+def smooth_neck_weights(W, names, faces, iters=20, rings=1, lam=0.5, pos=None, min_len=0.002):
+    """D04: soften the head / neck / chest split of the skin weights around the neck.
+
+    The MakeHuman neck01-03 weights are merged onto one game neck bone, and under the chin they meet the jaw / head
+    weights within about 1 cm, so a sharp head turn (head_look carries 60 % of the turn, neck_look 40 %) folded the
+    skin along one hard line between the jaw and the neck.  Here the split between spine_03, neck_01 and the head
+    group (head + jaw) is diffused over the mesh (iters x lam Laplacian steps, i.e. a few centimetres) on the
+    vertices that carry neck weight plus `rings` rings around them.  Each vertex keeps its total weight on these
+    bones and every other bone's weight; vertices weighted only to the head group or only to the chest stay fixed,
+    so the face, the jaw opening (the jaw weight never grows) and the shoulders deform as before; skin with a
+    large jaw share (chin, lips) keeps at least its head-group weight.
+    With `pos` (rest positions) each neighbour is weighted by 1 / edge length (edges under `min_len` count as
+    `min_len`): under the jaw some edges are only 1-3 mm long, and a uniform average left the same weight step on
+    them as on 1 cm edges, i.e. a ten times steeper change.
+    Returns (W', number of changed vertices)."""
+    W = np.asarray(W, np.float64)
+    n = len(W)
+    nb = [set() for _ in range(n)]
+    for f in faces:
+        f = list(f)
+        for i in range(len(f)):
+            a, c = f[i], f[(i + 1) % len(f)]
+            nb[a].add(c)
+            nb[c].add(a)
+    iS, iN, iH, iJ = (names.index(k) for k in ("spine_03", "neck_01", "head", "jaw"))
+    hg = W[:, iH] + W[:, iJ]
+    X = np.stack([W[:, iS], W[:, iN], hg], 1)
+    own = X.sum(1)
+    Xn = X / np.maximum(own, 1e-9)[:, None]
+    core = (W[:, iN] > 0.005) & (own > 0.5)
+    free = core.copy()
+    for _ in range(rings):
+        grow = free.copy()
+        for v in np.where(free)[0]:
+            for c in nb[v]:
+                grow[c] = True
+        free = grow
+    free &= (own > 0.6) & ((Xn[:, 2] < 0.9995) | ~core) & (Xn[:, 0] < 0.995)
+    fi = np.where(free)[0]
+    lists = [np.array([c for c in nb[v] if own[c] > 0.5], int) for v in fi]
+    if pos is not None:
+        P = np.asarray(pos, np.float64)
+        wts = [1.0 / np.maximum(np.linalg.norm(P[c] - P[v], axis=1), min_len) if len(c) else c
+               for v, c in zip(fi, lists)]
+        wts = [w / w.sum() if len(w) else w for w in wts]
+    else:
+        wts = [np.full(len(c), 1.0 / max(len(c), 1)) for c in lists]
+    # the chin and lips (jaw-weighted skin) must not lose head-group weight: the teeth, gums and mouth interior
+    # follow the head and jaw rigidly, so the skin around the mouth has to stay with them (a precaution; no
+    # defect was traced to it).  Full protection from a jaw share of 0.4, none below 0.15.
+    floor = Xn[:, 2] * np.clip((W[:, iJ] / np.maximum(own, 1e-9) - 0.15) / 0.25, 0.0, 1.0)
+    for _ in range(iters):
+        Y = Xn.copy()
+        for k, v in enumerate(fi):
+            if len(lists[k]):
+                Y[v] = (1 - lam) * Xn[v] + lam * (wts[k][:, None] * Xn[lists[k]]).sum(0)
+        low = Y[fi, 2] < floor[fi]
+        if low.any():
+            v = fi[low]
+            rest = np.maximum(Y[v, 0] + Y[v, 1], 1e-9)
+            keep = 1.0 - floor[v]
+            Y[v, 0] *= keep / rest
+            Y[v, 1] *= keep / rest
+            Y[v, 2] = floor[v]
+        Xn = Y
+    out = W.copy()
+    new = Xn * own[:, None]
+    out[fi, iS] = new[fi, 0]
+    out[fi, iN] = new[fi, 1]
+    jaw = np.minimum(W[fi, iJ], new[fi, 2])
+    out[fi, iJ] = jaw
+    out[fi, iH] = new[fi, 2] - jaw
+    return out, len(fi)
+
+
+def teeth_maps(enamel_rgb, size=256, seed=5):
+    """D04: tileable enamel detail for the box-projected tooth UVs (one tile ~ 2.5 cm).  Albedo: the enamel colour
+    with soft mottling, faint horizontal growth bands (perikymata, ~1 mm) and a few opaque whiter flecks.
+    Roughness 0.2-0.45 (smoother polished facets, rougher bands and flecks) instead of one uniform 0.3.
+    `enamel_rgb` is linear; the albedo map is written as sRGB.  Returns (albedo, orm) float arrays."""
+    rng = np.random.default_rng(seed)
+
+    def wrap_noise(sigma):                    # Gaussian-filtered noise, periodic (filtered in frequency space)
+        f = np.fft.fftfreq(size)
+        g = np.exp(-2.0 * (np.pi * sigma) ** 2 * (f[:, None] ** 2 + f[None, :] ** 2))
+        nz = np.real(np.fft.ifft2(np.fft.fft2(rng.normal(0, 1, (size, size))) * g))
+        return nz / (nz.std() + 1e-9)
+    yy, xx = np.mgrid[0:size, 0:size] / size
+    wob = wrap_noise(size / 10)
+    bands = np.sin(2 * np.pi * (24 * yy + 0.35 * wob))                  # integer cycles: still tileable
+    mott, warmth, fine = wrap_noise(size / 20), wrap_noise(size / 14), wrap_noise(1.0)
+    fleck = np.clip(wrap_noise(size / 64) - 2.0, 0, 1)
+    lum = 1.0 + 0.08 * mott + 0.025 * bands + 0.015 * fine + 0.12 * fleck
+    col = np.asarray(enamel_rgb, np.float64)[None, None] * lum[..., None]
+    col *= 1.0 + 0.06 * warmth[..., None] * np.array([1.0, 0.35, -0.9])
+    albedo = np.clip(col, 0, 1) ** (1 / 2.2)
+    rough = np.clip(0.30 + 0.05 * mott + 0.035 * bands + 0.08 * fleck + 0.02 * fine, 0.2, 0.45)
+    orm = np.stack([np.ones_like(rough), rough, np.zeros_like(rough)], -1)
+    return albedo, orm
+
+
+def teeth_material(name, alb_img, orm_img, spec=0.6):
+    mat = bpy.data.materials.get(name) or bpy.data.materials.new(name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    bsdf = nt.nodes["Principled BSDF"]
+    ta = nt.nodes.new("ShaderNodeTexImage")
+    ta.image = alb_img
+    nt.links.new(ta.outputs["Color"], bsdf.inputs["Base Color"])
+    orm_img.colorspace_settings.name = "Non-Color"
+    to = nt.nodes.new("ShaderNodeTexImage")
+    to.image = orm_img
+    sep = nt.nodes.new("ShaderNodeSeparateColor")
+    nt.links.new(to.outputs["Color"], sep.inputs["Color"])
+    nt.links.new(sep.outputs["Green"], bsdf.inputs["Roughness"])
+    nt.links.new(sep.outputs["Blue"], bsdf.inputs["Metallic"])
+    if "Specular IOR Level" in bsdf.inputs:
+        bsdf.inputs["Specular IOR Level"].default_value = spec
+    return mat
+
+
+def calm_lid_skin(body, W, names, src, dst, rep, mat_index=0, inner=0.30, outer=0.12):
+    """D04: eyelid skin colour in the head albedo.
+
+    The head scan's own painted eyes (red sclera, dark iris, white glints) were baked onto the MakeHuman lid
+    skin around the opening.  Whenever more of the upper lid faces the camera (lid lowered, eye turned down /
+    sideways, camera below the face) that shows as a smooth pink sheet that reads as the inner surface of the
+    eyelid.  On the lid faces (lid-joint weight > `inner`) the colour is replaced by the periorbital skin tone
+    measured on the ring around them (weight `outer`..`inner`), keeping the fine skin detail and the large-scale
+    shading within -15 / +5 %; a feathered mask blends it into the surroundings."""
+    import cv2
+    img = cv2.imread(str(src)).astype(np.float32)
+    size = img.shape[0]
+    me = body.data
+    uv = np.empty(len(me.loops) * 2, np.float32)
+    me.uv_layers.active.data.foreach_get("uv", uv)
+    uv = uv.reshape(-1, 2)
+    lid_cols = [i for i, n in enumerate(names) if n.startswith(("orbicularis", "eye."))]
+    lids = np.asarray(W)[:, lid_cols].sum(1)
+    # UV islands (faces joined where they share a vertex at the same UV); only the main face island is used --
+    # the lid linings and the small inner-lid islands carry lid weights too but are painted separately
+    parent = list(range(len(me.polygons)))
+
+    def find(a):
+        while parent[a] != a:
+            parent[a] = parent[parent[a]]
+            a = parent[a]
+        return a
+    first = {}
+    for poly in me.polygons:
+        if poly.material_index != mat_index:
+            continue
+        for li in range(poly.loop_start, poly.loop_start + poly.loop_total):
+            key = (me.loops[li].vertex_index, round(float(uv[li, 0]), 5), round(float(uv[li, 1]), 5))
+            if key in first:
+                ra, rb = find(first[key]), find(poly.index)
+                if ra != rb:
+                    parent[ra] = rb
+            else:
+                first[key] = poly.index
+    cand = [p.index for p in me.polygons if p.material_index == mat_index and lids[list(p.vertices)].mean() > inner]
+    roots = [find(i) for i in cand]
+    main = max(set(roots), key=roots.count)
+    zone = np.zeros((size, size), np.uint8)
+    ring = np.zeros((size, size), np.uint8)
+    for poly in me.polygons:
+        if poly.material_index != mat_index or find(poly.index) != main:
+            continue
+        m = float(lids[list(poly.vertices)].mean())
+        if m <= outer:
+            continue
+        pts = uv[poly.loop_start:poly.loop_start + poly.loop_total]
+        pts = np.stack([pts[:, 0] * size, (1 - pts[:, 1]) * size], 1).astype(np.int32)
+        cv2.fillPoly(zone if m > inner else ring, [pts], 255)
+    ring &= ~zone
+    px = img[ring > 0]
+    lum = px.mean(1)
+    sel = (lum > np.percentile(lum, 40)) & (lum < np.percentile(lum, 90))      # skin, not the darkest creases
+    tone = np.median(px[sel], 0)
+    L = img.mean(2)
+    t_lum = max(float(tone.mean()), 1.0)
+    # the painted iris / pupil / glints are far from the skin tone: they must not survive as shading or detail
+    coarse = cv2.GaussianBlur(np.clip(L, 0.85 * t_lum, 1.05 * t_lum), (0, 0), size / 256)
+    feat = np.abs(cv2.GaussianBlur(L, (0, 0), 3.0) - t_lum)
+    damp = np.clip(1.0 - (feat - 18.0) / 25.0, 0.1, 1.0)
+    detail = np.clip(L - cv2.GaussianBlur(L, (0, 0), 2.0), -10, 10) * damp
+    shade = np.clip(coarse / t_lum, 0.85, 1.05)
+    new = tone[None, None, :] * shade[..., None] + 0.8 * detail[..., None]
+    mask = cv2.GaussianBlur(zone.astype(np.float32) / 255.0, (0, 0), size / 512 * 2.5)
+    out = img * (1 - mask[..., None]) + new * mask[..., None]
+    cv2.imwrite(str(dst), np.clip(out, 0, 255).astype(np.uint8))
+    rep["lid_skin_recolour"] = {"tone_bgr": [round(float(x), 1) for x in tone], "zone_px": int((zone > 0).sum())}
+    log(f"lid skin recoloured with periorbital tone {tone.astype(int).tolist()} ({int((zone > 0).sum())} px)")
+    return dst
 
 
 def lining_vertices(M, G, eye_centres, radius=0.026):
@@ -770,7 +987,10 @@ def eye_maps(iris_rgb, sclera_rgb, size=1024, seed=3, bloodshot=0.0, pupil=0.112
     img[:] = scl[None, None]
     canthus = np.exp(-((np.abs(u) - 0.42) / 0.12) ** 2) * (np.abs(v) < 0.2)          # medial / lateral corners
     img = img * (1 - 0.10 * canthus[..., None]) + np.array([0.80, 0.62, 0.48]) * 0.10 * canthus[..., None]
-    img *= 1.0 - edge[..., None] * np.array([0.26, 0.33, 0.40])           # warm, not grey, toward the edges
+    # toward the edges a little warmer and darker, but still sclera.  D04: at full horizontal gaze the outer band
+    # turns into direct light, where the former warm-brown edge (x0.74 / 0.67 / 0.60) read as pink flesh beside
+    # the iris
+    img *= 1.0 - edge[..., None] * np.array([0.12, 0.15, 0.19])
     # the upper lid shades the top of the eyeball (MetaHuman-style eye occlusion, baked into the albedo;
     # the eye rotates only ~20 deg so the band stays under the lid)
     lid_sh = np.clip((-v - 0.04) / 0.22, 0, 1) ** 1.3
@@ -788,7 +1008,10 @@ def eye_maps(iris_rgb, sclera_rgb, size=1024, seed=3, bloodshot=0.0, pupil=0.112
         target = a0 + wob * np.sin(freq * r + rng.uniform(0, 6))
         d = np.abs(np.angle(np.exp(1j * (ang - target)))) * r
         start = iris + rng.uniform(0.03, 0.12)
-        veins += np.exp(-(d / width) ** 2) * np.clip((r - start) / 0.12, 0, 1) * rng.uniform(0.25, 1.0)
+        # veins fade out before the silhouette: the planar UV projection stretches them radially there (striped
+        # look in side gaze)
+        veins += np.exp(-(d / width) ** 2) * np.clip((r - start) / 0.12, 0, 1) * np.clip((0.47 - r) / 0.09, 0, 1) \
+            * rng.uniform(0.25, 1.0)
     k_v = np.clip(veins * (0.30 + 0.8 * bloodshot), 0, 0.85)[..., None]
     img = img * (1 - k_v) + np.array([0.56, 0.13, 0.11]) * k_v
     # iris
