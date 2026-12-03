@@ -26,7 +26,10 @@ python3 tools/showcase/extract_face_units.py                    # face pose unit
    scan's hair volume in layers (dense / mid / wisp / fly) with root AO, plus a ~30 % LOD set; textured scalp
    cap; brow cards on the scan's brow landmarks; lid-margin lash ribbons skinned to the lids; tear line; eye
    albedo + normal maps; ray-cast vertex AO; unweighted `neck_look` / `head_look` joints for the runtime
-   head tracker; tangents and vertex colours exported.
+   head tracker; tangents and vertex colours exported. **Every exported mesh must carry tangents**:
+   simplepbr normalises the tangent attribute, and a mesh without one gets a NaN shading normal (no direct
+   light, flat ambient grey). Parts without UVs (teeth, gums, tongue, tear line) therefore get a box
+   projection before export (`d03.ensure_box_uvs`); `tests/test_head_tracking.py` checks every part.
 
 Runtime: `game/characters/materials.py` (per-part shader inputs, soft hair pass, hair LOD),
 `game/render/shader_patches.py` (SSS, hair, alpha test, specular occlusion, hemispheric ambient, PCF),
