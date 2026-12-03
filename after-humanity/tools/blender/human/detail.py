@@ -306,6 +306,11 @@ def compose_head(name, cfg, M, fit, rep):
     rep["scan_normal_face_fraction"] = round(float((fw[island] > 0.5).mean()), 3)
     pore_w = np.clip(0.55 + 0.45 * nose + 0.5 * cheeks + 0.45 * forehead + 0.3 * chin - 0.9 * lipm - 0.6 * eyes, 0.08, 1.6)
     pore_w[scalp_hair] *= 0.3
+    # nasal sidewalls: the UV layout is stretched there, so procedural pores turn into vertical streaks that catch the
+    # key light as a pale smear -> almost no pore relief on the sidewalls
+    side_k = np.clip(gauss(P, L(196), 0.011) + gauss(P, L(419), 0.011) + 0.8 * gauss(P, L(6), 0.010)
+                     + 0.6 * gauss(P, L(197), 0.010), 0, 1)
+    pore_w *= 1.0 - 0.85 * side_k
     h = pores(size, np.random.default_rng(3), scale=size / 4096) * pore_w
     # fine wrinkles: forehead lines (broken), crow's feet, lip lines
     age = cfg.get("skin_age", 0.5)
@@ -337,6 +342,7 @@ def compose_head(name, cfg, M, fit, rep):
     rough += 0.04 * np.clip(-h, 0, 2)                            # pores slightly rougher
     stubble = island & (hsv[..., 2] < 110) & ~scalp_hair & (cheeks + chin + lipm > 0.05)
     rough = np.where(stubble, rough + 0.08, rough)
+    rough += 0.06 * nose_side                                    # sidewalls: no glossy streak
     rough = np.where(scalp_hair, 0.62, rough)
     rough[lining] = 0.25                                         # wet lid margin
     rough[mouth] = 0.3

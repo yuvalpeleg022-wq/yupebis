@@ -558,7 +558,7 @@ def _resample(P, n):
 
 
 def build_lashes(ctx, margins, G, W, rng, length_up=0.0095, length_lo=0.0055, segs=16, root_out=0.0010,
-                 root_fwd=0.0007):
+                 root_fwd=0.0004):
     Vs, Fs, UVs, Ns, Cs, Ws = [], [], [], [], [], []
     off = 0
     u0, v0, u1, v1 = ST.uv_rect("lash")
@@ -578,7 +578,9 @@ def build_lashes(ctx, margins, G, W, rng, length_up=0.0095, length_lo=0.0055, se
             prof = 0.5 + 0.5 * np.sin(np.clip(ts, 0, 1) * math.pi * 0.85 + 0.25)
             rows = []
             fwd = np.array([0, 1.0, 0])
-            for k, (frac_f, frac_u, frac_o) in enumerate(((0.0, 0.0, 0.0), (0.40, 0.10, 0.08), (0.62, 0.55, 0.2))):
+            # upper lashes leave the margin forward, then curl up steeply (seen from the front they sit mostly above
+            # the margin; a flatter fan hangs in front of the iris like a dark curtain)
+            for k, (frac_f, frac_u, frac_o) in enumerate(((0.0, 0.0, 0.0), (0.34, 0.30, 0.08), (0.42, 0.86, 0.2))):
                 outward = _norm(np.c_[P[:, 0] - c[0], np.zeros(len(P)), np.zeros(len(P))])
                 lat_w = np.clip((ts - 0.55) / 0.45, 0, 1)[:, None]
                 if lid == "lower":
