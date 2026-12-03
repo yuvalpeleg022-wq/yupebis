@@ -188,6 +188,9 @@ def teeth_row(name, upper, front_y, back_y, half_w, edge_z, scale=1.0):
                     pos.z += (-1 if upper else 1) * 0.0008 * scale * (1 - abs(lx) * 2) * edge_t
                 v.co = pos + Vector((0, 0, edge_z))
     bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=1, use_grid_fill=True, smooth=0.9)
+    # the arch mapping mirrors the unit cube for some crowns on one side (negative determinant), which turned
+    # those crowns inside out: inward normals, never lit by direct light, flat grey in the open mouth
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
     me = bpy.data.meshes.new(name)
     bm.to_mesh(me)
     bm.free()

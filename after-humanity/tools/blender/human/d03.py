@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import math
 
+import bmesh
 import bpy
 import numpy as np
 from mathutils import Vector
@@ -640,15 +641,42 @@ def build_tearline(margins, G, W, eye_info, segs=14, width=0.0011):
 
 
 # ------------------------------------------------------------------ cavity occlusion
-def mouth_ao(objs, front_y, depth=0.045, floor=0.22):
+def mouth_ao(objs, front_y, depth=0.040, floor=0.14, power=1.3, teeth=None, seed=7):
+    """Cavity occlusion by depth behind the incisors (vertex colour).  `teeth` = {object: incisal edge z}:
+    those parts also get enamel colour variation: a slightly cool, translucent-looking incisal third, a warmer
+    cervical third toward the gums, and +-5 % brightness per crown."""
+    rng = np.random.default_rng(seed)
+    teeth = teeth or {}
     for ob, extra in objs:
         me = ob.data
         co = np.empty(len(me.vertices) * 3)
         me.vertices.foreach_get("co", co)
         co = co.reshape(-1, 3) @ np.array(ob.matrix_world.to_3x3()).T + np.array(ob.matrix_world.translation)
-        k = np.clip((co[:, 1] - (front_y - depth)) / depth, 0, 1) ** 0.85
+        k = np.clip((co[:, 1] - (front_y - depth)) / depth, 0, 1) ** power
         a = (floor + (1 - floor) * k) * extra
-        set_point_colors(ob, np.repeat(a[:, None], 3, 1))
+        rgb = np.repeat(a[:, None], 3, 1)
+        if ob in teeth:
+            t = np.clip(np.abs(co[:, 2] - teeth[ob]) / 0.0095, 0, 1)[:, None]       # 0 incisal edge .. 1 cervical
+            tint = (1 - t) * np.array([0.90, 0.93, 0.98]) + t * np.array([1.0, 0.93, 0.80])
+            bm = bmesh.new()
+            bm.from_mesh(me)
+            bm.verts.ensure_lookup_table()
+            crown = np.full(len(me.vertices), -1)
+            for v in bm.verts:
+                if crown[v.index] >= 0:
+                    continue
+                cid, stack = v.index, [v]
+                while stack:
+                    w = stack.pop()
+                    if crown[w.index] >= 0:
+                        continue
+                    crown[w.index] = cid
+                    stack.extend(e.other_vert(w) for e in w.link_edges if crown[e.other_vert(w).index] < 0)
+            bm.free()
+            ids = np.unique(crown)
+            gain = dict(zip(ids, 1.0 + rng.uniform(-0.05, 0.05, len(ids))))
+            rgb = rgb * tint * np.array([gain[c] for c in crown])[:, None]
+        set_point_colors(ob, np.clip(rgb, 0, 1))
 
 
 def lining_vertices(M, G, eye_centres, radius=0.026):
@@ -832,3 +860,29 @@ def eye_material(name, alb_img, nrm_img, orm_img=None):
     if "Specular IOR Level" in bsdf.inputs:
         bsdf.inputs["Specular IOR Level"].default_value = 0.9
     return mat
+
+
+def ensure_box_uvs(objs, scale=40.0):
+    """Give every mesh without UVs a box-projected UV map, so the glTF exporter writes tangents for it.
+
+    simplepbr normalises the tangent attribute in its vertex shader; on a mesh exported without tangents
+    that is normalize(0) = NaN, which poisons the shading normal: the part gets no direct light at all, only
+    a flat ambient tint (the teeth, gums, tongue and tear line read as flat grey plates)."""
+    done = []
+    for ob in objs:
+        me = ob.data
+        if len(me.uv_layers):
+            continue
+        me.uv_layers.new(name="UVMap")
+        bm = bmesh.new()
+        bm.from_mesh(me)
+        lay = bm.loops.layers.uv.active
+        for f in bm.faces:
+            ax = max(range(3), key=lambda i: abs(f.normal[i]))
+            a, b = [i for i in range(3) if i != ax]
+            for lp in f.loops:
+                lp[lay].uv = (lp.vert.co[a] * scale, lp.vert.co[b] * scale)
+        bm.to_mesh(me)
+        bm.free()
+        done.append(ob.name)
+    return sorted(done)

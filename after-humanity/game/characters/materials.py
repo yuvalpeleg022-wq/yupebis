@@ -7,7 +7,8 @@ the patched PBR shader (game/render/shader_patches.py) per part:
   body (skin + clothing)  u_sss: wrapped / normal-blurred diffuse (subsurface approximation);
                           the metal-roughness map's red channel masks it to skin
   hair cards, brows, lashes  alpha test, two-sided, Kajiya-Kay strand highlights
-  teeth / gums / tongue   vertex-colour cavity occlusion also darkens specular (no grey mouth)
+  teeth / gums / tongue   vertex-colour cavity occlusion also darkens specular, reduced sky / ground
+                          ambient (MOUTH_AMBIENT) inside the lip opening
   eyes                    standard GGX (wet cornea comes from the low roughness)
 
 Every node keeps working when the shader patch is unavailable: the inputs are then unused.
@@ -34,6 +35,11 @@ PARTS = {
     "teeth_upper": {"u_sss": 0.25, "u_spec_occl": 1.0},
     "teeth_lower": {"u_sss": 0.25, "u_spec_occl": 1.0},
 }
+# Ambient that still reaches the inside of the mouth through the lip opening.  The vertex colour already darkens
+# the parts by depth behind the incisors; this scales the scene's sky / ground ambient on top of it, so the
+# front teeth are lit mostly by the scene's direct lights instead of reading as a flat grey plate.
+MOUTH_AMBIENT = 0.45
+MOUTH_PARTS = {"tongue", "gums_upper", "gums_lower", "teeth_upper", "teeth_lower"}
 CARD_PARTS = {           # alpha-tested strand cards: cutoff, strand shading
     "hair_cards": (0.38, 1.0),
     "hair_cards_lod": (0.38, 1.0),
@@ -60,6 +66,11 @@ def apply_character_materials(actor, preset=None, cinematic: bool = False) -> di
             for k, v in PARTS[name].items():
                 np_.set_shader_input(k, v)
             out[name] = dict(PARTS[name])
+            if name in MOUTH_PARTS:
+                hemi = preset.get("hemi", (1.0, 1.0)) if isinstance(preset, dict) else (1.0, 1.0)
+                mh = (hemi[0] * MOUTH_AMBIENT, hemi[1] * MOUTH_AMBIENT)
+                np_.set_shader_input("u_hemi", mh)
+                out[name]["u_hemi"] = mh
         elif name in CARD_PARTS:
             cutoff, strand = CARD_PARTS[name]
             np_.set_shader_input("u_alpha_cutoff", cutoff)

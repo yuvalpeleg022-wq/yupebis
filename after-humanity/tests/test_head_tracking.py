@@ -268,6 +268,24 @@ def test_hair_cards_brows_lashes(folder):
 
 
 @pytest.mark.parametrize("folder", CHARS)
+def test_every_part_has_tangents(folder):
+    """simplepbr builds its shading normal from the tangent frame: a part without tangents gets a NaN normal
+    and no direct light (the Category 1.1 teeth, gums and tongue rendered as flat grey plates)."""
+    a = load_actor(folder)
+    try:
+        missing = []
+        for g in a.find_all_matches("**/+GeomNode"):
+            for k in range(g.node().get_num_geoms()):
+                fmt = g.node().get_geom(k).get_vertex_data().get_format()
+                names = [fmt.get_column(i).get_name().get_name() for i in range(fmt.get_num_columns())]
+                if "tangent" not in names:
+                    missing.append(g.get_name())
+        assert not missing, missing
+    finally:
+        a.cleanup()
+
+
+@pytest.mark.parametrize("folder", CHARS)
 def test_skin_has_normal_and_roughness_maps(folder):
     from panda3d.core import TextureStage
     a = load_actor(folder)

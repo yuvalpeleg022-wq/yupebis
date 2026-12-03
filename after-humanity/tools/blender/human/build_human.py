@@ -1362,7 +1362,8 @@ def stage_assemble(name, cfg):
     gums_u = PT.gum_strip("gums_upper", True, front_u - 0.0006, front_u - 0.044 * sc_, half_w, edge_u + 0.0088 * sc_, sc_)
     gums_l = PT.gum_strip("gums_lower", False, front_u - 0.0028, front_u - 0.0028 - 0.042 * sc_, half_w - 0.0025,
                           edge_l - 0.0078 * sc_, sc_)
-    enamel = PT.pbr_material("teeth", color=(0.92, 0.88, 0.78) if name == "daniel" else (0.84, 0.80, 0.68),
+    # linear albedo of real enamel is ivory, well below white; Okafor's (sick, nights on the ward) duller
+    enamel = PT.pbr_material("teeth", color=(0.74, 0.69, 0.58) if name == "daniel" else (0.64, 0.58, 0.46),
                              rough=0.3, spec=0.6)
     gum_m = PT.pbr_material("gums", color=(0.55, 0.22, 0.23), rough=0.38, spec=0.6)
     for ob in (teeth_u, teeth_l):
@@ -1486,7 +1487,8 @@ def stage_assemble(name, cfg):
         extra_parts += [cards, lod, brows, lash_ob]
         bpy.data.objects.remove(ctx.scan, do_unlink=True)
         # cavity occlusion as vertex colour (teeth/gums/tongue by depth, body by ray-traced hemisphere)
-        D3.mouth_ao([(teeth_u, 1.0), (teeth_l, 1.0), (gums_u, 0.9), (gums_l, 0.9), (tongue, 0.75)], front_u)
+        D3.mouth_ao([(teeth_u, 1.0), (teeth_l, 1.0), (gums_u, 0.9), (gums_l, 0.9), (tongue, 0.75)], front_u,
+                    teeth={teeth_u: edge_u, teeth_l: edge_l})
         t0 = time.time()
         lin_v = D3.lining_vertices(M, G[:13380], [eye_info[s][0] for s in eye_info])
         ao_mean, ao_min = D3.body_ao(body, eyes + [teeth_u, teeth_l, tongue], mouth_verts=M.mouth_verts,
@@ -1584,6 +1586,9 @@ def stage_assemble(name, cfg):
     # mouth bag and hair shell (they light black)
     for mat in bpy.data.materials:
         mat.use_backface_culling = not mat.get("d03_two_sided", False)
+    # tangents for every exported mesh (parts without UVs get a box projection; see D3.ensure_box_uvs)
+    import d03 as d03_parts
+    report["box_uv_parts"] = d03_parts.ensure_box_uvs([o for o in bpy.data.objects if o.type == "MESH"])
     out_dir = ROOT / "content" / "characters" / cfg["folder"]
     out_dir.mkdir(parents=True, exist_ok=True)
     report["ik_controls"] = add_ik_controls(rig)

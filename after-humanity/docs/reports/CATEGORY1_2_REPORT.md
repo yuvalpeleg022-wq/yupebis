@@ -75,13 +75,13 @@ cached locally in `content/_cache/3dai/d03/` and git-ignored, like every raw dow
 
 | Requirement | Result |
 |---|---|
-| Normal map | Head: the scan's baked normals on the face only (landmark-distance weight, gain 0.75), plus procedural pores (UDN blend). Body: knuckle creases, nail plates and fine pores on skin; weave, folds and hems on cloth. |
-| Roughness map | Head ORM green channel: base 0.63, T-zone −0.10, lips −0.16, stubble +0.08. Body skin 0.62, cloth 0.85, nails 0.3. |
+| Normal map | Head: the scan's baked normals on the face only (landmark-distance weight, gain 0.75), plus procedural pores (UDN blend). On the nasal sidewalls the scan normals are blurred harder (7 px), weighted down and tilt-clamped, and pores are reduced there: the raw scan detail produced a streaky pale smear down the side of the nose under the key light. Body: knuckle creases, nail plates and fine pores on skin; weave, folds and hems on cloth. |
+| Roughness map | Head ORM green channel: base 0.63, T-zone −0.10 (less on the nasal sidewalls), lips −0.16, stubble +0.08. Body skin 0.62, cloth 0.85, nails 0.3. |
 | Pores | Two-scale procedural pores, stronger on the nose (0.45) and cheeks (0.5), weaker elsewhere |
 | Wrinkles | Forehead lines, crow's feet and perioral lines, scaled by `skin_age` per character |
 | Colour variation | Comes from the 8K scan albedo (redness around the nose and eyes, undertone, stubble shadow on Daniel). The nose tone is pulled toward the face mean on Okafor (`nose_desat`). Body skin is re-toned to the new face across the neck seam. |
 | Scars | Daniel's healing surgical scar near the left temple (part of his character design) is in the 8K head scan and is **kept**. It survives the forehead clean-up and is visible in the final 4K albedo and the close-ups. Okafor's marks (blood, tear stains, veins) are only what her scan textures contain. **No procedural scars or scar normals were added.** |
-| SSS approximation | `u_sss`: per-channel wrapped N·L (red scatters furthest past the terminator) plus a normal blended toward the smooth vertex normal for diffuse only, so pores read in the specular. It is masked per texel by the ORM red channel (skin 1, scalp 0.3, cloth 0). This is an approximation, not a diffusion profile. |
+| SSS approximation | `u_sss`: per-channel wrapped N·L (wrap 0.30 / 0.15 / 0.09 for R / G / B, so red scatters furthest past the terminator) plus a normal blended toward the smooth vertex normal for diffuse only, so pores read in the specular. It is masked per texel by the ORM red channel (skin 1, scalp 0.3, cloth 0). The wrap was first 0.55 / 0.26 / 0.16; in the showcase stills that left a saturated red band along Okafor's shadow edge, so it was reduced. This is an approximation, not a diffusion profile. |
 | Fingernails | Nail plates on the dorsal distal phalanges: albedo tint, raised normal, roughness 0.3 (1 743 / 1 796 texels) |
 | Identity | Daniel stays exhausted and vulnerable (stubble, dark circles, temple scar, pale). Okafor stays a real, sick human: grey-pale skin, red-rimmed bloodshot eyes, blood on the scrubs. Neither is a monster before the turn. |
 
@@ -95,8 +95,8 @@ cached locally in `content/_cache/3dai/d03/` and git-ignored, like every raw dow
 | Scalp transition | A scalp cap under the cards uses the head and body skin textures per face (it copies the body UVs and materials), so partings and the nape show skin and scalp tone, not a flat colour. Root AO (vertex colour) darkens the cards near the scalp and also dims their highlights. |
 | Shading | Kajiya-Kay with two shifted lobes (white primary, tinted secondary), per-strand jitter, plus a 35 % GGX share. Two passes: an opaque core (alpha ≥ 0.38, depth write) and a soft edge pass (alpha 0.05–0.38, blended, no depth write), so silhouettes are soft rather than hard cut-out blades. |
 | LOD | `hair_cards_lod`, about 30 % of the cards (3 510 / 3 784 tris), swapped in beyond 6 m (`set_hair_lod`) |
-| Eyebrows | Individual cards following the scan brow landmarks: Daniel 260, Okafor 180 |
-| Eyelashes | Four ribbons per character (upper and lower per eye) on the lid-margin vertices, skinned to the lid bones, so they blink with the lids. The Category 1.1 lashes had been removed as black bars; these are tapered alpha strands. |
+| Eyebrows | Individual cards following the scan brow landmarks: Daniel 260, Okafor 180. Their strand highlight is much weaker than the scalp hair's (`CARD_SPEC`), because at grazing close-up angles the full highlight turned them into grey sticks. |
+| Eyelashes | Four ribbons per character (upper and lower per eye) on the lid-margin vertices, skinned to the lid bones, so they blink with the lids. The Category 1.1 lashes had been removed as black bars; these are tapered alpha strands (drawn segment by segment, thick at the root, thin at the tip). Roots sit 1.0 mm out and 0.4 mm forward of the lid margin and the upper rows curl up steeply, so they no longer hang in front of the iris. Matte (specular 0.12). Lower lashes are 45 % of the upper length. |
 
 ## 5. Eyes
 | Requirement | Result |
@@ -104,15 +104,16 @@ cached locally in `content/_cache/3dai/d03/` and git-ignored, like every raw dow
 | Iris detail | 1024² albedo + normal: warm collarette, six scales of radial fibres, 26 crypts, contraction furrows, limbal ring |
 | Corneal reflection | Cornea bulge from Category 1.1, roughness 0.05, specular 0.9. The key light shows as a catch-light. |
 | Moisture / tear line | A tear-line strip along the lower lid margin (glossy, no specular occlusion). Wet eyes at roughness 0.05. |
-| Sclera variation | Warm canthi, limbal flush, 40 fine and coarse veins (Okafor: more, bloodshot), micro-bumps. Sclera tints are darker than in Category 1.1 (Daniel 0.80/0.76/0.72, Okafor 0.76/0.69/0.66), so the eyes no longer glow white. |
-| Eye occlusion | Upper-lid shadow baked over the top of the sclera (−38 %) and iris (−30 %) |
+| Sclera variation | Warm canthi, limbal flush, 40 fine and coarse veins (Okafor: more, bloodshot), micro-bumps, warm (not grey) edge darkening. Sclera tints are darker than in Category 1.1 (Daniel 0.77/0.72/0.67, Okafor 0.74/0.66/0.62), so the eyes no longer glow white. |
+| Eye roughness | Per-texel ORM map: cornea and iris 0.035, sclera up to 0.16 (plus vein variation), so the sclera is no longer as glossy as glass |
+| Eye occlusion | Upper-lid shadow baked over the top of the sclera (−38 %) and iris (−30 %). The lid linings (the pink inner lid skin) keep at least 72 % of their light in the vertex AO, so they do not turn into black wedges. |
 
 ## 6. Mouth
 | Requirement | Result |
 |---|---|
-| Tooth anatomy | 16 + 16 individual crowns on a dental arch (Category 1.1), now with SSS 0.25 |
+| Tooth anatomy | 16 + 16 individual crowns on a dental arch (Category 1.1), now with SSS 0.25. **Bug fixed:** the arch mapping mirrored the crown boxes on one side, so 6 of the 16 crowns in each row were inside out (normals pointing inward). They could not receive direct light and showed as a flat grey plate whenever the mouth opened. This was already the case in Category 1.1. Face normals are now recalculated outward for every crown (`parts.teeth_row`). |
 | Gums, tongue | SSS 0.6 (pink, translucent look) |
-| Mouth lighting | Ray-cast cavity AO (`mouth_ao`) in vertex colours, which now also occludes **specular** (`u_spec_occl`). The mouth interior no longer reads grey-blue under the fill light. |
+| Mouth lighting | Depth-based cavity AO (`mouth_ao`) in vertex colours, which now also occludes **specular** (`u_spec_occl`). The sky / ground ambient on the teeth, gums and tongue is scaled to 45 % (`MOUTH_AMBIENT`), standing in for the cavity's occlusion of the ambient light. Diagnosis: with the key, rim or fill switched off one at a time, the grey teeth did not change at all, so the grey was ambient light on inside-out crowns. |
 
 ## 7. Runtime head / neck tracking
 `game/characters/head.py`:
@@ -233,3 +234,16 @@ Deliverables: «TBD»
 10. **Performance**: no GPU was available, so **60 FPS at 1080p is not claimed** (section 13).
 11. **Daniel's face** is not seen during gameplay (first person). It is shown in the showcase.
 12. **Lip sync** is unchanged from Category 1.1 (espeak phonemes on the voiced spans, no forced aligner).
+13. **Eye corners and lids.** A thin dark gap or crescent can show between the lid and the eyeball at the
+    outer corner. It is clearest on Okafor's left eye when she looks sideways while pleading (44.6 s). This
+    is MakeHuman lid geometry; the eyeball is not occluded there by a corrective shape.
+14. **Extreme eye close-up (shot 3).** At that magnification the upper lashes of the downcast eye read as
+    a dense dark fringe, and the lid lining can show as a flap. At normal close-up distance both read
+    correctly.
+15. **Nose.** A mild specular sheen remains on the nasal sidewall (it is also there in Category 1.1).
+16. **Okafor's hairline.** A stray strand crosses her forehead in some angles.
+17. **Teeth** are box crowns with one smoothing subdivision. In wide-open mouth shots (aggression) they
+    read as teeth now, but they are simple shapes: no translucent incisal edges and no individual wear.
+18. **Repository size.** The two character `.blend` files are about 70 MB each, under GitHub's 100 MB limit
+    but above its 50 MB warning. Git LFS was not set up, because that changes the repository setup and
+    was not authorized.

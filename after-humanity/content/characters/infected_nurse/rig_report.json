@@ -32,7 +32,7 @@
    "mid": 394,
    "wisp": 265,
    "triangles": 16522,
-   "seconds": 4.2
+   "seconds": 3.9
   },
   "hair_cards_lod": {
    "dense": 193,
@@ -81,7 +81,7 @@
  "body_ao": {
   "mean": 0.902,
   "min": 0.12,
-  "seconds": 5.1
+  "seconds": 5.0
  },
  "bones": 114,
  "deform_bones": 90,
@@ -168,6 +168,14 @@
    "duration": 4.0
   }
  },
+ "box_uv_parts": [
+  "gums_lower",
+  "gums_upper",
+  "tearline",
+  "teeth_lower",
+  "teeth_upper",
+  "tongue"
+ ],
  "ik_controls": [
   "ik_leg_l",
   "pole_leg_l",
