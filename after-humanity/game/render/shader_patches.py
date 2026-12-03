@@ -87,7 +87,7 @@ NEW_N = """    vec3 v = normalize(-v_view_position);
     float sss_k = u_sss * metal_rough.r;          // red channel of the roughness map = skin mask
     vec3 n_geo = normalize(v_view_tbn[2]);
     vec3 n_diff = normalize(mix(n, n_geo, 0.65 * sss_k));
-    vec3 sss_wrap = vec3(0.55, 0.26, 0.16) * sss_k;
+    vec3 sss_wrap = vec3(0.30, 0.15, 0.09) * sss_k;   // subtle warm terminator (stronger red reads as a red glow)
 """
 
 OLD_ACC = "        color.rgb += func_params.n_dot_l * lightcol * (diffuse_contrib + spec_contrib) * shadow;"
