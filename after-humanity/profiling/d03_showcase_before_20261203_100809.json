@@ -1,0 +1,9967 @@
+{
+ "label": "session",
+ "summary": {
+  "frames": 2670,
+  "avg_ms": 550.76,
+  "avg_fps": 1.8,
+  "p50_ms": 545.9,
+  "p95_ms": 704.39,
+  "p99_ms": 789.6,
+  "max_ms": 3293.09,
+  "fps_1pct_low": 1.3,
+  "rss_mb_now": 1625.8,
+  "rss_mb_peak": 1663.0
+ },
+ "per_second": [
+  {
+   "t": 17.04,
+   "tag": "showcase",
+   "fps": 0.1,
+   "avg_ms": 3442.32,
+   "max_ms": 3442.32,
+   "rss_mb": 1528.9
+  },
+  {
+   "t": 18.75,
+   "tag": "showcase",
+   "fps": 0.6,
+   "avg_ms": 1713.59,
+   "max_ms": 1713.59,
+   "rss_mb": 1545.9
+  },
+  {
+   "t": 19.9,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 572.98,
+   "max_ms": 587.97,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 21.02,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 558.71,
+   "max_ms": 580.34,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 22.38,
+   "tag": "showcase",
+   "fps": 1.5,
+   "avg_ms": 681.07,
+   "max_ms": 761.7,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 23.53,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 575.69,
+   "max_ms": 578.67,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 24.69,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 578.61,
+   "max_ms": 587.59,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 25.82,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 568.95,
+   "max_ms": 581.11,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 27.02,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 597.9,
+   "max_ms": 616.38,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 28.14,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 562.26,
+   "max_ms": 571.17,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 29.31,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 580.36,
+   "max_ms": 582.68,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 30.49,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 592.49,
+   "max_ms": 596.43,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 31.67,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 589.87,
+   "max_ms": 590.79,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 32.81,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 567.6,
+   "max_ms": 567.84,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 33.98,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 584.98,
+   "max_ms": 606.44,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 35.19,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 606.19,
+   "max_ms": 612.13,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 36.34,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 578.71,
+   "max_ms": 593.63,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 37.54,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 597.14,
+   "max_ms": 615.81,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 38.71,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 585.79,
+   "max_ms": 604.49,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 39.9,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 596.3,
+   "max_ms": 607.72,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 41.06,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 576.13,
+   "max_ms": 579.56,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 42.24,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 590.78,
+   "max_ms": 617.15,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 43.3,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 531.23,
+   "max_ms": 531.67,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 44.42,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 559.4,
+   "max_ms": 571.88,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 45.57,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 574.61,
+   "max_ms": 593.96,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 46.69,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 563.6,
+   "max_ms": 569.03,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 47.87,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 587.8,
+   "max_ms": 630.03,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 49.02,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 572.78,
+   "max_ms": 602.69,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 50.12,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 551.77,
+   "max_ms": 563.48,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 51.21,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 544.44,
+   "max_ms": 551.85,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 52.32,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 558.25,
+   "max_ms": 570.91,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 53.48,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 577.96,
+   "max_ms": 614.03,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 54.65,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 586.19,
+   "max_ms": 607.41,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 55.78,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 561.29,
+   "max_ms": 591.86,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 56.95,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 586.29,
+   "max_ms": 589.89,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 58.21,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 633.3,
+   "max_ms": 679.64,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 59.39,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 588.37,
+   "max_ms": 595.94,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 60.54,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 575.17,
+   "max_ms": 582.11,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 61.85,
+   "tag": "showcase",
+   "fps": 1.5,
+   "avg_ms": 652.38,
+   "max_ms": 664.73,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 63.1,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 625.98,
+   "max_ms": 651.18,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 64.32,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 612.98,
+   "max_ms": 624.64,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 65.49,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 582.71,
+   "max_ms": 588.49,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 66.63,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 570.15,
+   "max_ms": 575.51,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 67.85,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 610.01,
+   "max_ms": 627.69,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 69.03,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 589.0,
+   "max_ms": 598.2,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 70.16,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 565.83,
+   "max_ms": 574.05,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 71.29,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 565.05,
+   "max_ms": 586.69,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 72.52,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 616.89,
+   "max_ms": 629.63,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 73.69,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 585.26,
+   "max_ms": 588.59,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 74.83,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 565.83,
+   "max_ms": 567.65,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 75.91,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 542.93,
+   "max_ms": 548.52,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 77.05,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 569.92,
+   "max_ms": 599.77,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 78.18,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 566.49,
+   "max_ms": 585.64,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 79.38,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 599.07,
+   "max_ms": 620.75,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 80.59,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 604.59,
+   "max_ms": 612.67,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 81.73,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 567.54,
+   "max_ms": 571.85,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 82.88,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 577.98,
+   "max_ms": 606.25,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 84.04,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 576.57,
+   "max_ms": 586.42,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 85.16,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 560.9,
+   "max_ms": 572.08,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 86.28,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 562.29,
+   "max_ms": 567.66,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 87.4,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 556.24,
+   "max_ms": 557.55,
+   "rss_mb": 1551.9
+  },
+  {
+   "t": 90.27,
+   "tag": "showcase",
+   "fps": 0.3,
+   "avg_ms": 2870.99,
+   "max_ms": 2870.99,
+   "rss_mb": 1552.0
+  },
+  {
+   "t": 91.42,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 577.06,
+   "max_ms": 583.92,
+   "rss_mb": 1552.0
+  },
+  {
+   "t": 92.55,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 563.8,
+   "max_ms": 565.16,
+   "rss_mb": 1552.0
+  },
+  {
+   "t": 93.79,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 618.58,
+   "max_ms": 638.51,
+   "rss_mb": 1552.0
+  },
+  {
+   "t": 94.95,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 581.34,
+   "max_ms": 584.99,
+   "rss_mb": 1552.0
+  },
+  {
+   "t": 96.22,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 635.24,
+   "max_ms": 658.77,
+   "rss_mb": 1552.0
+  },
+  {
+   "t": 97.41,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 593.55,
+   "max_ms": 611.8,
+   "rss_mb": 1552.0
+  },
+  {
+   "t": 98.63,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 609.89,
+   "max_ms": 635.08,
+   "rss_mb": 1552.0
+  },
+  {
+   "t": 99.75,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 561.05,
+   "max_ms": 561.84,
+   "rss_mb": 1552.0
+  },
+  {
+   "t": 100.96,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 606.43,
+   "max_ms": 607.76,
+   "rss_mb": 1552.0
+  },
+  {
+   "t": 102.24,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 640.1,
+   "max_ms": 676.55,
+   "rss_mb": 1552.0
+  },
+  {
+   "t": 103.41,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 586.67,
+   "max_ms": 601.77,
+   "rss_mb": 1552.0
+  },
+  {
+   "t": 104.56,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 571.05,
+   "max_ms": 581.12,
+   "rss_mb": 1552.0
+  },
+  {
+   "t": 105.72,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 581.66,
+   "max_ms": 593.35,
+   "rss_mb": 1552.0
+  },
+  {
+   "t": 106.85,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 567.42,
+   "max_ms": 569.47,
+   "rss_mb": 1552.0
+  },
+  {
+   "t": 108.05,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 598.79,
+   "max_ms": 600.39,
+   "rss_mb": 1552.0
+  },
+  {
+   "t": 109.22,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 585.5,
+   "max_ms": 593.87,
+   "rss_mb": 1552.0
+  },
+  {
+   "t": 110.46,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 619.21,
+   "max_ms": 670.06,
+   "rss_mb": 1552.0
+  },
+  {
+   "t": 111.62,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 580.65,
+   "max_ms": 590.33,
+   "rss_mb": 1552.0
+  },
+  {
+   "t": 112.78,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 579.46,
+   "max_ms": 586.02,
+   "rss_mb": 1552.0
+  },
+  {
+   "t": 113.95,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 585.31,
+   "max_ms": 609.41,
+   "rss_mb": 1552.0
+  },
+  {
+   "t": 115.19,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 618.6,
+   "max_ms": 674.64,
+   "rss_mb": 1552.0
+  },
+  {
+   "t": 116.32,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 564.74,
+   "max_ms": 584.36,
+   "rss_mb": 1552.0
+  },
+  {
+   "t": 117.5,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 592.53,
+   "max_ms": 635.82,
+   "rss_mb": 1552.0
+  },
+  {
+   "t": 118.56,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 530.72,
+   "max_ms": 542.22,
+   "rss_mb": 1552.0
+  },
+  {
+   "t": 119.78,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 608.16,
+   "max_ms": 621.58,
+   "rss_mb": 1552.0
+  },
+  {
+   "t": 120.92,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 569.48,
+   "max_ms": 574.64,
+   "rss_mb": 1552.0
+  },
+  {
+   "t": 122.05,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 563.98,
+   "max_ms": 572.8,
+   "rss_mb": 1552.0
+  },
+  {
+   "t": 123.17,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 559.0,
+   "max_ms": 563.77,
+   "rss_mb": 1552.0
+  },
+  {
+   "t": 124.43,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 629.59,
+   "max_ms": 637.38,
+   "rss_mb": 1552.0
+  },
+  {
+   "t": 125.65,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 614.54,
+   "max_ms": 634.63,
+   "rss_mb": 1552.0
+  },
+  {
+   "t": 126.89,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 615.45,
+   "max_ms": 658.15,
+   "rss_mb": 1552.0
+  },
+  {
+   "t": 128.14,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 626.73,
+   "max_ms": 628.2,
+   "rss_mb": 1557.9
+  },
+  {
+   "t": 129.33,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 594.12,
+   "max_ms": 609.84,
+   "rss_mb": 1558.1
+  },
+  {
+   "t": 130.43,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 553.58,
+   "max_ms": 559.48,
+   "rss_mb": 1558.1
+  },
+  {
+   "t": 131.59,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 576.09,
+   "max_ms": 580.86,
+   "rss_mb": 1558.6
+  },
+  {
+   "t": 132.7,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 558.73,
+   "max_ms": 562.16,
+   "rss_mb": 1559.4
+  },
+  {
+   "t": 133.88,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 589.08,
+   "max_ms": 611.22,
+   "rss_mb": 1561.3
+  },
+  {
+   "t": 135.09,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 605.79,
+   "max_ms": 637.02,
+   "rss_mb": 1562.6
+  },
+  {
+   "t": 136.29,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 597.99,
+   "max_ms": 600.8,
+   "rss_mb": 1563.9
+  },
+  {
+   "t": 137.52,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 617.66,
+   "max_ms": 653.82,
+   "rss_mb": 1564.0
+  },
+  {
+   "t": 138.71,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 594.18,
+   "max_ms": 639.39,
+   "rss_mb": 1564.0
+  },
+  {
+   "t": 139.77,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 528.77,
+   "max_ms": 531.84,
+   "rss_mb": 1564.0
+  },
+  {
+   "t": 140.91,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 569.76,
+   "max_ms": 577.72,
+   "rss_mb": 1564.2
+  },
+  {
+   "t": 142.06,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 573.06,
+   "max_ms": 601.84,
+   "rss_mb": 1564.2
+  },
+  {
+   "t": 143.23,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 586.82,
+   "max_ms": 603.23,
+   "rss_mb": 1564.7
+  },
+  {
+   "t": 144.63,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 700.5,
+   "max_ms": 709.89,
+   "rss_mb": 1564.7
+  },
+  {
+   "t": 145.84,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 602.35,
+   "max_ms": 644.87,
+   "rss_mb": 1564.7
+  },
+  {
+   "t": 146.93,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 547.12,
+   "max_ms": 562.88,
+   "rss_mb": 1564.7
+  },
+  {
+   "t": 148.11,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 589.77,
+   "max_ms": 601.44,
+   "rss_mb": 1564.7
+  },
+  {
+   "t": 149.25,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 568.96,
+   "max_ms": 573.28,
+   "rss_mb": 1564.7
+  },
+  {
+   "t": 150.32,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 538.37,
+   "max_ms": 542.83,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 151.38,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 529.46,
+   "max_ms": 544.6,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 152.51,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 563.34,
+   "max_ms": 580.15,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 153.76,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 623.39,
+   "max_ms": 656.95,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 154.88,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 563.94,
+   "max_ms": 571.93,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 156.0,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 559.58,
+   "max_ms": 570.08,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 157.15,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 572.01,
+   "max_ms": 585.25,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 158.28,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 567.03,
+   "max_ms": 584.64,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 159.42,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 571.11,
+   "max_ms": 591.83,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 160.5,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 537.32,
+   "max_ms": 551.14,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 161.56,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 529.95,
+   "max_ms": 537.14,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 162.65,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 545.4,
+   "max_ms": 555.42,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 163.74,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 545.56,
+   "max_ms": 551.52,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 164.84,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 551.96,
+   "max_ms": 561.57,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 165.96,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 559.98,
+   "max_ms": 586.19,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 167.07,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 554.75,
+   "max_ms": 564.12,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 168.14,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 531.03,
+   "max_ms": 542.81,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 169.24,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 549.75,
+   "max_ms": 551.48,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 170.37,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 566.36,
+   "max_ms": 589.72,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 171.49,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 562.18,
+   "max_ms": 576.75,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 172.55,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 528.58,
+   "max_ms": 531.98,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 173.67,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 558.87,
+   "max_ms": 574.13,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 174.84,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 587.1,
+   "max_ms": 628.95,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 175.97,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 562.33,
+   "max_ms": 575.89,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 177.05,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 540.79,
+   "max_ms": 545.02,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 178.17,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 560.97,
+   "max_ms": 566.49,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 179.33,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 582.66,
+   "max_ms": 614.4,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 180.41,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 535.42,
+   "max_ms": 544.25,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 181.5,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 547.27,
+   "max_ms": 548.95,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 182.63,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 565.55,
+   "max_ms": 573.33,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 183.73,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 548.56,
+   "max_ms": 551.36,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 184.85,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 560.69,
+   "max_ms": 568.67,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 185.96,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 556.22,
+   "max_ms": 566.36,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 187.05,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 543.4,
+   "max_ms": 549.76,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 188.17,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 561.02,
+   "max_ms": 582.02,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 189.41,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 620.17,
+   "max_ms": 658.78,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 190.57,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 579.68,
+   "max_ms": 615.92,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 191.72,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 573.82,
+   "max_ms": 606.02,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 192.79,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 533.82,
+   "max_ms": 545.26,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 193.89,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 554.19,
+   "max_ms": 558.46,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 194.97,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 538.97,
+   "max_ms": 550.24,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 196.15,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 587.12,
+   "max_ms": 591.06,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 197.27,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 563.12,
+   "max_ms": 591.23,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 198.4,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 565.12,
+   "max_ms": 565.45,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 199.45,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 522.36,
+   "max_ms": 522.99,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 200.51,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 530.88,
+   "max_ms": 538.96,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 201.7,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 594.19,
+   "max_ms": 620.58,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 202.84,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 569.74,
+   "max_ms": 571.37,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 204.01,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 587.32,
+   "max_ms": 615.49,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 205.27,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 626.77,
+   "max_ms": 678.83,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 206.39,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 561.45,
+   "max_ms": 567.24,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 207.64,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 626.79,
+   "max_ms": 650.36,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 208.74,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 547.99,
+   "max_ms": 556.12,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 209.87,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 567.73,
+   "max_ms": 570.18,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 211.0,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 562.14,
+   "max_ms": 589.91,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 212.08,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 542.38,
+   "max_ms": 550.29,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 213.27,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 593.86,
+   "max_ms": 658.42,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 214.45,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 588.81,
+   "max_ms": 606.5,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 215.6,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 576.66,
+   "max_ms": 591.21,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 216.77,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 583.52,
+   "max_ms": 595.67,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 217.9,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 565.57,
+   "max_ms": 569.47,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 219.15,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 625.72,
+   "max_ms": 635.77,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 220.22,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 534.18,
+   "max_ms": 539.98,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 223.58,
+   "tag": "showcase",
+   "fps": 0.6,
+   "avg_ms": 1681.6,
+   "max_ms": 2783.94,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 224.68,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 549.88,
+   "max_ms": 562.36,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 225.73,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 524.99,
+   "max_ms": 533.21,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 226.76,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 515.88,
+   "max_ms": 517.21,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 227.91,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 573.06,
+   "max_ms": 606.51,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 229.0,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 545.85,
+   "max_ms": 562.4,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 230.06,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 529.41,
+   "max_ms": 560.64,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 231.07,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 506.32,
+   "max_ms": 506.49,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 232.2,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 565.31,
+   "max_ms": 592.24,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 233.24,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 518.35,
+   "max_ms": 531.51,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 234.32,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 537.89,
+   "max_ms": 556.62,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 235.34,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 512.36,
+   "max_ms": 524.54,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 236.43,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 544.93,
+   "max_ms": 558.38,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 237.64,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 604.21,
+   "max_ms": 680.4,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 238.72,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 541.31,
+   "max_ms": 560.19,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 239.83,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 554.21,
+   "max_ms": 565.06,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 240.95,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 560.54,
+   "max_ms": 573.44,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 242.07,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 560.97,
+   "max_ms": 566.9,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 243.2,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 564.72,
+   "max_ms": 572.19,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 244.38,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 587.6,
+   "max_ms": 654.6,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 245.49,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 556.05,
+   "max_ms": 584.0,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 246.56,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 533.54,
+   "max_ms": 535.13,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 247.7,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 572.2,
+   "max_ms": 579.75,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 248.83,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 563.73,
+   "max_ms": 594.02,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 249.85,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 510.9,
+   "max_ms": 521.58,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 250.88,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 515.66,
+   "max_ms": 517.47,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 252.0,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 561.24,
+   "max_ms": 563.43,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 253.09,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 542.24,
+   "max_ms": 551.91,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 254.18,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 546.08,
+   "max_ms": 553.98,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 255.26,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 540.08,
+   "max_ms": 544.72,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 256.57,
+   "tag": "showcase",
+   "fps": 1.5,
+   "avg_ms": 654.2,
+   "max_ms": 704.08,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 257.66,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 546.52,
+   "max_ms": 563.65,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 258.78,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 556.68,
+   "max_ms": 569.47,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 259.92,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 569.91,
+   "max_ms": 622.03,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 260.97,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 527.12,
+   "max_ms": 534.37,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 262.08,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 552.96,
+   "max_ms": 557.05,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 263.11,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 517.82,
+   "max_ms": 527.27,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 264.14,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 514.97,
+   "max_ms": 516.12,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 265.2,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 529.26,
+   "max_ms": 536.19,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 266.27,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 534.28,
+   "max_ms": 541.72,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 267.35,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 542.12,
+   "max_ms": 558.23,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 268.44,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 543.83,
+   "max_ms": 546.36,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 269.51,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 536.75,
+   "max_ms": 542.99,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 270.6,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 541.56,
+   "max_ms": 544.08,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 271.7,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 550.98,
+   "max_ms": 568.63,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 272.7,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 501.83,
+   "max_ms": 508.94,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 273.85,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 572.39,
+   "max_ms": 612.91,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 274.95,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 551.75,
+   "max_ms": 555.42,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 276.0,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 524.34,
+   "max_ms": 535.57,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 277.03,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 516.03,
+   "max_ms": 516.26,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 278.18,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 576.25,
+   "max_ms": 596.03,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 279.3,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 555.36,
+   "max_ms": 566.96,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 280.5,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 602.91,
+   "max_ms": 651.04,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 281.61,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 553.94,
+   "max_ms": 557.22,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 282.74,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 566.76,
+   "max_ms": 597.55,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 283.84,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 547.93,
+   "max_ms": 548.85,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 284.96,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 560.85,
+   "max_ms": 578.32,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 286.03,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 535.58,
+   "max_ms": 539.91,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 287.13,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 548.46,
+   "max_ms": 587.87,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 288.15,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 508.53,
+   "max_ms": 514.97,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 289.24,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 545.6,
+   "max_ms": 556.23,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 290.31,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 536.25,
+   "max_ms": 542.09,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 291.41,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 549.82,
+   "max_ms": 562.72,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 292.6,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 597.29,
+   "max_ms": 631.96,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 293.69,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 544.34,
+   "max_ms": 562.11,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 294.78,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 545.34,
+   "max_ms": 560.84,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 295.92,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 570.74,
+   "max_ms": 575.93,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 297.02,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 547.61,
+   "max_ms": 550.99,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 298.18,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 578.46,
+   "max_ms": 617.7,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 299.23,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 528.53,
+   "max_ms": 529.14,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 300.43,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 599.72,
+   "max_ms": 609.61,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 301.56,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 561.94,
+   "max_ms": 606.65,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 302.63,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 536.24,
+   "max_ms": 537.84,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 303.7,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 533.83,
+   "max_ms": 557.5,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 304.82,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 561.04,
+   "max_ms": 579.17,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 305.9,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 542.05,
+   "max_ms": 549.65,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 306.98,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 537.62,
+   "max_ms": 550.33,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 308.01,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 516.87,
+   "max_ms": 520.83,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 309.12,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 555.35,
+   "max_ms": 569.62,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 310.18,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 526.6,
+   "max_ms": 535.58,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 311.28,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 553.97,
+   "max_ms": 564.03,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 312.46,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 588.62,
+   "max_ms": 598.66,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 313.58,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 557.45,
+   "max_ms": 565.16,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 314.71,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 567.45,
+   "max_ms": 570.08,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 315.84,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 564.97,
+   "max_ms": 584.23,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 316.9,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 529.33,
+   "max_ms": 532.16,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 318.01,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 553.77,
+   "max_ms": 555.06,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 319.05,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 520.39,
+   "max_ms": 521.7,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 320.1,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 527.31,
+   "max_ms": 544.8,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 321.23,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 564.19,
+   "max_ms": 564.47,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 322.3,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 534.54,
+   "max_ms": 540.71,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 323.41,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 556.54,
+   "max_ms": 578.07,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 324.54,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 563.21,
+   "max_ms": 599.39,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 325.61,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 536.06,
+   "max_ms": 543.76,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 326.77,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 580.33,
+   "max_ms": 606.74,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 327.94,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 583.88,
+   "max_ms": 590.93,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 329.11,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 585.47,
+   "max_ms": 609.54,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 330.31,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 600.59,
+   "max_ms": 628.9,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 331.48,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 583.17,
+   "max_ms": 588.71,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 332.59,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 555.9,
+   "max_ms": 565.4,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 333.72,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 565.69,
+   "max_ms": 596.3,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 334.86,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 567.94,
+   "max_ms": 575.49,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 335.97,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 558.54,
+   "max_ms": 560.83,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 337.1,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 560.65,
+   "max_ms": 580.37,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 338.31,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 606.91,
+   "max_ms": 624.19,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 339.43,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 560.5,
+   "max_ms": 566.47,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 340.56,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 565.83,
+   "max_ms": 570.25,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 341.72,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 579.51,
+   "max_ms": 580.27,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 342.92,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 599.24,
+   "max_ms": 674.57,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 344.0,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 539.39,
+   "max_ms": 542.82,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 345.18,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 590.76,
+   "max_ms": 608.93,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 346.33,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 575.14,
+   "max_ms": 580.21,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 347.47,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 570.32,
+   "max_ms": 582.41,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 348.67,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 598.02,
+   "max_ms": 598.24,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 349.72,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 528.57,
+   "max_ms": 534.96,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 350.81,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 542.05,
+   "max_ms": 557.37,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 351.89,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 542.67,
+   "max_ms": 555.45,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 353.0,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 553.55,
+   "max_ms": 577.29,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 354.31,
+   "tag": "showcase",
+   "fps": 1.5,
+   "avg_ms": 652.74,
+   "max_ms": 666.61,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 355.42,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 559.19,
+   "max_ms": 571.5,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 356.53,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 550.42,
+   "max_ms": 555.78,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 357.57,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 521.67,
+   "max_ms": 525.63,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 358.66,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 544.0,
+   "max_ms": 561.74,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 359.79,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 565.38,
+   "max_ms": 582.59,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 360.87,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 539.27,
+   "max_ms": 545.87,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 361.96,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 549.36,
+   "max_ms": 569.61,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 364.57,
+   "tag": "showcase",
+   "fps": 0.4,
+   "avg_ms": 2608.97,
+   "max_ms": 2608.97,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 365.63,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 526.41,
+   "max_ms": 539.0,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 366.73,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 553.24,
+   "max_ms": 581.21,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 367.79,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 526.72,
+   "max_ms": 535.03,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 368.9,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 556.97,
+   "max_ms": 586.46,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 370.01,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 553.4,
+   "max_ms": 555.36,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 371.11,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 551.42,
+   "max_ms": 572.85,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 372.34,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 612.61,
+   "max_ms": 664.63,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 373.38,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 520.96,
+   "max_ms": 523.21,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 374.41,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 514.56,
+   "max_ms": 522.46,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 375.57,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 582.93,
+   "max_ms": 613.96,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 376.66,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 542.46,
+   "max_ms": 554.13,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 377.74,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 542.24,
+   "max_ms": 544.45,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 378.76,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 508.53,
+   "max_ms": 516.92,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 379.82,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 528.71,
+   "max_ms": 533.83,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 380.87,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 528.32,
+   "max_ms": 529.01,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 381.97,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 546.82,
+   "max_ms": 576.16,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 383.0,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 518.07,
+   "max_ms": 523.26,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 384.17,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 583.17,
+   "max_ms": 646.04,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 385.74,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 523.2,
+   "max_ms": 592.05,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 386.84,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 548.89,
+   "max_ms": 559.29,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 387.87,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 517.3,
+   "max_ms": 520.6,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 388.88,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 506.47,
+   "max_ms": 506.93,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 389.9,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 506.16,
+   "max_ms": 515.25,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 391.01,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 559.42,
+   "max_ms": 581.36,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 392.02,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 501.74,
+   "max_ms": 504.7,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 393.05,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 514.14,
+   "max_ms": 531.83,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 394.1,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 526.95,
+   "max_ms": 532.84,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 395.19,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 543.79,
+   "max_ms": 563.99,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 396.22,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 515.2,
+   "max_ms": 533.93,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 397.25,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 515.84,
+   "max_ms": 560.09,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 398.7,
+   "tag": "showcase",
+   "fps": 2.1,
+   "avg_ms": 483.68,
+   "max_ms": 495.53,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 399.71,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 506.33,
+   "max_ms": 519.42,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 400.76,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 522.81,
+   "max_ms": 537.26,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 401.81,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 524.21,
+   "max_ms": 527.78,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 402.84,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 517.43,
+   "max_ms": 547.11,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 403.85,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 504.47,
+   "max_ms": 511.78,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 405.34,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 497.01,
+   "max_ms": 508.59,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 406.43,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 541.74,
+   "max_ms": 549.37,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 407.55,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 560.83,
+   "max_ms": 578.71,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 408.62,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 536.74,
+   "max_ms": 555.96,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 409.67,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 524.27,
+   "max_ms": 538.25,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 410.7,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 517.09,
+   "max_ms": 529.45,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 411.71,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 504.75,
+   "max_ms": 512.93,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 412.79,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 536.53,
+   "max_ms": 554.03,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 413.89,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 553.26,
+   "max_ms": 567.84,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 415.05,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 576.42,
+   "max_ms": 595.17,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 416.17,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 561.14,
+   "max_ms": 589.44,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 417.27,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 552.61,
+   "max_ms": 555.53,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 418.39,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 560.04,
+   "max_ms": 591.03,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 419.45,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 530.64,
+   "max_ms": 547.54,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 420.51,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 526.98,
+   "max_ms": 537.74,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 421.56,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 527.12,
+   "max_ms": 537.34,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 422.65,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 544.69,
+   "max_ms": 584.41,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 423.78,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 565.87,
+   "max_ms": 567.8,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 424.86,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 537.16,
+   "max_ms": 546.23,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 426.0,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 570.08,
+   "max_ms": 572.57,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 427.15,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 574.9,
+   "max_ms": 595.67,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 428.36,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 608.14,
+   "max_ms": 625.05,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 429.43,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 533.38,
+   "max_ms": 548.61,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 430.49,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 530.2,
+   "max_ms": 533.45,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 431.6,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 556.25,
+   "max_ms": 557.99,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 432.7,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 548.8,
+   "max_ms": 576.29,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 433.78,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 539.38,
+   "max_ms": 554.67,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 434.84,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 529.9,
+   "max_ms": 535.82,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 435.95,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 557.03,
+   "max_ms": 559.1,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 437.1,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 575.0,
+   "max_ms": 582.64,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 438.17,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 533.11,
+   "max_ms": 565.79,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 439.25,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 539.44,
+   "max_ms": 564.62,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 440.29,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 517.78,
+   "max_ms": 528.35,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 441.37,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 541.55,
+   "max_ms": 548.07,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 442.43,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 532.11,
+   "max_ms": 536.93,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 443.49,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 529.87,
+   "max_ms": 554.28,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 444.61,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 559.48,
+   "max_ms": 594.88,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 445.72,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 554.45,
+   "max_ms": 584.47,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 446.81,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 547.09,
+   "max_ms": 574.17,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 447.99,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 589.82,
+   "max_ms": 627.08,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 449.13,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 569.56,
+   "max_ms": 583.29,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 450.19,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 527.77,
+   "max_ms": 535.82,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 451.24,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 526.01,
+   "max_ms": 530.26,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 452.31,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 534.3,
+   "max_ms": 552.46,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 453.35,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 518.64,
+   "max_ms": 543.12,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 454.4,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 525.16,
+   "max_ms": 534.11,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 455.4,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 503.28,
+   "max_ms": 508.45,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 456.49,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 541.28,
+   "max_ms": 551.98,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 457.54,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 525.56,
+   "max_ms": 545.7,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 458.66,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 561.89,
+   "max_ms": 577.3,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 459.73,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 532.35,
+   "max_ms": 538.08,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 460.81,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 540.34,
+   "max_ms": 554.14,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 461.92,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 559.18,
+   "max_ms": 569.5,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 463.41,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 494.11,
+   "max_ms": 497.63,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 464.88,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 490.22,
+   "max_ms": 497.48,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 465.91,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 516.92,
+   "max_ms": 539.09,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 467.02,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 555.11,
+   "max_ms": 570.5,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 468.07,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 522.93,
+   "max_ms": 538.42,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 469.13,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 529.39,
+   "max_ms": 544.0,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 470.15,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 509.57,
+   "max_ms": 514.28,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 471.22,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 535.37,
+   "max_ms": 547.92,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 472.32,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 553.72,
+   "max_ms": 554.51,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 473.39,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 535.2,
+   "max_ms": 559.62,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 474.43,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 516.96,
+   "max_ms": 519.31,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 475.47,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 523.2,
+   "max_ms": 535.61,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 476.62,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 570.87,
+   "max_ms": 577.19,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 479.3,
+   "tag": "showcase",
+   "fps": 0.4,
+   "avg_ms": 2683.52,
+   "max_ms": 2683.52,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 480.37,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 533.7,
+   "max_ms": 547.78,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 481.47,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 551.95,
+   "max_ms": 569.58,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 482.59,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 558.68,
+   "max_ms": 561.44,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 483.61,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 509.64,
+   "max_ms": 521.04,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 484.71,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 552.08,
+   "max_ms": 554.0,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 485.79,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 539.27,
+   "max_ms": 560.25,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 486.85,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 532.16,
+   "max_ms": 533.17,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 487.94,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 542.13,
+   "max_ms": 562.05,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 489.05,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 554.34,
+   "max_ms": 561.88,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 490.17,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 562.99,
+   "max_ms": 580.76,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 491.42,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 624.33,
+   "max_ms": 635.17,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 492.45,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 514.23,
+   "max_ms": 559.11,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 493.59,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 571.5,
+   "max_ms": 612.65,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 494.67,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 538.38,
+   "max_ms": 560.97,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 495.74,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 534.45,
+   "max_ms": 551.47,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 497.22,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 492.49,
+   "max_ms": 509.1,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 498.29,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 537.33,
+   "max_ms": 552.57,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 499.32,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 515.66,
+   "max_ms": 521.58,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 500.36,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 516.29,
+   "max_ms": 529.97,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 501.37,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 507.75,
+   "max_ms": 513.44,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 502.79,
+   "tag": "showcase",
+   "fps": 2.1,
+   "avg_ms": 472.49,
+   "max_ms": 490.06,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 504.24,
+   "tag": "showcase",
+   "fps": 2.1,
+   "avg_ms": 483.46,
+   "max_ms": 517.86,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 505.66,
+   "tag": "showcase",
+   "fps": 2.1,
+   "avg_ms": 472.8,
+   "max_ms": 491.24,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 507.1,
+   "tag": "showcase",
+   "fps": 2.1,
+   "avg_ms": 481.68,
+   "max_ms": 486.62,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 508.5,
+   "tag": "showcase",
+   "fps": 2.1,
+   "avg_ms": 465.35,
+   "max_ms": 488.58,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 509.5,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 502.72,
+   "max_ms": 504.32,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 510.98,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 493.08,
+   "max_ms": 530.74,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 512.41,
+   "tag": "showcase",
+   "fps": 2.1,
+   "avg_ms": 475.52,
+   "max_ms": 495.07,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 513.92,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 503.38,
+   "max_ms": 528.67,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 515.05,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 563.03,
+   "max_ms": 576.43,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 516.13,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 540.52,
+   "max_ms": 565.18,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 517.62,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 496.15,
+   "max_ms": 513.82,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 518.64,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 511.15,
+   "max_ms": 529.73,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 520.12,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 494.25,
+   "max_ms": 522.11,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 521.64,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 506.67,
+   "max_ms": 535.89,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 523.06,
+   "tag": "showcase",
+   "fps": 2.1,
+   "avg_ms": 474.19,
+   "max_ms": 476.53,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 524.48,
+   "tag": "showcase",
+   "fps": 2.1,
+   "avg_ms": 471.88,
+   "max_ms": 481.46,
+   "rss_mb": 1564.8
+  },
+  {
+   "t": 525.59,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 554.51,
+   "max_ms": 596.95,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 526.76,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 587.89,
+   "max_ms": 601.44,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 527.94,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 586.32,
+   "max_ms": 600.64,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 529.05,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 557.96,
+   "max_ms": 573.61,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 530.19,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 569.72,
+   "max_ms": 571.56,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 531.51,
+   "tag": "showcase",
+   "fps": 1.5,
+   "avg_ms": 659.8,
+   "max_ms": 714.55,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 532.92,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 703.98,
+   "max_ms": 737.27,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 534.32,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 702.52,
+   "max_ms": 743.99,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 535.67,
+   "tag": "showcase",
+   "fps": 1.5,
+   "avg_ms": 670.72,
+   "max_ms": 670.83,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 537.08,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 709.28,
+   "max_ms": 710.21,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 538.44,
+   "tag": "showcase",
+   "fps": 1.5,
+   "avg_ms": 677.4,
+   "max_ms": 691.58,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 539.77,
+   "tag": "showcase",
+   "fps": 1.5,
+   "avg_ms": 665.23,
+   "max_ms": 682.05,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 541.08,
+   "tag": "showcase",
+   "fps": 1.5,
+   "avg_ms": 654.97,
+   "max_ms": 716.82,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 542.49,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 704.74,
+   "max_ms": 717.53,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 543.8,
+   "tag": "showcase",
+   "fps": 1.5,
+   "avg_ms": 656.22,
+   "max_ms": 701.41,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 545.14,
+   "tag": "showcase",
+   "fps": 1.5,
+   "avg_ms": 670.63,
+   "max_ms": 701.96,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 546.63,
+   "tag": "showcase",
+   "fps": 1.3,
+   "avg_ms": 745.93,
+   "max_ms": 809.28,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 548.04,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 703.36,
+   "max_ms": 746.88,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 549.24,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 600.59,
+   "max_ms": 616.12,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 550.45,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 601.89,
+   "max_ms": 613.39,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 551.67,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 612.7,
+   "max_ms": 618.24,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 552.88,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 604.73,
+   "max_ms": 639.5,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 554.04,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 578.52,
+   "max_ms": 595.24,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 555.24,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 602.86,
+   "max_ms": 623.3,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 556.38,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 567.49,
+   "max_ms": 573.69,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 557.63,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 627.78,
+   "max_ms": 664.09,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 558.78,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 575.39,
+   "max_ms": 587.16,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 560.0,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 605.21,
+   "max_ms": 618.78,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 561.19,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 598.52,
+   "max_ms": 634.06,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 562.42,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 612.67,
+   "max_ms": 614.64,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 563.53,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 555.87,
+   "max_ms": 569.94,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 564.64,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 556.96,
+   "max_ms": 566.31,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 565.72,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 536.2,
+   "max_ms": 547.32,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 566.8,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 543.55,
+   "max_ms": 552.43,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 567.92,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 558.64,
+   "max_ms": 582.84,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 569.05,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 564.99,
+   "max_ms": 573.48,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 570.21,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 580.09,
+   "max_ms": 593.63,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 571.44,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 615.81,
+   "max_ms": 620.73,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 572.62,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 591.25,
+   "max_ms": 611.53,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 573.76,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 567.5,
+   "max_ms": 599.66,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 574.93,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 584.57,
+   "max_ms": 601.98,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 576.1,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 583.93,
+   "max_ms": 600.43,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 577.25,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 574.8,
+   "max_ms": 581.59,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 578.43,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 593.21,
+   "max_ms": 613.76,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 579.72,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 644.65,
+   "max_ms": 711.45,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 580.88,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 581.02,
+   "max_ms": 585.38,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 582.05,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 583.65,
+   "max_ms": 593.91,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 583.19,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 568.28,
+   "max_ms": 580.73,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 584.37,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 589.08,
+   "max_ms": 604.97,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 585.57,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 601.2,
+   "max_ms": 613.35,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 586.68,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 555.15,
+   "max_ms": 575.75,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 587.78,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 550.44,
+   "max_ms": 555.92,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 588.92,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 571.75,
+   "max_ms": 585.83,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 591.7,
+   "tag": "showcase",
+   "fps": 0.4,
+   "avg_ms": 2780.57,
+   "max_ms": 2780.57,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 592.8,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 547.75,
+   "max_ms": 558.34,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 594.0,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 598.27,
+   "max_ms": 601.75,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 595.23,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 615.49,
+   "max_ms": 657.17,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 596.41,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 593.35,
+   "max_ms": 604.84,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 597.56,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 575.21,
+   "max_ms": 589.36,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 598.72,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 577.01,
+   "max_ms": 606.44,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 599.83,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 557.89,
+   "max_ms": 562.57,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 600.96,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 564.33,
+   "max_ms": 569.13,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 602.06,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 549.54,
+   "max_ms": 553.76,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 603.14,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 540.57,
+   "max_ms": 546.07,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 604.2,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 530.71,
+   "max_ms": 536.65,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 605.28,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 537.94,
+   "max_ms": 543.13,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 606.33,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 523.31,
+   "max_ms": 523.34,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 607.47,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 572.14,
+   "max_ms": 587.97,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 608.53,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 530.15,
+   "max_ms": 539.41,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 609.61,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 537.85,
+   "max_ms": 539.99,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 610.78,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 587.45,
+   "max_ms": 631.55,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 611.93,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 575.21,
+   "max_ms": 579.89,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 613.0,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 533.76,
+   "max_ms": 536.82,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 614.09,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 543.2,
+   "max_ms": 560.55,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 615.19,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 549.97,
+   "max_ms": 564.39,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 616.29,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 552.17,
+   "max_ms": 559.9,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 617.36,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 536.39,
+   "max_ms": 540.0,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 618.5,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 566.3,
+   "max_ms": 582.73,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 619.52,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 514.02,
+   "max_ms": 518.64,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 620.62,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 548.19,
+   "max_ms": 569.41,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 621.65,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 517.74,
+   "max_ms": 526.1,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 622.76,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 554.79,
+   "max_ms": 587.54,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 623.86,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 546.08,
+   "max_ms": 553.27,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 624.98,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 562.39,
+   "max_ms": 580.41,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 626.06,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 538.98,
+   "max_ms": 547.22,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 627.35,
+   "tag": "showcase",
+   "fps": 1.5,
+   "avg_ms": 646.45,
+   "max_ms": 726.17,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 628.43,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 537.74,
+   "max_ms": 542.84,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 629.59,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 580.59,
+   "max_ms": 587.29,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 630.76,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 583.84,
+   "max_ms": 612.39,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 631.89,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 565.1,
+   "max_ms": 571.92,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 633.02,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 566.1,
+   "max_ms": 593.02,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 634.14,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 560.57,
+   "max_ms": 578.1,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 635.19,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 524.09,
+   "max_ms": 536.12,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 636.2,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 505.32,
+   "max_ms": 514.61,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 637.27,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 537.02,
+   "max_ms": 547.31,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 638.38,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 553.52,
+   "max_ms": 563.52,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 639.51,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 567.29,
+   "max_ms": 574.32,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 640.74,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 614.64,
+   "max_ms": 617.71,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 641.9,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 578.06,
+   "max_ms": 580.94,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 643.04,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 568.53,
+   "max_ms": 580.35,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 644.13,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 546.71,
+   "max_ms": 552.77,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 645.31,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 588.86,
+   "max_ms": 611.78,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 646.51,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 598.71,
+   "max_ms": 618.51,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 647.77,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 632.37,
+   "max_ms": 659.53,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 648.96,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 592.44,
+   "max_ms": 594.15,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 650.24,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 640.28,
+   "max_ms": 676.14,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 651.31,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 538.9,
+   "max_ms": 549.09,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 652.45,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 567.27,
+   "max_ms": 571.65,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 653.53,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 538.94,
+   "max_ms": 567.97,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 654.62,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 545.95,
+   "max_ms": 567.68,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 655.72,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 551.15,
+   "max_ms": 568.97,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 656.95,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 612.38,
+   "max_ms": 615.59,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 658.05,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 554.09,
+   "max_ms": 571.54,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 659.18,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 565.18,
+   "max_ms": 579.12,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 660.3,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 559.74,
+   "max_ms": 571.55,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 661.48,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 588.72,
+   "max_ms": 619.58,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 662.6,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 559.16,
+   "max_ms": 572.83,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 664.03,
+   "tag": "showcase",
+   "fps": 2.1,
+   "avg_ms": 478.68,
+   "max_ms": 494.87,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 665.45,
+   "tag": "showcase",
+   "fps": 2.1,
+   "avg_ms": 472.22,
+   "max_ms": 476.45,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 666.91,
+   "tag": "showcase",
+   "fps": 2.1,
+   "avg_ms": 487.12,
+   "max_ms": 497.45,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 668.0,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 543.63,
+   "max_ms": 569.09,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 669.12,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 557.98,
+   "max_ms": 584.21,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 670.12,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 501.82,
+   "max_ms": 510.64,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 671.13,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 504.55,
+   "max_ms": 517.86,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 672.61,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 494.6,
+   "max_ms": 529.9,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 674.08,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 488.6,
+   "max_ms": 504.68,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 675.12,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 520.64,
+   "max_ms": 525.84,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 676.13,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 503.41,
+   "max_ms": 504.62,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 677.22,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 548.4,
+   "max_ms": 555.78,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 678.25,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 513.17,
+   "max_ms": 539.69,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 679.25,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 501.82,
+   "max_ms": 509.47,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 680.38,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 564.39,
+   "max_ms": 583.84,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 681.4,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 510.62,
+   "max_ms": 513.29,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 682.92,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 504.0,
+   "max_ms": 517.55,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 683.96,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 523.87,
+   "max_ms": 525.2,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 685.0,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 517.02,
+   "max_ms": 540.0,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 686.04,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 520.16,
+   "max_ms": 527.36,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 687.11,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 534.25,
+   "max_ms": 536.08,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 688.25,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 571.55,
+   "max_ms": 598.04,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 689.35,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 551.85,
+   "max_ms": 560.47,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 693.01,
+   "tag": "showcase",
+   "fps": 0.5,
+   "avg_ms": 1828.69,
+   "max_ms": 3066.4,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 694.3,
+   "tag": "showcase",
+   "fps": 1.5,
+   "avg_ms": 646.11,
+   "max_ms": 665.21,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 695.41,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 552.98,
+   "max_ms": 572.77,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 696.52,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 556.63,
+   "max_ms": 582.79,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 697.59,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 535.18,
+   "max_ms": 552.72,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 698.63,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 518.75,
+   "max_ms": 519.84,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 699.72,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 545.32,
+   "max_ms": 546.86,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 700.77,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 527.24,
+   "max_ms": 535.37,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 701.84,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 531.73,
+   "max_ms": 532.23,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 703.0,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 580.96,
+   "max_ms": 597.62,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 704.23,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 613.46,
+   "max_ms": 614.52,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 705.47,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 620.53,
+   "max_ms": 643.74,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 706.85,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 691.91,
+   "max_ms": 750.45,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 708.35,
+   "tag": "showcase",
+   "fps": 1.3,
+   "avg_ms": 749.09,
+   "max_ms": 791.49,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 709.82,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 735.27,
+   "max_ms": 788.57,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 710.91,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 544.85,
+   "max_ms": 548.22,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 712.08,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 586.91,
+   "max_ms": 623.32,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 713.1,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 505.68,
+   "max_ms": 510.51,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 714.2,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 552.83,
+   "max_ms": 561.31,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 715.3,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 549.63,
+   "max_ms": 555.42,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 716.53,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 613.57,
+   "max_ms": 626.04,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 717.63,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 552.89,
+   "max_ms": 561.38,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 718.72,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 543.07,
+   "max_ms": 555.7,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 719.83,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 552.92,
+   "max_ms": 573.5,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 720.99,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 580.95,
+   "max_ms": 582.54,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 722.09,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 549.36,
+   "max_ms": 601.11,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 723.25,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 581.64,
+   "max_ms": 600.67,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 724.35,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 550.31,
+   "max_ms": 554.81,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 725.43,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 541.06,
+   "max_ms": 552.1,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 726.55,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 561.49,
+   "max_ms": 578.68,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 727.68,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 563.06,
+   "max_ms": 570.79,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 728.81,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 563.65,
+   "max_ms": 564.29,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 729.93,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 563.27,
+   "max_ms": 570.84,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 730.96,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 514.48,
+   "max_ms": 525.89,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 732.06,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 546.99,
+   "max_ms": 588.4,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 733.07,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 504.75,
+   "max_ms": 513.58,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 734.07,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 502.68,
+   "max_ms": 502.96,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 735.7,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 541.71,
+   "max_ms": 630.82,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 736.99,
+   "tag": "showcase",
+   "fps": 1.5,
+   "avg_ms": 647.64,
+   "max_ms": 658.21,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 738.31,
+   "tag": "showcase",
+   "fps": 1.5,
+   "avg_ms": 657.43,
+   "max_ms": 679.87,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 739.6,
+   "tag": "showcase",
+   "fps": 1.5,
+   "avg_ms": 648.36,
+   "max_ms": 658.54,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 740.8,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 598.56,
+   "max_ms": 606.73,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 741.99,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 596.01,
+   "max_ms": 622.17,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 743.13,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 565.88,
+   "max_ms": 581.44,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 744.4,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 635.88,
+   "max_ms": 650.24,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 745.59,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 594.77,
+   "max_ms": 602.35,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 746.83,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 622.38,
+   "max_ms": 661.42,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 748.06,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 612.28,
+   "max_ms": 625.26,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 749.23,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 585.61,
+   "max_ms": 598.24,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 750.51,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 638.87,
+   "max_ms": 664.54,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 751.64,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 568.89,
+   "max_ms": 576.58,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 752.72,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 539.04,
+   "max_ms": 553.27,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 753.88,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 577.64,
+   "max_ms": 602.62,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 754.99,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 555.84,
+   "max_ms": 566.98,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 756.13,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 569.2,
+   "max_ms": 581.47,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 757.27,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 571.0,
+   "max_ms": 584.23,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 758.35,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 542.6,
+   "max_ms": 546.95,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 759.44,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 542.59,
+   "max_ms": 556.34,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 760.52,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 538.45,
+   "max_ms": 555.55,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 761.63,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 559.58,
+   "max_ms": 567.92,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 762.8,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 585.09,
+   "max_ms": 631.09,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 764.01,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 600.07,
+   "max_ms": 608.03,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 765.14,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 566.48,
+   "max_ms": 573.81,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 766.3,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 578.63,
+   "max_ms": 598.15,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 767.54,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 620.18,
+   "max_ms": 625.02,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 768.7,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 584.48,
+   "max_ms": 639.5,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 769.75,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 520.97,
+   "max_ms": 528.55,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 770.89,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 571.43,
+   "max_ms": 572.44,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 772.03,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 568.76,
+   "max_ms": 582.16,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 773.46,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 717.0,
+   "max_ms": 722.58,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 774.72,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 629.95,
+   "max_ms": 659.8,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 775.89,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 582.48,
+   "max_ms": 587.75,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 776.97,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 543.32,
+   "max_ms": 545.96,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 778.08,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 553.05,
+   "max_ms": 569.13,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 779.24,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 580.22,
+   "max_ms": 582.14,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 780.46,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 609.24,
+   "max_ms": 650.03,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 783.83,
+   "tag": "showcase",
+   "fps": 0.6,
+   "avg_ms": 1686.85,
+   "max_ms": 2803.8,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 784.96,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 562.01,
+   "max_ms": 569.4,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 786.14,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 591.83,
+   "max_ms": 596.35,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 787.29,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 576.92,
+   "max_ms": 597.22,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 788.47,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 588.72,
+   "max_ms": 609.21,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 789.76,
+   "tag": "showcase",
+   "fps": 1.5,
+   "avg_ms": 645.75,
+   "max_ms": 671.18,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 790.99,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 614.98,
+   "max_ms": 634.75,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 792.14,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 574.03,
+   "max_ms": 583.01,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 793.25,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 554.21,
+   "max_ms": 565.23,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 794.44,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 597.36,
+   "max_ms": 646.01,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 795.67,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 615.59,
+   "max_ms": 617.17,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 796.85,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 588.05,
+   "max_ms": 594.07,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 797.96,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 556.79,
+   "max_ms": 570.64,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 799.05,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 543.2,
+   "max_ms": 562.86,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 800.18,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 562.69,
+   "max_ms": 567.48,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 801.39,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 607.06,
+   "max_ms": 626.27,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 802.58,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 592.79,
+   "max_ms": 611.15,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 803.67,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 548.2,
+   "max_ms": 552.09,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 804.79,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 558.91,
+   "max_ms": 574.94,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 805.94,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 575.73,
+   "max_ms": 582.95,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 807.06,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 560.8,
+   "max_ms": 567.02,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 808.2,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 568.78,
+   "max_ms": 577.19,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 809.38,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 588.63,
+   "max_ms": 598.69,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 810.6,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 609.54,
+   "max_ms": 640.66,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 811.83,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 616.38,
+   "max_ms": 654.1,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 812.96,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 566.52,
+   "max_ms": 579.72,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 814.08,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 560.67,
+   "max_ms": 564.01,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 815.29,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 605.16,
+   "max_ms": 609.59,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 816.4,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 553.81,
+   "max_ms": 562.93,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 817.62,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 610.93,
+   "max_ms": 621.91,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 818.77,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 575.05,
+   "max_ms": 588.05,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 819.91,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 569.22,
+   "max_ms": 579.91,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 820.98,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 535.46,
+   "max_ms": 535.99,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 822.11,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 564.07,
+   "max_ms": 582.36,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 823.24,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 564.58,
+   "max_ms": 577.25,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 824.37,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 565.83,
+   "max_ms": 572.08,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 825.43,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 529.59,
+   "max_ms": 533.74,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 826.55,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 557.2,
+   "max_ms": 560.88,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 827.75,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 604.13,
+   "max_ms": 619.21,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 828.91,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 577.71,
+   "max_ms": 598.02,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 830.01,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 549.72,
+   "max_ms": 555.22,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 831.15,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 572.83,
+   "max_ms": 587.15,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 832.34,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 593.25,
+   "max_ms": 627.51,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 833.51,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 585.05,
+   "max_ms": 611.65,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 834.59,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 541.49,
+   "max_ms": 551.2,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 835.76,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 583.51,
+   "max_ms": 592.33,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 836.89,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 564.78,
+   "max_ms": 565.08,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 838.03,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 568.23,
+   "max_ms": 568.85,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 839.21,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 591.27,
+   "max_ms": 594.77,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 840.44,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 613.78,
+   "max_ms": 627.49,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 841.67,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 618.41,
+   "max_ms": 634.22,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 842.91,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 616.21,
+   "max_ms": 617.04,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 844.06,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 578.98,
+   "max_ms": 618.46,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 845.2,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 568.82,
+   "max_ms": 574.68,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 846.33,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 566.07,
+   "max_ms": 583.32,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 847.56,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 612.28,
+   "max_ms": 634.79,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 848.77,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 605.39,
+   "max_ms": 613.85,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 849.99,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 609.57,
+   "max_ms": 635.2,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 851.25,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 632.71,
+   "max_ms": 652.81,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 852.49,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 618.32,
+   "max_ms": 633.74,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 853.62,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 565.72,
+   "max_ms": 578.79,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 854.78,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 581.44,
+   "max_ms": 614.58,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 855.95,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 583.53,
+   "max_ms": 594.51,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 857.18,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 613.07,
+   "max_ms": 627.51,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 858.36,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 593.45,
+   "max_ms": 599.83,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 859.5,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 569.63,
+   "max_ms": 570.26,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 860.65,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 574.57,
+   "max_ms": 574.7,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 861.79,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 567.86,
+   "max_ms": 568.9,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 862.89,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 552.17,
+   "max_ms": 561.79,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 864.0,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 554.95,
+   "max_ms": 571.71,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 865.14,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 566.09,
+   "max_ms": 569.6,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 866.27,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 566.33,
+   "max_ms": 578.04,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 867.38,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 556.29,
+   "max_ms": 567.92,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 868.61,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 614.14,
+   "max_ms": 624.85,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 869.74,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 566.9,
+   "max_ms": 603.54,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 870.92,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 586.77,
+   "max_ms": 593.13,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 872.03,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 559.16,
+   "max_ms": 566.19,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 873.21,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 588.83,
+   "max_ms": 610.24,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 874.34,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 564.89,
+   "max_ms": 565.61,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 875.53,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 592.21,
+   "max_ms": 598.91,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 876.69,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 579.49,
+   "max_ms": 585.46,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 877.86,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 585.36,
+   "max_ms": 591.33,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 879.13,
+   "tag": "showcase",
+   "fps": 2.4,
+   "avg_ms": 424.21,
+   "max_ms": 425.01,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 880.42,
+   "tag": "showcase",
+   "fps": 2.3,
+   "avg_ms": 431.39,
+   "max_ms": 453.32,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 881.76,
+   "tag": "showcase",
+   "fps": 2.2,
+   "avg_ms": 446.28,
+   "max_ms": 457.6,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 883.09,
+   "tag": "showcase",
+   "fps": 2.3,
+   "avg_ms": 443.89,
+   "max_ms": 455.13,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 884.46,
+   "tag": "showcase",
+   "fps": 2.2,
+   "avg_ms": 457.06,
+   "max_ms": 475.27,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 885.83,
+   "tag": "showcase",
+   "fps": 2.2,
+   "avg_ms": 455.19,
+   "max_ms": 461.71,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 887.21,
+   "tag": "showcase",
+   "fps": 2.2,
+   "avg_ms": 458.75,
+   "max_ms": 477.3,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 888.6,
+   "tag": "showcase",
+   "fps": 2.2,
+   "avg_ms": 463.93,
+   "max_ms": 478.36,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 889.87,
+   "tag": "showcase",
+   "fps": 2.4,
+   "avg_ms": 422.71,
+   "max_ms": 434.68,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 891.19,
+   "tag": "showcase",
+   "fps": 2.3,
+   "avg_ms": 440.19,
+   "max_ms": 470.98,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 892.52,
+   "tag": "showcase",
+   "fps": 2.2,
+   "avg_ms": 444.84,
+   "max_ms": 449.56,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 893.95,
+   "tag": "showcase",
+   "fps": 2.1,
+   "avg_ms": 476.42,
+   "max_ms": 507.42,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 895.34,
+   "tag": "showcase",
+   "fps": 2.2,
+   "avg_ms": 462.71,
+   "max_ms": 479.04,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 896.8,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 488.78,
+   "max_ms": 510.71,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 898.19,
+   "tag": "showcase",
+   "fps": 2.2,
+   "avg_ms": 462.51,
+   "max_ms": 481.8,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 899.66,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 488.62,
+   "max_ms": 501.18,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 900.71,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 525.15,
+   "max_ms": 528.02,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 902.14,
+   "tag": "showcase",
+   "fps": 2.1,
+   "avg_ms": 475.8,
+   "max_ms": 506.3,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 903.6,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 488.63,
+   "max_ms": 501.0,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 905.1,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 500.04,
+   "max_ms": 515.4,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 906.59,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 496.63,
+   "max_ms": 500.71,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 907.59,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 501.4,
+   "max_ms": 505.7,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 909.07,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 490.89,
+   "max_ms": 502.09,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 910.5,
+   "tag": "showcase",
+   "fps": 2.1,
+   "avg_ms": 475.86,
+   "max_ms": 494.32,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 911.5,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 503.82,
+   "max_ms": 529.42,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 912.57,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 534.82,
+   "max_ms": 549.78,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 913.59,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 510.25,
+   "max_ms": 514.36,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 915.11,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 507.02,
+   "max_ms": 527.4,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 916.17,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 527.0,
+   "max_ms": 529.02,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 917.29,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 559.69,
+   "max_ms": 573.38,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 918.42,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 566.39,
+   "max_ms": 572.57,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 919.54,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 560.37,
+   "max_ms": 576.08,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 920.7,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 578.5,
+   "max_ms": 613.29,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 921.91,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 606.52,
+   "max_ms": 612.63,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 923.12,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 605.14,
+   "max_ms": 611.22,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 924.32,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 601.02,
+   "max_ms": 628.21,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 925.42,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 549.23,
+   "max_ms": 558.24,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 926.59,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 585.25,
+   "max_ms": 600.13,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 927.69,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 549.65,
+   "max_ms": 586.23,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 928.73,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 520.88,
+   "max_ms": 521.19,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 929.75,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 509.38,
+   "max_ms": 515.11,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 930.82,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 536.17,
+   "max_ms": 538.3,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 931.91,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 545.0,
+   "max_ms": 546.25,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 933.07,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 578.63,
+   "max_ms": 596.34,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 934.26,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 595.07,
+   "max_ms": 616.2,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 935.43,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 585.27,
+   "max_ms": 595.87,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 936.62,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 596.07,
+   "max_ms": 596.53,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 937.84,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 609.11,
+   "max_ms": 624.89,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 941.27,
+   "tag": "showcase",
+   "fps": 0.6,
+   "avg_ms": 1714.82,
+   "max_ms": 2860.79,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 942.48,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 602.71,
+   "max_ms": 632.22,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 943.6,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 561.01,
+   "max_ms": 576.06,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 944.69,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 546.82,
+   "max_ms": 562.41,
+   "rss_mb": 1566.2
+  },
+  {
+   "t": 945.85,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 579.13,
+   "max_ms": 635.12,
+   "rss_mb": 1573.6
+  },
+  {
+   "t": 947.02,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 583.62,
+   "max_ms": 593.59,
+   "rss_mb": 1573.6
+  },
+  {
+   "t": 948.11,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 547.78,
+   "max_ms": 559.96,
+   "rss_mb": 1574.8
+  },
+  {
+   "t": 949.25,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 566.45,
+   "max_ms": 586.05,
+   "rss_mb": 1574.8
+  },
+  {
+   "t": 950.35,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 550.0,
+   "max_ms": 574.02,
+   "rss_mb": 1574.8
+  },
+  {
+   "t": 951.45,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 552.82,
+   "max_ms": 557.76,
+   "rss_mb": 1574.8
+  },
+  {
+   "t": 952.57,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 560.4,
+   "max_ms": 580.1,
+   "rss_mb": 1574.8
+  },
+  {
+   "t": 953.78,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 605.27,
+   "max_ms": 615.84,
+   "rss_mb": 1574.8
+  },
+  {
+   "t": 954.91,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 564.35,
+   "max_ms": 565.75,
+   "rss_mb": 1574.8
+  },
+  {
+   "t": 956.08,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 583.19,
+   "max_ms": 611.65,
+   "rss_mb": 1574.8
+  },
+  {
+   "t": 957.2,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 558.91,
+   "max_ms": 574.35,
+   "rss_mb": 1574.8
+  },
+  {
+   "t": 958.34,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 572.46,
+   "max_ms": 587.67,
+   "rss_mb": 1574.8
+  },
+  {
+   "t": 959.54,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 598.86,
+   "max_ms": 610.99,
+   "rss_mb": 1574.8
+  },
+  {
+   "t": 960.83,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 644.83,
+   "max_ms": 657.43,
+   "rss_mb": 1574.8
+  },
+  {
+   "t": 961.98,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 575.98,
+   "max_ms": 601.71,
+   "rss_mb": 1574.8
+  },
+  {
+   "t": 963.15,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 583.25,
+   "max_ms": 597.55,
+   "rss_mb": 1576.4
+  },
+  {
+   "t": 964.25,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 550.6,
+   "max_ms": 554.66,
+   "rss_mb": 1577.0
+  },
+  {
+   "t": 965.41,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 581.26,
+   "max_ms": 594.35,
+   "rss_mb": 1577.3
+  },
+  {
+   "t": 966.6,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 592.09,
+   "max_ms": 598.92,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 967.85,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 627.89,
+   "max_ms": 651.54,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 969.09,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 620.23,
+   "max_ms": 639.01,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 970.34,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 624.76,
+   "max_ms": 631.42,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 971.58,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 618.98,
+   "max_ms": 619.27,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 972.78,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 600.37,
+   "max_ms": 607.77,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 973.98,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 599.18,
+   "max_ms": 599.28,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 975.25,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 634.99,
+   "max_ms": 639.03,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 976.46,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 606.64,
+   "max_ms": 619.56,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 977.69,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 614.73,
+   "max_ms": 628.13,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 978.85,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 581.24,
+   "max_ms": 595.43,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 980.08,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 611.3,
+   "max_ms": 633.06,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 981.23,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 576.98,
+   "max_ms": 580.32,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 982.44,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 607.2,
+   "max_ms": 614.74,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 983.62,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 586.86,
+   "max_ms": 603.2,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 984.74,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 562.49,
+   "max_ms": 581.43,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 985.89,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 573.3,
+   "max_ms": 619.63,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 987.18,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 644.85,
+   "max_ms": 661.01,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 988.4,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 610.48,
+   "max_ms": 629.97,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 989.61,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 604.17,
+   "max_ms": 616.52,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 990.76,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 576.3,
+   "max_ms": 578.15,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 991.95,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 593.7,
+   "max_ms": 594.19,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 993.06,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 554.51,
+   "max_ms": 564.85,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 994.15,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 547.85,
+   "max_ms": 551.6,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 995.27,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 560.01,
+   "max_ms": 564.24,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 996.48,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 602.43,
+   "max_ms": 625.12,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 997.64,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 580.36,
+   "max_ms": 584.61,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 998.77,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 565.78,
+   "max_ms": 586.78,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 999.8,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 512.76,
+   "max_ms": 514.6,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1000.93,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 568.05,
+   "max_ms": 569.37,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1002.05,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 556.98,
+   "max_ms": 560.2,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1003.2,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 577.93,
+   "max_ms": 604.64,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1004.32,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 558.25,
+   "max_ms": 568.13,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1005.48,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 582.66,
+   "max_ms": 604.93,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1006.58,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 550.24,
+   "max_ms": 554.89,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1007.74,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 576.64,
+   "max_ms": 591.75,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1008.88,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 571.75,
+   "max_ms": 575.2,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1010.01,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 564.44,
+   "max_ms": 586.4,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1011.04,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 514.02,
+   "max_ms": 550.89,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1012.07,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 517.67,
+   "max_ms": 521.58,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1013.17,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 550.31,
+   "max_ms": 551.68,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1014.28,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 554.35,
+   "max_ms": 580.83,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1015.34,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 530.3,
+   "max_ms": 535.01,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1016.5,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 580.44,
+   "max_ms": 596.61,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1017.67,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 581.03,
+   "max_ms": 587.12,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1018.75,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 542.96,
+   "max_ms": 544.29,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1019.88,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 563.17,
+   "max_ms": 571.11,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1021.0,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 562.82,
+   "max_ms": 579.71,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1022.15,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 572.69,
+   "max_ms": 574.85,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1023.27,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 561.8,
+   "max_ms": 565.13,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1024.37,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 545.91,
+   "max_ms": 556.85,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1025.41,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 520.99,
+   "max_ms": 524.89,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1026.5,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 544.28,
+   "max_ms": 568.36,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1027.73,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 616.94,
+   "max_ms": 633.51,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1028.83,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 551.77,
+   "max_ms": 554.9,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1029.95,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 560.4,
+   "max_ms": 597.29,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1031.08,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 565.39,
+   "max_ms": 578.06,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1032.21,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 562.29,
+   "max_ms": 564.95,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1033.28,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 537.31,
+   "max_ms": 542.17,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1034.43,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 573.5,
+   "max_ms": 587.67,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1035.51,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 537.6,
+   "max_ms": 543.1,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1036.58,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 535.36,
+   "max_ms": 537.94,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1037.67,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 547.42,
+   "max_ms": 572.65,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1038.74,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 536.53,
+   "max_ms": 563.87,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1039.81,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 531.72,
+   "max_ms": 531.92,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1040.9,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 545.04,
+   "max_ms": 548.16,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1041.93,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 517.12,
+   "max_ms": 521.17,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1043.1,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 583.45,
+   "max_ms": 590.9,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1044.19,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 546.09,
+   "max_ms": 563.66,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1045.21,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 510.08,
+   "max_ms": 514.49,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1046.24,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 515.62,
+   "max_ms": 517.5,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1047.43,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 594.52,
+   "max_ms": 603.31,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1048.5,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 536.01,
+   "max_ms": 537.35,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1049.65,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 575.17,
+   "max_ms": 597.7,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1050.82,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 581.0,
+   "max_ms": 604.71,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1051.88,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 531.8,
+   "max_ms": 533.2,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1052.94,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 530.6,
+   "max_ms": 538.67,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1054.1,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 579.65,
+   "max_ms": 591.21,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1055.16,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 527.44,
+   "max_ms": 543.05,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1056.23,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 536.4,
+   "max_ms": 556.31,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1057.27,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 520.4,
+   "max_ms": 520.47,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1058.37,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 550.68,
+   "max_ms": 552.32,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1059.48,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 553.23,
+   "max_ms": 555.14,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1060.6,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 563.6,
+   "max_ms": 584.56,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1061.68,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 538.4,
+   "max_ms": 549.55,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1062.74,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 529.06,
+   "max_ms": 544.22,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1063.84,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 548.9,
+   "max_ms": 571.86,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1064.91,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 538.52,
+   "max_ms": 539.73,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1065.97,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 528.98,
+   "max_ms": 543.63,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1067.16,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 595.69,
+   "max_ms": 596.11,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1068.24,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 538.34,
+   "max_ms": 554.43,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1069.35,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 554.84,
+   "max_ms": 557.82,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1070.45,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 548.79,
+   "max_ms": 549.97,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1071.53,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 539.12,
+   "max_ms": 541.88,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1072.6,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 537.05,
+   "max_ms": 539.19,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1073.72,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 562.03,
+   "max_ms": 574.58,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1074.74,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 509.31,
+   "max_ms": 520.43,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1075.83,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 542.96,
+   "max_ms": 558.0,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1076.85,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 510.73,
+   "max_ms": 520.99,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1078.33,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 494.63,
+   "max_ms": 506.53,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1079.36,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 512.58,
+   "max_ms": 523.55,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1080.42,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 532.89,
+   "max_ms": 542.08,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1081.58,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 577.58,
+   "max_ms": 589.16,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1082.66,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 541.27,
+   "max_ms": 559.22,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1083.7,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 518.29,
+   "max_ms": 525.33,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1084.77,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 534.28,
+   "max_ms": 549.63,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1085.8,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 518.21,
+   "max_ms": 529.21,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1086.89,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 545.02,
+   "max_ms": 548.68,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1087.96,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 533.45,
+   "max_ms": 553.48,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1089.06,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 550.29,
+   "max_ms": 571.93,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1090.08,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 509.69,
+   "max_ms": 511.48,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1091.12,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 519.11,
+   "max_ms": 536.88,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1092.12,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 503.09,
+   "max_ms": 504.16,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1093.24,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 556.84,
+   "max_ms": 572.88,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1094.32,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 539.5,
+   "max_ms": 540.73,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1095.44,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 559.52,
+   "max_ms": 565.25,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1096.49,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 525.16,
+   "max_ms": 525.86,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1097.57,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 540.78,
+   "max_ms": 571.22,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1099.07,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 502.08,
+   "max_ms": 506.66,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1100.09,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 509.74,
+   "max_ms": 526.46,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1102.74,
+   "tag": "showcase",
+   "fps": 0.4,
+   "avg_ms": 2644.25,
+   "max_ms": 2644.25,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1103.75,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 505.01,
+   "max_ms": 523.05,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1104.79,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 522.8,
+   "max_ms": 539.87,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1105.89,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 547.86,
+   "max_ms": 555.84,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1107.04,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 573.16,
+   "max_ms": 595.48,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1108.19,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 577.75,
+   "max_ms": 632.19,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1109.26,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 536.45,
+   "max_ms": 551.02,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1110.34,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 539.26,
+   "max_ms": 560.09,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1111.45,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 553.87,
+   "max_ms": 562.63,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1112.53,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 537.14,
+   "max_ms": 541.51,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1113.71,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 592.92,
+   "max_ms": 609.86,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1114.8,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 543.23,
+   "max_ms": 563.56,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1115.84,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 520.63,
+   "max_ms": 521.13,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1116.95,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 554.09,
+   "max_ms": 557.93,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1118.01,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 529.41,
+   "max_ms": 538.42,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1119.13,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 563.64,
+   "max_ms": 589.6,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1120.21,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 539.48,
+   "max_ms": 540.34,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1121.29,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 541.32,
+   "max_ms": 542.55,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1122.35,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 528.71,
+   "max_ms": 534.8,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1123.46,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 552.94,
+   "max_ms": 557.14,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1124.58,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 559.43,
+   "max_ms": 564.34,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1125.65,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 534.29,
+   "max_ms": 549.88,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1126.7,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 525.37,
+   "max_ms": 535.56,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1127.77,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 536.02,
+   "max_ms": 540.57,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1128.85,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 539.36,
+   "max_ms": 558.62,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1129.94,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 546.53,
+   "max_ms": 560.42,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1130.99,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 522.62,
+   "max_ms": 531.1,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1132.02,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 519.83,
+   "max_ms": 534.72,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1133.08,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 526.35,
+   "max_ms": 532.56,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1134.16,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 540.05,
+   "max_ms": 540.71,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1135.23,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 535.98,
+   "max_ms": 546.32,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1136.26,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 516.11,
+   "max_ms": 519.95,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1137.28,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 511.18,
+   "max_ms": 528.43,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1138.36,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 539.23,
+   "max_ms": 547.97,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1139.38,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 507.6,
+   "max_ms": 521.46,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1140.47,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 548.35,
+   "max_ms": 551.43,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1141.54,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 533.39,
+   "max_ms": 542.94,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1142.57,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 514.41,
+   "max_ms": 540.86,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1143.67,
+   "tag": "showcase",
+   "fps": 2.7,
+   "avg_ms": 367.28,
+   "max_ms": 374.14,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1144.72,
+   "tag": "showcase",
+   "fps": 2.9,
+   "avg_ms": 348.01,
+   "max_ms": 352.41,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1145.82,
+   "tag": "showcase",
+   "fps": 2.7,
+   "avg_ms": 367.95,
+   "max_ms": 387.92,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1146.97,
+   "tag": "showcase",
+   "fps": 2.6,
+   "avg_ms": 384.65,
+   "max_ms": 404.57,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1148.19,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 609.29,
+   "max_ms": 772.66,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1149.42,
+   "tag": "showcase",
+   "fps": 2.4,
+   "avg_ms": 408.68,
+   "max_ms": 417.4,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1150.75,
+   "tag": "showcase",
+   "fps": 2.3,
+   "avg_ms": 442.84,
+   "max_ms": 466.69,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1152.14,
+   "tag": "showcase",
+   "fps": 2.1,
+   "avg_ms": 465.31,
+   "max_ms": 510.9,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1153.57,
+   "tag": "showcase",
+   "fps": 2.1,
+   "avg_ms": 474.43,
+   "max_ms": 485.07,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1154.8,
+   "tag": "showcase",
+   "fps": 2.4,
+   "avg_ms": 410.56,
+   "max_ms": 444.74,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1156.11,
+   "tag": "showcase",
+   "fps": 2.3,
+   "avg_ms": 436.01,
+   "max_ms": 449.58,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1157.26,
+   "tag": "showcase",
+   "fps": 2.6,
+   "avg_ms": 384.0,
+   "max_ms": 394.85,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1158.36,
+   "tag": "showcase",
+   "fps": 2.7,
+   "avg_ms": 367.67,
+   "max_ms": 376.94,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1159.43,
+   "tag": "showcase",
+   "fps": 2.8,
+   "avg_ms": 355.58,
+   "max_ms": 366.81,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1160.5,
+   "tag": "showcase",
+   "fps": 2.8,
+   "avg_ms": 357.39,
+   "max_ms": 362.59,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1161.57,
+   "tag": "showcase",
+   "fps": 2.8,
+   "avg_ms": 358.29,
+   "max_ms": 365.97,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1162.66,
+   "tag": "showcase",
+   "fps": 2.8,
+   "avg_ms": 362.37,
+   "max_ms": 369.43,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1163.79,
+   "tag": "showcase",
+   "fps": 2.7,
+   "avg_ms": 375.45,
+   "max_ms": 387.75,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1165.04,
+   "tag": "showcase",
+   "fps": 2.4,
+   "avg_ms": 417.41,
+   "max_ms": 429.27,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1166.32,
+   "tag": "showcase",
+   "fps": 2.3,
+   "avg_ms": 426.52,
+   "max_ms": 449.01,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1169.64,
+   "tag": "showcase",
+   "fps": 0.6,
+   "avg_ms": 1658.01,
+   "max_ms": 2887.25,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1170.87,
+   "tag": "showcase",
+   "fps": 2.4,
+   "avg_ms": 411.96,
+   "max_ms": 425.75,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1172.07,
+   "tag": "showcase",
+   "fps": 2.5,
+   "avg_ms": 400.61,
+   "max_ms": 414.3,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1173.19,
+   "tag": "showcase",
+   "fps": 2.7,
+   "avg_ms": 371.88,
+   "max_ms": 381.47,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1174.31,
+   "tag": "showcase",
+   "fps": 2.7,
+   "avg_ms": 373.24,
+   "max_ms": 392.45,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1175.5,
+   "tag": "showcase",
+   "fps": 2.5,
+   "avg_ms": 395.89,
+   "max_ms": 412.13,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1176.64,
+   "tag": "showcase",
+   "fps": 2.6,
+   "avg_ms": 380.53,
+   "max_ms": 394.76,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1177.92,
+   "tag": "showcase",
+   "fps": 2.3,
+   "avg_ms": 427.57,
+   "max_ms": 470.17,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1178.95,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 515.73,
+   "max_ms": 519.07,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1179.97,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 508.97,
+   "max_ms": 509.27,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1181.5,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 508.68,
+   "max_ms": 528.15,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1182.79,
+   "tag": "showcase",
+   "fps": 2.3,
+   "avg_ms": 431.44,
+   "max_ms": 455.44,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1183.96,
+   "tag": "showcase",
+   "fps": 2.6,
+   "avg_ms": 388.35,
+   "max_ms": 406.95,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1185.1,
+   "tag": "showcase",
+   "fps": 2.6,
+   "avg_ms": 383.04,
+   "max_ms": 395.97,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1186.31,
+   "tag": "showcase",
+   "fps": 2.5,
+   "avg_ms": 400.28,
+   "max_ms": 412.96,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1187.48,
+   "tag": "showcase",
+   "fps": 2.6,
+   "avg_ms": 390.41,
+   "max_ms": 401.63,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1188.61,
+   "tag": "showcase",
+   "fps": 2.7,
+   "avg_ms": 376.58,
+   "max_ms": 394.16,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1189.74,
+   "tag": "showcase",
+   "fps": 2.7,
+   "avg_ms": 376.45,
+   "max_ms": 391.27,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1190.88,
+   "tag": "showcase",
+   "fps": 2.6,
+   "avg_ms": 379.68,
+   "max_ms": 391.46,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1192.0,
+   "tag": "showcase",
+   "fps": 2.7,
+   "avg_ms": 376.36,
+   "max_ms": 379.75,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1193.18,
+   "tag": "showcase",
+   "fps": 2.6,
+   "avg_ms": 391.3,
+   "max_ms": 409.28,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1194.49,
+   "tag": "showcase",
+   "fps": 2.3,
+   "avg_ms": 437.61,
+   "max_ms": 459.94,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1195.88,
+   "tag": "showcase",
+   "fps": 2.2,
+   "avg_ms": 461.74,
+   "max_ms": 470.89,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1197.13,
+   "tag": "showcase",
+   "fps": 2.4,
+   "avg_ms": 417.44,
+   "max_ms": 428.15,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1198.38,
+   "tag": "showcase",
+   "fps": 2.4,
+   "avg_ms": 418.86,
+   "max_ms": 440.97,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1199.56,
+   "tag": "showcase",
+   "fps": 2.5,
+   "avg_ms": 392.92,
+   "max_ms": 405.89,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1200.74,
+   "tag": "showcase",
+   "fps": 2.5,
+   "avg_ms": 393.47,
+   "max_ms": 420.96,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1201.96,
+   "tag": "showcase",
+   "fps": 2.5,
+   "avg_ms": 406.22,
+   "max_ms": 420.2,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1203.12,
+   "tag": "showcase",
+   "fps": 2.6,
+   "avg_ms": 386.72,
+   "max_ms": 397.6,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1204.29,
+   "tag": "showcase",
+   "fps": 2.6,
+   "avg_ms": 387.87,
+   "max_ms": 417.32,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1205.43,
+   "tag": "showcase",
+   "fps": 2.6,
+   "avg_ms": 382.37,
+   "max_ms": 394.4,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1206.68,
+   "tag": "showcase",
+   "fps": 2.4,
+   "avg_ms": 415.48,
+   "max_ms": 432.5,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1207.93,
+   "tag": "showcase",
+   "fps": 2.4,
+   "avg_ms": 418.05,
+   "max_ms": 435.42,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1209.1,
+   "tag": "showcase",
+   "fps": 2.6,
+   "avg_ms": 386.93,
+   "max_ms": 391.46,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1210.3,
+   "tag": "showcase",
+   "fps": 2.5,
+   "avg_ms": 400.03,
+   "max_ms": 408.05,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1211.58,
+   "tag": "showcase",
+   "fps": 2.3,
+   "avg_ms": 427.5,
+   "max_ms": 441.64,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1214.83,
+   "tag": "showcase",
+   "fps": 0.6,
+   "avg_ms": 1625.78,
+   "max_ms": 2829.89,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1216.11,
+   "tag": "showcase",
+   "fps": 2.4,
+   "avg_ms": 425.39,
+   "max_ms": 428.35,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1217.35,
+   "tag": "showcase",
+   "fps": 2.4,
+   "avg_ms": 414.33,
+   "max_ms": 439.19,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1218.57,
+   "tag": "showcase",
+   "fps": 2.5,
+   "avg_ms": 406.57,
+   "max_ms": 417.23,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1219.86,
+   "tag": "showcase",
+   "fps": 2.3,
+   "avg_ms": 431.44,
+   "max_ms": 443.02,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1221.18,
+   "tag": "showcase",
+   "fps": 2.3,
+   "avg_ms": 438.8,
+   "max_ms": 484.59,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1222.43,
+   "tag": "showcase",
+   "fps": 2.4,
+   "avg_ms": 418.05,
+   "max_ms": 434.04,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1223.71,
+   "tag": "showcase",
+   "fps": 2.3,
+   "avg_ms": 426.01,
+   "max_ms": 436.41,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1224.93,
+   "tag": "showcase",
+   "fps": 2.5,
+   "avg_ms": 406.37,
+   "max_ms": 411.24,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1226.12,
+   "tag": "showcase",
+   "fps": 2.5,
+   "avg_ms": 396.23,
+   "max_ms": 405.57,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1227.36,
+   "tag": "showcase",
+   "fps": 2.4,
+   "avg_ms": 414.84,
+   "max_ms": 425.24,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1228.53,
+   "tag": "showcase",
+   "fps": 2.6,
+   "avg_ms": 389.94,
+   "max_ms": 402.74,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1229.69,
+   "tag": "showcase",
+   "fps": 2.6,
+   "avg_ms": 384.74,
+   "max_ms": 399.03,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1230.84,
+   "tag": "showcase",
+   "fps": 2.6,
+   "avg_ms": 383.63,
+   "max_ms": 391.21,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1231.96,
+   "tag": "showcase",
+   "fps": 2.7,
+   "avg_ms": 372.29,
+   "max_ms": 387.34,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1233.07,
+   "tag": "showcase",
+   "fps": 2.7,
+   "avg_ms": 371.34,
+   "max_ms": 383.91,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1234.18,
+   "tag": "showcase",
+   "fps": 2.7,
+   "avg_ms": 370.29,
+   "max_ms": 378.43,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1235.38,
+   "tag": "showcase",
+   "fps": 2.5,
+   "avg_ms": 399.55,
+   "max_ms": 431.43,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1236.67,
+   "tag": "showcase",
+   "fps": 2.3,
+   "avg_ms": 431.57,
+   "max_ms": 486.76,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1237.91,
+   "tag": "showcase",
+   "fps": 2.4,
+   "avg_ms": 413.77,
+   "max_ms": 430.19,
+   "rss_mb": 1580.0
+  },
+  {
+   "t": 1239.29,
+   "tag": "showcase",
+   "fps": 2.2,
+   "avg_ms": 459.29,
+   "max_ms": 562.61,
+   "rss_mb": 1595.1
+  },
+  {
+   "t": 1240.31,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 509.84,
+   "max_ms": 526.28,
+   "rss_mb": 1596.3
+  },
+  {
+   "t": 1241.41,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 547.79,
+   "max_ms": 566.45,
+   "rss_mb": 1598.0
+  },
+  {
+   "t": 1242.94,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 512.0,
+   "max_ms": 575.12,
+   "rss_mb": 1600.6
+  },
+  {
+   "t": 1244.07,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 561.95,
+   "max_ms": 572.87,
+   "rss_mb": 1601.2
+  },
+  {
+   "t": 1245.2,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 567.41,
+   "max_ms": 588.6,
+   "rss_mb": 1601.2
+  },
+  {
+   "t": 1246.34,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 568.36,
+   "max_ms": 576.7,
+   "rss_mb": 1601.2
+  },
+  {
+   "t": 1247.43,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 543.82,
+   "max_ms": 556.83,
+   "rss_mb": 1601.2
+  },
+  {
+   "t": 1248.56,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 566.65,
+   "max_ms": 569.82,
+   "rss_mb": 1601.3
+  },
+  {
+   "t": 1249.68,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 559.59,
+   "max_ms": 560.84,
+   "rss_mb": 1601.3
+  },
+  {
+   "t": 1250.79,
+   "tag": "showcase",
+   "fps": 1.8,
+   "avg_ms": 557.12,
+   "max_ms": 560.44,
+   "rss_mb": 1601.3
+  },
+  {
+   "t": 1251.95,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 578.61,
+   "max_ms": 606.26,
+   "rss_mb": 1601.3
+  },
+  {
+   "t": 1253.1,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 577.05,
+   "max_ms": 582.48,
+   "rss_mb": 1603.6
+  },
+  {
+   "t": 1254.3,
+   "tag": "showcase",
+   "fps": 1.7,
+   "avg_ms": 599.11,
+   "max_ms": 617.87,
+   "rss_mb": 1606.7
+  },
+  {
+   "t": 1255.6,
+   "tag": "showcase",
+   "fps": 1.5,
+   "avg_ms": 649.71,
+   "max_ms": 658.03,
+   "rss_mb": 1610.6
+  },
+  {
+   "t": 1256.84,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 619.49,
+   "max_ms": 702.83,
+   "rss_mb": 1611.1
+  },
+  {
+   "t": 1258.34,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 498.6,
+   "max_ms": 511.69,
+   "rss_mb": 1611.6
+  },
+  {
+   "t": 1259.78,
+   "tag": "showcase",
+   "fps": 2.1,
+   "avg_ms": 480.89,
+   "max_ms": 486.75,
+   "rss_mb": 1614.2
+  },
+  {
+   "t": 1261.24,
+   "tag": "showcase",
+   "fps": 2.1,
+   "avg_ms": 487.67,
+   "max_ms": 493.43,
+   "rss_mb": 1615.9
+  },
+  {
+   "t": 1262.25,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 501.45,
+   "max_ms": 502.54,
+   "rss_mb": 1616.3
+  },
+  {
+   "t": 1263.72,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 490.53,
+   "max_ms": 502.59,
+   "rss_mb": 1616.4
+  },
+  {
+   "t": 1265.23,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 505.32,
+   "max_ms": 525.4,
+   "rss_mb": 1616.4
+  },
+  {
+   "t": 1266.6,
+   "tag": "showcase",
+   "fps": 2.2,
+   "avg_ms": 454.41,
+   "max_ms": 483.99,
+   "rss_mb": 1616.5
+  },
+  {
+   "t": 1267.96,
+   "tag": "showcase",
+   "fps": 2.2,
+   "avg_ms": 455.55,
+   "max_ms": 464.33,
+   "rss_mb": 1616.9
+  },
+  {
+   "t": 1269.36,
+   "tag": "showcase",
+   "fps": 2.1,
+   "avg_ms": 466.89,
+   "max_ms": 494.65,
+   "rss_mb": 1617.1
+  },
+  {
+   "t": 1270.71,
+   "tag": "showcase",
+   "fps": 2.2,
+   "avg_ms": 448.11,
+   "max_ms": 467.72,
+   "rss_mb": 1617.1
+  },
+  {
+   "t": 1272.03,
+   "tag": "showcase",
+   "fps": 2.3,
+   "avg_ms": 439.74,
+   "max_ms": 456.12,
+   "rss_mb": 1617.1
+  },
+  {
+   "t": 1273.4,
+   "tag": "showcase",
+   "fps": 2.2,
+   "avg_ms": 456.52,
+   "max_ms": 471.67,
+   "rss_mb": 1618.0
+  },
+  {
+   "t": 1274.76,
+   "tag": "showcase",
+   "fps": 2.2,
+   "avg_ms": 454.3,
+   "max_ms": 460.46,
+   "rss_mb": 1618.0
+  },
+  {
+   "t": 1276.3,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 512.31,
+   "max_ms": 576.74,
+   "rss_mb": 1618.0
+  },
+  {
+   "t": 1277.35,
+   "tag": "showcase",
+   "fps": 1.9,
+   "avg_ms": 524.6,
+   "max_ms": 544.72,
+   "rss_mb": 1618.0
+  },
+  {
+   "t": 1279.26,
+   "tag": "showcase",
+   "fps": 1.0,
+   "avg_ms": 958.48,
+   "max_ms": 1116.4,
+   "rss_mb": 1629.4
+  },
+  {
+   "t": 1280.29,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 511.88,
+   "max_ms": 536.34,
+   "rss_mb": 1629.4
+  },
+  {
+   "t": 1281.58,
+   "tag": "showcase",
+   "fps": 2.3,
+   "avg_ms": 429.67,
+   "max_ms": 447.13,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1282.79,
+   "tag": "showcase",
+   "fps": 2.5,
+   "avg_ms": 403.78,
+   "max_ms": 421.86,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1283.98,
+   "tag": "showcase",
+   "fps": 2.5,
+   "avg_ms": 396.76,
+   "max_ms": 406.9,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1285.16,
+   "tag": "showcase",
+   "fps": 2.5,
+   "avg_ms": 393.08,
+   "max_ms": 413.19,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1286.37,
+   "tag": "showcase",
+   "fps": 2.5,
+   "avg_ms": 404.32,
+   "max_ms": 423.92,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1287.54,
+   "tag": "showcase",
+   "fps": 2.6,
+   "avg_ms": 391.08,
+   "max_ms": 393.38,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1288.79,
+   "tag": "showcase",
+   "fps": 2.4,
+   "avg_ms": 414.23,
+   "max_ms": 437.65,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1289.97,
+   "tag": "showcase",
+   "fps": 2.5,
+   "avg_ms": 395.38,
+   "max_ms": 416.77,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1291.19,
+   "tag": "showcase",
+   "fps": 2.5,
+   "avg_ms": 404.82,
+   "max_ms": 423.1,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1292.39,
+   "tag": "showcase",
+   "fps": 2.5,
+   "avg_ms": 400.94,
+   "max_ms": 439.56,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1293.55,
+   "tag": "showcase",
+   "fps": 2.6,
+   "avg_ms": 388.23,
+   "max_ms": 413.07,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1294.81,
+   "tag": "showcase",
+   "fps": 2.4,
+   "avg_ms": 418.12,
+   "max_ms": 433.49,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1296.07,
+   "tag": "showcase",
+   "fps": 2.4,
+   "avg_ms": 419.62,
+   "max_ms": 444.48,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1297.23,
+   "tag": "showcase",
+   "fps": 2.6,
+   "avg_ms": 387.88,
+   "max_ms": 406.0,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1298.51,
+   "tag": "showcase",
+   "fps": 2.3,
+   "avg_ms": 427.41,
+   "max_ms": 430.69,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1299.76,
+   "tag": "showcase",
+   "fps": 2.4,
+   "avg_ms": 415.74,
+   "max_ms": 436.6,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1300.96,
+   "tag": "showcase",
+   "fps": 2.5,
+   "avg_ms": 399.9,
+   "max_ms": 410.19,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1302.17,
+   "tag": "showcase",
+   "fps": 2.5,
+   "avg_ms": 404.18,
+   "max_ms": 420.55,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1303.35,
+   "tag": "showcase",
+   "fps": 2.5,
+   "avg_ms": 392.49,
+   "max_ms": 399.55,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1304.6,
+   "tag": "showcase",
+   "fps": 2.4,
+   "avg_ms": 416.71,
+   "max_ms": 442.94,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1305.72,
+   "tag": "showcase",
+   "fps": 2.7,
+   "avg_ms": 374.82,
+   "max_ms": 390.31,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1306.96,
+   "tag": "showcase",
+   "fps": 2.4,
+   "avg_ms": 410.31,
+   "max_ms": 442.12,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1308.13,
+   "tag": "showcase",
+   "fps": 2.6,
+   "avg_ms": 390.77,
+   "max_ms": 407.54,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1309.28,
+   "tag": "showcase",
+   "fps": 2.6,
+   "avg_ms": 383.66,
+   "max_ms": 384.62,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1310.53,
+   "tag": "showcase",
+   "fps": 2.4,
+   "avg_ms": 418.79,
+   "max_ms": 437.37,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1311.79,
+   "tag": "showcase",
+   "fps": 2.4,
+   "avg_ms": 417.44,
+   "max_ms": 446.19,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1313.08,
+   "tag": "showcase",
+   "fps": 2.3,
+   "avg_ms": 429.6,
+   "max_ms": 454.47,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1314.3,
+   "tag": "showcase",
+   "fps": 2.5,
+   "avg_ms": 407.86,
+   "max_ms": 417.02,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1315.47,
+   "tag": "showcase",
+   "fps": 2.6,
+   "avg_ms": 391.53,
+   "max_ms": 401.38,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1316.78,
+   "tag": "showcase",
+   "fps": 2.3,
+   "avg_ms": 435.9,
+   "max_ms": 480.52,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1317.9,
+   "tag": "showcase",
+   "fps": 2.7,
+   "avg_ms": 371.36,
+   "max_ms": 373.06,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1318.98,
+   "tag": "showcase",
+   "fps": 2.8,
+   "avg_ms": 360.78,
+   "max_ms": 368.18,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1320.06,
+   "tag": "showcase",
+   "fps": 2.8,
+   "avg_ms": 360.63,
+   "max_ms": 370.26,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1323.69,
+   "tag": "showcase",
+   "fps": 0.8,
+   "avg_ms": 1208.68,
+   "max_ms": 2887.87,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1324.76,
+   "tag": "showcase",
+   "fps": 2.8,
+   "avg_ms": 358.42,
+   "max_ms": 369.75,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1325.87,
+   "tag": "showcase",
+   "fps": 2.7,
+   "avg_ms": 369.91,
+   "max_ms": 378.25,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1326.97,
+   "tag": "showcase",
+   "fps": 2.7,
+   "avg_ms": 367.28,
+   "max_ms": 379.45,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1328.08,
+   "tag": "showcase",
+   "fps": 2.7,
+   "avg_ms": 369.38,
+   "max_ms": 375.75,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1329.16,
+   "tag": "showcase",
+   "fps": 2.8,
+   "avg_ms": 360.7,
+   "max_ms": 385.01,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1330.22,
+   "tag": "showcase",
+   "fps": 2.8,
+   "avg_ms": 351.38,
+   "max_ms": 357.42,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1331.35,
+   "tag": "showcase",
+   "fps": 2.7,
+   "avg_ms": 377.17,
+   "max_ms": 408.63,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1332.46,
+   "tag": "showcase",
+   "fps": 2.7,
+   "avg_ms": 368.89,
+   "max_ms": 375.26,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1333.6,
+   "tag": "showcase",
+   "fps": 2.6,
+   "avg_ms": 380.12,
+   "max_ms": 386.55,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1334.72,
+   "tag": "showcase",
+   "fps": 2.7,
+   "avg_ms": 376.3,
+   "max_ms": 396.45,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1335.92,
+   "tag": "showcase",
+   "fps": 2.5,
+   "avg_ms": 398.06,
+   "max_ms": 411.09,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1337.23,
+   "tag": "showcase",
+   "fps": 2.3,
+   "avg_ms": 437.05,
+   "max_ms": 470.49,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1338.53,
+   "tag": "showcase",
+   "fps": 2.3,
+   "avg_ms": 434.1,
+   "max_ms": 457.41,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1339.68,
+   "tag": "showcase",
+   "fps": 2.6,
+   "avg_ms": 381.53,
+   "max_ms": 388.28,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1340.9,
+   "tag": "showcase",
+   "fps": 2.4,
+   "avg_ms": 408.93,
+   "max_ms": 453.52,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1342.29,
+   "tag": "showcase",
+   "fps": 2.2,
+   "avg_ms": 463.36,
+   "max_ms": 489.28,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1343.78,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 496.95,
+   "max_ms": 550.99,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1344.8,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 506.89,
+   "max_ms": 542.07,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1345.8,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 501.86,
+   "max_ms": 529.78,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1347.25,
+   "tag": "showcase",
+   "fps": 2.1,
+   "avg_ms": 481.97,
+   "max_ms": 490.28,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1348.58,
+   "tag": "showcase",
+   "fps": 2.2,
+   "avg_ms": 445.14,
+   "max_ms": 452.79,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1349.97,
+   "tag": "showcase",
+   "fps": 2.2,
+   "avg_ms": 463.16,
+   "max_ms": 472.33,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1351.36,
+   "tag": "showcase",
+   "fps": 2.2,
+   "avg_ms": 461.33,
+   "max_ms": 474.6,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1352.7,
+   "tag": "showcase",
+   "fps": 2.2,
+   "avg_ms": 447.79,
+   "max_ms": 458.23,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1354.11,
+   "tag": "showcase",
+   "fps": 2.1,
+   "avg_ms": 469.91,
+   "max_ms": 488.67,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1355.46,
+   "tag": "showcase",
+   "fps": 2.2,
+   "avg_ms": 451.31,
+   "max_ms": 477.34,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1356.9,
+   "tag": "showcase",
+   "fps": 2.1,
+   "avg_ms": 477.66,
+   "max_ms": 486.68,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1358.27,
+   "tag": "showcase",
+   "fps": 2.2,
+   "avg_ms": 458.18,
+   "max_ms": 471.34,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1359.61,
+   "tag": "showcase",
+   "fps": 2.2,
+   "avg_ms": 446.23,
+   "max_ms": 451.98,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1360.97,
+   "tag": "showcase",
+   "fps": 2.2,
+   "avg_ms": 454.18,
+   "max_ms": 463.61,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1362.32,
+   "tag": "showcase",
+   "fps": 2.2,
+   "avg_ms": 449.29,
+   "max_ms": 461.24,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1363.7,
+   "tag": "showcase",
+   "fps": 2.2,
+   "avg_ms": 458.31,
+   "max_ms": 461.17,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1365.04,
+   "tag": "showcase",
+   "fps": 2.2,
+   "avg_ms": 448.08,
+   "max_ms": 467.76,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1366.5,
+   "tag": "showcase",
+   "fps": 2.1,
+   "avg_ms": 485.85,
+   "max_ms": 503.56,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1367.81,
+   "tag": "showcase",
+   "fps": 2.3,
+   "avg_ms": 438.81,
+   "max_ms": 502.34,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1369.14,
+   "tag": "showcase",
+   "fps": 2.3,
+   "avg_ms": 441.57,
+   "max_ms": 477.16,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1370.46,
+   "tag": "showcase",
+   "fps": 2.3,
+   "avg_ms": 439.27,
+   "max_ms": 467.17,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1371.72,
+   "tag": "showcase",
+   "fps": 2.4,
+   "avg_ms": 422.69,
+   "max_ms": 429.63,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1373.04,
+   "tag": "showcase",
+   "fps": 2.3,
+   "avg_ms": 438.9,
+   "max_ms": 461.15,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1374.39,
+   "tag": "showcase",
+   "fps": 2.2,
+   "avg_ms": 450.72,
+   "max_ms": 475.28,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1375.69,
+   "tag": "showcase",
+   "fps": 2.3,
+   "avg_ms": 430.56,
+   "max_ms": 445.4,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1377.04,
+   "tag": "showcase",
+   "fps": 2.2,
+   "avg_ms": 453.26,
+   "max_ms": 468.63,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1378.4,
+   "tag": "showcase",
+   "fps": 2.2,
+   "avg_ms": 451.23,
+   "max_ms": 476.58,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1379.78,
+   "tag": "showcase",
+   "fps": 2.2,
+   "avg_ms": 461.43,
+   "max_ms": 486.34,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1381.23,
+   "tag": "showcase",
+   "fps": 2.1,
+   "avg_ms": 483.31,
+   "max_ms": 535.42,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1382.72,
+   "tag": "showcase",
+   "fps": 2.0,
+   "avg_ms": 494.81,
+   "max_ms": 527.88,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1384.1,
+   "tag": "showcase",
+   "fps": 2.2,
+   "avg_ms": 460.83,
+   "max_ms": 508.21,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1385.37,
+   "tag": "showcase",
+   "fps": 2.4,
+   "avg_ms": 422.36,
+   "max_ms": 439.45,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1386.61,
+   "tag": "showcase",
+   "fps": 2.4,
+   "avg_ms": 414.92,
+   "max_ms": 434.1,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1387.87,
+   "tag": "showcase",
+   "fps": 2.4,
+   "avg_ms": 419.8,
+   "max_ms": 453.36,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1389.15,
+   "tag": "showcase",
+   "fps": 2.3,
+   "avg_ms": 426.46,
+   "max_ms": 443.77,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1390.38,
+   "tag": "showcase",
+   "fps": 2.4,
+   "avg_ms": 410.26,
+   "max_ms": 424.96,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1391.65,
+   "tag": "showcase",
+   "fps": 2.4,
+   "avg_ms": 422.42,
+   "max_ms": 443.35,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1392.9,
+   "tag": "showcase",
+   "fps": 2.4,
+   "avg_ms": 417.99,
+   "max_ms": 429.79,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1394.22,
+   "tag": "showcase",
+   "fps": 2.3,
+   "avg_ms": 439.91,
+   "max_ms": 455.98,
+   "rss_mb": 1625.3
+  },
+  {
+   "t": 1395.65,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 715.16,
+   "max_ms": 967.98,
+   "rss_mb": 1625.7
+  },
+  {
+   "t": 1397.07,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 708.46,
+   "max_ms": 719.71,
+   "rss_mb": 1625.7
+  },
+  {
+   "t": 1398.51,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 722.63,
+   "max_ms": 735.04,
+   "rss_mb": 1625.7
+  },
+  {
+   "t": 1399.95,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 715.64,
+   "max_ms": 737.67,
+   "rss_mb": 1625.7
+  },
+  {
+   "t": 1401.38,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 715.3,
+   "max_ms": 722.28,
+   "rss_mb": 1625.7
+  },
+  {
+   "t": 1402.76,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 693.51,
+   "max_ms": 694.6,
+   "rss_mb": 1625.7
+  },
+  {
+   "t": 1404.15,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 693.36,
+   "max_ms": 699.88,
+   "rss_mb": 1625.7
+  },
+  {
+   "t": 1405.66,
+   "tag": "showcase",
+   "fps": 1.3,
+   "avg_ms": 753.15,
+   "max_ms": 777.76,
+   "rss_mb": 1625.7
+  },
+  {
+   "t": 1406.99,
+   "tag": "showcase",
+   "fps": 1.5,
+   "avg_ms": 664.61,
+   "max_ms": 680.69,
+   "rss_mb": 1625.7
+  },
+  {
+   "t": 1408.32,
+   "tag": "showcase",
+   "fps": 1.5,
+   "avg_ms": 667.79,
+   "max_ms": 685.03,
+   "rss_mb": 1625.7
+  },
+  {
+   "t": 1409.6,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 640.24,
+   "max_ms": 651.74,
+   "rss_mb": 1625.7
+  },
+  {
+   "t": 1410.98,
+   "tag": "showcase",
+   "fps": 1.5,
+   "avg_ms": 687.54,
+   "max_ms": 700.99,
+   "rss_mb": 1625.7
+  },
+  {
+   "t": 1412.38,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 699.66,
+   "max_ms": 710.34,
+   "rss_mb": 1625.7
+  },
+  {
+   "t": 1413.65,
+   "tag": "showcase",
+   "fps": 1.6,
+   "avg_ms": 635.25,
+   "max_ms": 651.15,
+   "rss_mb": 1625.7
+  },
+  {
+   "t": 1415.07,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 713.45,
+   "max_ms": 731.24,
+   "rss_mb": 1625.7
+  },
+  {
+   "t": 1416.46,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 694.23,
+   "max_ms": 701.66,
+   "rss_mb": 1625.7
+  },
+  {
+   "t": 1417.84,
+   "tag": "showcase",
+   "fps": 1.5,
+   "avg_ms": 687.78,
+   "max_ms": 693.29,
+   "rss_mb": 1625.7
+  },
+  {
+   "t": 1419.24,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 702.7,
+   "max_ms": 712.8,
+   "rss_mb": 1625.7
+  },
+  {
+   "t": 1420.67,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 711.71,
+   "max_ms": 715.92,
+   "rss_mb": 1625.7
+  },
+  {
+   "t": 1422.06,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 698.22,
+   "max_ms": 708.57,
+   "rss_mb": 1625.7
+  },
+  {
+   "t": 1423.41,
+   "tag": "showcase",
+   "fps": 1.5,
+   "avg_ms": 671.52,
+   "max_ms": 674.47,
+   "rss_mb": 1625.7
+  },
+  {
+   "t": 1424.76,
+   "tag": "showcase",
+   "fps": 1.5,
+   "avg_ms": 676.73,
+   "max_ms": 690.91,
+   "rss_mb": 1625.7
+  },
+  {
+   "t": 1426.12,
+   "tag": "showcase",
+   "fps": 1.5,
+   "avg_ms": 677.98,
+   "max_ms": 684.24,
+   "rss_mb": 1625.7
+  },
+  {
+   "t": 1427.51,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 699.56,
+   "max_ms": 736.44,
+   "rss_mb": 1625.7
+  },
+  {
+   "t": 1428.93,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 706.09,
+   "max_ms": 726.04,
+   "rss_mb": 1625.7
+  },
+  {
+   "t": 1430.3,
+   "tag": "showcase",
+   "fps": 1.5,
+   "avg_ms": 684.81,
+   "max_ms": 691.03,
+   "rss_mb": 1625.7
+  },
+  {
+   "t": 1431.64,
+   "tag": "showcase",
+   "fps": 1.5,
+   "avg_ms": 672.63,
+   "max_ms": 681.06,
+   "rss_mb": 1625.7
+  },
+  {
+   "t": 1433.01,
+   "tag": "showcase",
+   "fps": 1.5,
+   "avg_ms": 684.28,
+   "max_ms": 702.28,
+   "rss_mb": 1625.7
+  },
+  {
+   "t": 1434.49,
+   "tag": "showcase",
+   "fps": 1.3,
+   "avg_ms": 741.93,
+   "max_ms": 761.8,
+   "rss_mb": 1625.7
+  },
+  {
+   "t": 1435.97,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 736.83,
+   "max_ms": 749.85,
+   "rss_mb": 1625.7
+  },
+  {
+   "t": 1437.44,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 737.75,
+   "max_ms": 740.49,
+   "rss_mb": 1625.7
+  },
+  {
+   "t": 1438.98,
+   "tag": "showcase",
+   "fps": 1.3,
+   "avg_ms": 767.61,
+   "max_ms": 785.55,
+   "rss_mb": 1625.7
+  },
+  {
+   "t": 1440.43,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 725.72,
+   "max_ms": 730.65,
+   "rss_mb": 1625.7
+  },
+  {
+   "t": 1441.89,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 729.19,
+   "max_ms": 752.62,
+   "rss_mb": 1625.7
+  },
+  {
+   "t": 1443.33,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 723.08,
+   "max_ms": 731.14,
+   "rss_mb": 1625.7
+  },
+  {
+   "t": 1444.74,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 703.87,
+   "max_ms": 712.55,
+   "rss_mb": 1625.7
+  },
+  {
+   "t": 1446.21,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 732.23,
+   "max_ms": 746.27,
+   "rss_mb": 1625.7
+  },
+  {
+   "t": 1447.66,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 728.71,
+   "max_ms": 748.53,
+   "rss_mb": 1625.7
+  },
+  {
+   "t": 1449.22,
+   "tag": "showcase",
+   "fps": 1.3,
+   "avg_ms": 777.08,
+   "max_ms": 789.49,
+   "rss_mb": 1625.7
+  },
+  {
+   "t": 1450.7,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 738.75,
+   "max_ms": 742.83,
+   "rss_mb": 1625.7
+  },
+  {
+   "t": 1452.21,
+   "tag": "showcase",
+   "fps": 1.3,
+   "avg_ms": 755.17,
+   "max_ms": 761.32,
+   "rss_mb": 1625.7
+  },
+  {
+   "t": 1453.66,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 727.83,
+   "max_ms": 740.61,
+   "rss_mb": 1625.8
+  },
+  {
+   "t": 1455.11,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 723.28,
+   "max_ms": 727.64,
+   "rss_mb": 1625.8
+  },
+  {
+   "t": 1456.56,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 723.77,
+   "max_ms": 724.88,
+   "rss_mb": 1625.8
+  },
+  {
+   "t": 1458.01,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 727.65,
+   "max_ms": 733.96,
+   "rss_mb": 1625.8
+  },
+  {
+   "t": 1462.02,
+   "tag": "showcase",
+   "fps": 0.5,
+   "avg_ms": 2005.14,
+   "max_ms": 3293.09,
+   "rss_mb": 1625.8
+  },
+  {
+   "t": 1463.78,
+   "tag": "showcase",
+   "fps": 1.1,
+   "avg_ms": 878.9,
+   "max_ms": 908.71,
+   "rss_mb": 1625.8
+  },
+  {
+   "t": 1465.39,
+   "tag": "showcase",
+   "fps": 1.2,
+   "avg_ms": 807.64,
+   "max_ms": 817.98,
+   "rss_mb": 1625.8
+  },
+  {
+   "t": 1466.85,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 729.14,
+   "max_ms": 731.59,
+   "rss_mb": 1625.8
+  },
+  {
+   "t": 1468.23,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 690.26,
+   "max_ms": 705.8,
+   "rss_mb": 1625.8
+  },
+  {
+   "t": 1469.63,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 696.88,
+   "max_ms": 701.28,
+   "rss_mb": 1625.8
+  },
+  {
+   "t": 1471.05,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 710.4,
+   "max_ms": 713.09,
+   "rss_mb": 1625.8
+  },
+  {
+   "t": 1472.59,
+   "tag": "showcase",
+   "fps": 1.3,
+   "avg_ms": 772.99,
+   "max_ms": 802.06,
+   "rss_mb": 1625.8
+  },
+  {
+   "t": 1474.07,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 737.53,
+   "max_ms": 740.15,
+   "rss_mb": 1625.8
+  },
+  {
+   "t": 1475.55,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 740.04,
+   "max_ms": 742.32,
+   "rss_mb": 1625.8
+  },
+  {
+   "t": 1477.14,
+   "tag": "showcase",
+   "fps": 1.3,
+   "avg_ms": 797.9,
+   "max_ms": 832.09,
+   "rss_mb": 1625.8
+  },
+  {
+   "t": 1478.72,
+   "tag": "showcase",
+   "fps": 1.3,
+   "avg_ms": 788.12,
+   "max_ms": 801.29,
+   "rss_mb": 1625.8
+  },
+  {
+   "t": 1480.27,
+   "tag": "showcase",
+   "fps": 1.3,
+   "avg_ms": 775.85,
+   "max_ms": 811.37,
+   "rss_mb": 1625.8
+  },
+  {
+   "t": 1481.77,
+   "tag": "showcase",
+   "fps": 1.3,
+   "avg_ms": 749.03,
+   "max_ms": 753.76,
+   "rss_mb": 1625.8
+  },
+  {
+   "t": 1483.22,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 726.67,
+   "max_ms": 729.23,
+   "rss_mb": 1625.8
+  },
+  {
+   "t": 1484.65,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 710.78,
+   "max_ms": 712.48,
+   "rss_mb": 1625.8
+  },
+  {
+   "t": 1486.12,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 737.56,
+   "max_ms": 747.07,
+   "rss_mb": 1625.8
+  },
+  {
+   "t": 1487.5,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 690.12,
+   "max_ms": 699.2,
+   "rss_mb": 1625.8
+  },
+  {
+   "t": 1488.85,
+   "tag": "showcase",
+   "fps": 1.5,
+   "avg_ms": 674.07,
+   "max_ms": 684.14,
+   "rss_mb": 1625.8
+  },
+  {
+   "t": 1490.28,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 713.73,
+   "max_ms": 729.52,
+   "rss_mb": 1625.8
+  },
+  {
+   "t": 1491.73,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 729.13,
+   "max_ms": 733.56,
+   "rss_mb": 1625.8
+  },
+  {
+   "t": 1493.22,
+   "tag": "showcase",
+   "fps": 1.3,
+   "avg_ms": 742.05,
+   "max_ms": 744.71,
+   "rss_mb": 1625.8
+  },
+  {
+   "t": 1494.73,
+   "tag": "showcase",
+   "fps": 1.3,
+   "avg_ms": 753.52,
+   "max_ms": 789.84,
+   "rss_mb": 1625.8
+  },
+  {
+   "t": 1496.21,
+   "tag": "showcase",
+   "fps": 1.3,
+   "avg_ms": 743.59,
+   "max_ms": 755.29,
+   "rss_mb": 1625.8
+  },
+  {
+   "t": 1497.63,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 707.1,
+   "max_ms": 710.78,
+   "rss_mb": 1625.8
+  },
+  {
+   "t": 1499.02,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 696.88,
+   "max_ms": 704.65,
+   "rss_mb": 1625.8
+  },
+  {
+   "t": 1500.51,
+   "tag": "showcase",
+   "fps": 1.3,
+   "avg_ms": 745.61,
+   "max_ms": 761.98,
+   "rss_mb": 1625.8
+  },
+  {
+   "t": 1502.01,
+   "tag": "showcase",
+   "fps": 1.3,
+   "avg_ms": 747.41,
+   "max_ms": 774.18,
+   "rss_mb": 1625.8
+  },
+  {
+   "t": 1503.49,
+   "tag": "showcase",
+   "fps": 1.4,
+   "avg_ms": 739.56,
+   "max_ms": 769.22,
+   "rss_mb": 1625.8
+  },
+  {
+   "t": 1505.0,
+   "tag": "showcase",
+   "fps": 1.3,
+   "avg_ms": 756.86,
+   "max_ms": 784.11,
+   "rss_mb": 1625.8
+  }
+ ],
+ "context": {
+  "load_seconds": 11.89,
+  "quality": "high",
+  "resolution": [
+   1920,
+   1080
+  ],
+  "level_stats": {
+   "prop_instances": 119,
+   "unique_models": 82,
+   "colliders": 136
+  },
+  "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+  "gl_version": "4.5 (Compatibility Profile) Mesa 25.2.8-0ubuntu0.24.04.5"
+ },
+ "pid": 8252,
+ "events": [
+  "state",
+  "room"
+ ],
+ "wall_seconds": 1508.3,
+ "final_state": "showcase"
+}
