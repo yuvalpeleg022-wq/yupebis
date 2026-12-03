@@ -175,14 +175,7 @@ class AutoPlayer:
                         break
                     leaf = self._leaf_on_our_side() if stalls >= 2 else None
                     if leaf is not None:
-                        # pinned behind an open door leaf (the route grid does not know door panels):
-                        # do what a player does -- close it, then push it open away from us
-                        self.note(f"door {leaf.id} swung toward us; closing it and reopening it away")
-                        for _ in range(2):
-                            yield from self.look_at(leaf.center.x, leaf.center.y, leaf.center.z - 0.1, tol=6)
-                            self.v.press("interact")
-                            yield
-                            yield from self.wait(1.0)
+                        yield from self._swing_leaf_away(leaf)
                         last_p, stuck_t = Point3(self.pos), 0.0
                         continue
                     self._nudge = -getattr(self, "_nudge", -1.0)
@@ -200,6 +193,16 @@ class AutoPlayer:
             yield
         self.stop()
         self.set_held("sprint", False)
+
+    def _swing_leaf_away(self, leaf):
+        """Pinned behind an open door leaf (the route grid does not know door panels): do what a player does --
+        close it, then push it open again, which swings it away from us."""
+        self.note(f"door {leaf.id} swung toward us; closing it and reopening it away")
+        for _ in range(2):
+            yield from self.look_at(leaf.center.x, leaf.center.y, leaf.center.z - 0.1, tol=6)
+            self.v.press("interact")
+            yield
+            yield from self.wait(1.0)
 
     def _leaf_on_our_side(self):
         """An open door within reach whose panel has swung toward our side of the wall."""
