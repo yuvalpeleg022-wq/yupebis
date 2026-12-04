@@ -1,0 +1,10 @@
+# Toolchain task regression run, 2026-12-04 08:16 UTC
+# Command: xvfb-run -a python3 -m pytest tests -q -rs
+# Baseline 78 tests (files identical to 9949c10) + 13 C2-1 tests in tests/test_chapter2.py = 91
+........................................................................ [ 79%]
+...................                                                      [100%]
+91 passed in 202.93s (0:03:22)
+
+real	3m23.447s
+user	3m38.673s
+sys	0m22.148s

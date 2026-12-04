@@ -1,0 +1,1176 @@
+{
+ "when": "2026-12-04 08:11:25",
+ "passed": 34,
+ "total": 34,
+ "steps": [
+  {
+   "step": "polyhaven_red_brick",
+   "area": "PBR materials",
+   "exit": 0,
+   "expected": 0,
+   "status": "PASS",
+   "seconds": 0.6,
+   "result": {
+    "diff": 694500,
+    "nor": 955430,
+    "rough": 286623,
+    "ao": 400013
+   }
+  },
+  {
+   "step": "polyhaven_asphalt",
+   "area": "PBR materials",
+   "exit": 0,
+   "expected": 0,
+   "status": "PASS",
+   "seconds": 0.3,
+   "result": {
+    "diff": 731707,
+    "nor": 1240122,
+    "rough": 544032,
+    "ao": 533336
+   }
+  },
+  {
+   "step": "procedural_block",
+   "area": "Procedural urban geometry + game-ready export",
+   "exit": 0,
+   "expected": 0,
+   "status": "PASS",
+   "seconds": 1.6,
+   "result": null
+  },
+  {
+   "step": "voronoi_fracture",
+   "area": "Blender automation (fracture)",
+   "exit": 0,
+   "expected": 0,
+   "status": "PASS",
+   "seconds": 0.7,
+   "result": null
+  },
+  {
+   "step": "rigify_game_rig",
+   "area": "Rig compatibility (Rigify)",
+   "exit": 0,
+   "expected": 0,
+   "status": "PASS",
+   "seconds": 0.8,
+   "result": null
+  },
+  {
+   "step": "morph_head",
+   "area": "Facial morphs (export)",
+   "exit": 0,
+   "expected": 0,
+   "status": "PASS",
+   "seconds": 0.5,
+   "result": null
+  },
+  {
+   "step": "inspect_sandbox",
+   "area": "Panda3D import",
+   "exit": 0,
+   "expected": 0,
+   "status": "PASS",
+   "seconds": 0.5,
+   "result": {
+    "file": "sandbox/toolchain/out/morph/morph_head.glb",
+    "geoms": 1,
+    "triangles": 1280,
+    "vertices": 3840,
+    "joints": 0,
+    "sliders": [
+     "JawDrop",
+     "LipsKiss",
+     "MouthLeftPullSide",
+     "MouthRightPullSide",
+     "LeftUpperLidClosed",
+     "RightUpperLidClosed",
+     "LeftInnerBrowUp",
+     "RightInnerBrowUp"
+    ],
+    "materials": [
+     "fallback material"
+    ],
+    "bounds": {
+     "min": [
+      -0.078,
+      -0.106,
+      -0.129
+     ],
+     "max": [
+      0.078,
+      0.095,
+      0.118
+     ]
+    },
+    "textures": 0
+   }
+  },
+  {
+   "step": "inspect_production",
+   "area": "Panda3D import (read-only production asset)",
+   "exit": 0,
+   "expected": 0,
+   "status": "PASS",
+   "seconds": 3.3,
+   "result": {
+    "file": "content/props/lod/fire_hydrant_l1.glb",
+    "geoms": 10,
+    "triangles": 886,
+    "vertices": 1622,
+    "materials": [
+     "fire_hydrant",
+     "fire_hydrant_aged"
+    ],
+    "bounds": {
+     "min": [
+      -0.44,
+      -0.191,
+      -0.002
+     ],
+     "max": [
+      0.433,
+      0.156,
+      0.802
+     ]
+    },
+    "textures": 6
+   }
+  },
+  {
+   "step": "rig_audit_rigify",
+   "area": "Animation playback",
+   "exit": 0,
+   "expected": 0,
+   "status": "PASS",
+   "seconds": 0.3,
+   "result": {
+    "file": "sandbox/toolchain/out/rig/rigify_mannequin.glb",
+    "joints": 35,
+    "clips": {
+     "walk": {
+      "frames": 39,
+      "sampled": 12,
+      "moving_joints": 35,
+      "max_span_cm": 58.1,
+      "top": [
+       [
+        58.1,
+        "DEF-toe.R"
+       ],
+       [
+        57.6,
+        "DEF-foot.R"
+       ],
+       [
+        57.5,
+        "DEF-toe.L"
+       ],
+       [
+        57.2,
+        "DEF-foot.L"
+       ],
+       [
+        46.3,
+        "DEF-shin.R.001"
+       ]
+      ],
+      "rest_pose_suspect": false,
+      "min_foot_z_cm": 1.5,
+      "foot_below_ground": false,
+      "loop_seam_cm": 14.7
+     }
+    },
+    "ok": true
+   }
+  },
+  {
+   "step": "rig_audit_nurse",
+   "area": "Animation playback (production, read-only)",
+   "exit": 0,
+   "expected": 0,
+   "status": "PASS",
+   "seconds": 3.3,
+   "result": {
+    "file": "content/characters/infected_nurse/infected_nurse_game.glb",
+    "joints": 90,
+    "clips": {
+     "walk": {
+      "frames": 38,
+      "sampled": 12,
+      "moving_joints": 89,
+      "max_span_cm": 72.0,
+      "top": [
+       [
+        72.0,
+        "ball_l"
+       ],
+       [
+        70.2,
+        "ball_r"
+       ],
+       [
+        69.4,
+        "foot_l"
+       ],
+       [
+        67.8,
+        "foot_r"
+       ],
+       [
+        42.4,
+        "calf_l"
+       ]
+      ],
+      "rest_pose_suspect": false,
+      "min_foot_z_cm": 7.3,
+      "foot_below_ground": false,
+      "loop_seam_cm": 7.0
+     },
+     "idle": {
+      "frames": 120,
+      "sampled": 12,
+      "moving_joints": 85,
+      "max_span_cm": 7.9,
+      "top": [
+       [
+        7.9,
+        "special05.R"
+       ],
+       [
+        7.9,
+        "special05.L"
+       ],
+       [
+        6.3,
+        "oculi01.L"
+       ],
+       [
+        6.0,
+        "orbicularis04.L"
+       ],
+       [
+        6.0,
+        "orbicularis03.L"
+       ]
+      ],
+      "rest_pose_suspect": false,
+      "min_foot_z_cm": 7.3,
+      "foot_below_ground": false,
+      "loop_seam_cm": 1.1
+     },
+     "attack": {
+      "frames": 38,
+      "sampled": 12,
+      "moving_joints": 89,
+      "max_span_cm": 121.9,
+      "top": [
+       [
+        121.9,
+        "pinky_02_r"
+       ],
+       [
+        121.5,
+        "ring_02_r"
+       ],
+       [
+        121.2,
+        "pinky_01_r"
+       ],
+       [
+        121.0,
+        "pinky_03_r"
+       ],
+       [
+        120.6,
+        "ring_03_r"
+       ]
+      ],
+      "rest_pose_suspect": false,
+      "min_foot_z_cm": 7.3,
+      "foot_below_ground": false
+     }
+    },
+    "ok": true
+   }
+  },
+  {
+   "step": "face_units_daniel",
+   "area": "Facial rig (joint units)",
+   "exit": 0,
+   "expected": 0,
+   "status": "PASS",
+   "seconds": 0.2,
+   "result": {
+    "file": "content/characters/daniel_kane/daniel_kane_face.json",
+    "units_defined": 59,
+    "units_used_by_face_py": 37,
+    "missing": [],
+    "empty": [],
+    "unused": [
+     "CheeksPump",
+     "CheeksSuck",
+     "ChinDown",
+     "ChinLeft",
+     "ChinRight",
+     "JawDropStretched",
+     "LeftEyeDown",
+     "LeftEyeUp",
+     "LeftEyeturnLeft",
+     "LeftEyeturnRight",
+     "MouthLeftPullUp",
+     "MouthMoveLeft",
+     "MouthRightPullUp",
+     "RightEyeDown",
+     "RightEyeUp",
+     "RightEyeturnLeft",
+     "RightEyeturnRight",
+     "TongueDown",
+     "TongueLeft",
+     "TonguePointDown",
+     "TongueRight",
+     "TongueUshape"
+    ],
+    "joints": 35,
+    "ok": true
+   }
+  },
+  {
+   "step": "morph_audit",
+   "area": "Facial morphs (render-verified)",
+   "exit": 0,
+   "expected": 0,
+   "status": "PASS",
+   "seconds": 0.9,
+   "result": {
+    "file": "sandbox/toolchain/out/morph/morph_head.glb",
+    "sliders": 8,
+    "vertices": 3840,
+    "per_slider": {
+     "JawDrop": {
+      "changed_px": 4710,
+      "moves": true
+     },
+     "LipsKiss": {
+      "changed_px": 1467,
+      "moves": true
+     },
+     "MouthLeftPullSide": {
+      "changed_px": 831,
+      "moves": true
+     },
+     "MouthRightPullSide": {
+      "changed_px": 790,
+      "moves": true
+     },
+     "LeftUpperLidClosed": {
+      "changed_px": 30,
+      "moves": true
+     },
+     "RightUpperLidClosed": {
+      "changed_px": 115,
+      "moves": true
+     },
+     "LeftInnerBrowUp": {
+      "changed_px": 179,
+      "moves": true
+     },
+     "RightInnerBrowUp": {
+      "changed_px": 251,
+      "moves": true
+     }
+    },
+    "dead_sliders": [],
+    "missing_expected": [],
+    "frame_ms_static": 0.18,
+    "frame_ms_morphing": 1.261,
+    "cpu_morph_ms_per_frame": 1.081,
+    "ok": true
+   }
+  },
+  {
+   "step": "lod_switch",
+   "area": "LOD",
+   "exit": 0,
+   "expected": 0,
+   "status": "PASS",
+   "seconds": 1.6,
+   "result": {
+    "levels": [
+     "sandbox/toolchain/out/urban/block.glb",
+     "sandbox/toolchain/out/urban/block_l1.glb",
+     "sandbox/toolchain/out/urban/block_l2.glb"
+    ],
+    "switch": [
+     0.0,
+     40.0,
+     90.0,
+     200.0
+    ],
+    "samples": [
+     {
+      "distance": 10.0,
+      "expected": 0,
+      "drawn": [
+       0
+      ],
+      "ok": true
+     },
+     {
+      "distance": 30.0,
+      "expected": 0,
+      "drawn": [
+       0
+      ],
+      "ok": true
+     },
+     {
+      "distance": 52.5,
+      "expected": 1,
+      "drawn": [
+       1
+      ],
+      "ok": true
+     },
+     {
+      "distance": 77.5,
+      "expected": 1,
+      "drawn": [
+       1
+      ],
+      "ok": true
+     },
+     {
+      "distance": 117.5,
+      "expected": 2,
+      "drawn": [
+       2
+      ],
+      "ok": true
+     },
+     {
+      "distance": 172.5,
+      "expected": 2,
+      "drawn": [
+       2
+      ],
+      "ok": true
+     }
+    ],
+    "ok": true
+   }
+  },
+  {
+   "step": "instancing",
+   "area": "Instancing + profiling",
+   "exit": 0,
+   "expected": 0,
+   "status": "PASS",
+   "seconds": 11.8,
+   "result": {
+    "model": "content/props/lod/fire_hydrant_l1.glb",
+    "count": 400,
+    "res": "1280x720",
+    "src_geoms": 10,
+    "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+    "modes": {
+     "copies": {
+      "mean_ms": 53.65,
+      "p95_ms": 64.9,
+      "scene_geoms": 4000
+     },
+     "instance": {
+      "mean_ms": 46.36,
+      "p95_ms": 51.54,
+      "scene_geoms": 4000
+     },
+     "flatten": {
+      "mean_ms": 32.83,
+      "p95_ms": 41.57,
+      "scene_geoms": 458
+     },
+     "hardware": {
+      "mean_ms": 33.7,
+      "p95_ms": 37.22,
+      "scene_geoms": 10
+     }
+    }
+   }
+  },
+  {
+   "step": "bullet_physics",
+   "area": "Collision + debris",
+   "exit": 0,
+   "expected": 0,
+   "status": "PASS",
+   "seconds": 0.3,
+   "result": {
+    "collision": {
+     "col_boxes": 4,
+     "box_build_ms": 1.16,
+     "trimesh_triangles": 48,
+     "trimesh_build_ms": 0.07,
+     "rays": 576,
+     "ray_hit_share": 0.849,
+     "hit_height_hist_m": {
+      "0": 144,
+      "10": 201,
+      "16": 144
+     },
+     "sweep_along_street_blocked": false,
+     "sweep_into_block_hit": true,
+     "sweep_into_block_hit_y": 0.0,
+     "sweep_into_block_hit_z": 1.78,
+     "block_front_y": -4.0
+    },
+    "debris": {
+     "pieces": 14,
+     "total_mass_kg": 3744.6,
+     "steps": 240,
+     "step_ms_mean": 0.127,
+     "step_ms_max": 1.099,
+     "fell_through_ground": 0,
+     "at_rest_after": 13,
+     "max_speed_end": 0.225,
+     "spread_m": 17.84
+    },
+    "ok": true
+   }
+  },
+  {
+   "step": "crowd_bench",
+   "area": "AI scaling (profiling)",
+   "exit": 0,
+   "expected": 0,
+   "status": "PASS",
+   "seconds": 1.1,
+   "result": {
+    "layout": "/home/user/yupebis/after-humanity/content/levels/northgate/layout.json",
+    "grid": [
+     160,
+     392
+    ],
+    "cell": 0.5,
+    "walkable_ratio": 0.332,
+    "obstacles_blocked": 95,
+    "nav_build_ms": 0.5,
+    "player": [
+     -5.6,
+     124.1
+    ],
+    "runs": [
+     {
+      "agents": 22,
+      "tiers": {
+       "near": 11,
+       "mid": 4,
+       "far": 7,
+       "hidden": 0
+      },
+      "perception_ms_per_tick": 0.009,
+      "perception_p95_ms": 0.009,
+      "astar_mean_ms": 5.14,
+      "astar_max_ms": 28.86,
+      "budgeted_path_ms_per_frame": 5.14,
+      "burst_path_ms_one_frame": 77.1,
+      "frames_to_serve_burst_at_budget": 15
+     },
+     {
+      "agents": 50,
+      "tiers": {
+       "near": 18,
+       "mid": 18,
+       "far": 14,
+       "hidden": 0
+      },
+      "perception_ms_per_tick": 0.02,
+      "perception_p95_ms": 0.027,
+      "astar_mean_ms": 5.44,
+      "astar_max_ms": 22.49,
+      "budgeted_path_ms_per_frame": 5.44,
+      "burst_path_ms_one_frame": 195.7,
+      "frames_to_serve_burst_at_budget": 36
+     },
+     {
+      "agents": 100,
+      "tiers": {
+       "near": 47,
+       "mid": 24,
+       "far": 29,
+       "hidden": 0
+      },
+      "perception_ms_per_tick": 0.044,
+      "perception_p95_ms": 0.069,
+      "astar_mean_ms": 3.96,
+      "astar_max_ms": 21.66,
+      "budgeted_path_ms_per_frame": 3.96,
+      "burst_path_ms_one_frame": 281.3,
+      "frames_to_serve_burst_at_budget": 71
+     },
+     {
+      "agents": 200,
+      "tiers": {
+       "near": 90,
+       "mid": 53,
+       "far": 57,
+       "hidden": 0
+      },
+      "perception_ms_per_tick": 0.065,
+      "perception_p95_ms": 0.084,
+      "astar_mean_ms": 2.72,
+      "astar_max_ms": 21.07,
+      "budgeted_path_ms_per_frame": 2.72,
+      "burst_path_ms_one_frame": 388.6,
+      "frames_to_serve_burst_at_budget": 143
+     },
+     {
+      "agents": 400,
+      "tiers": {
+       "near": 165,
+       "mid": 113,
+       "far": 122,
+       "hidden": 0
+      },
+      "perception_ms_per_tick": 0.118,
+      "perception_p95_ms": 0.135,
+      "astar_mean_ms": 2.81,
+      "astar_max_ms": 16.92,
+      "budgeted_path_ms_per_frame": 2.81,
+      "burst_path_ms_one_frame": 780.8,
+      "frames_to_serve_burst_at_budget": 278
+     }
+    ]
+   }
+  },
+  {
+   "step": "combat_tables",
+   "area": "Combat invariants",
+   "exit": 0,
+   "expected": 0,
+   "status": "PASS",
+   "seconds": 0.1,
+   "result": null
+  },
+  {
+   "step": "audio_audit",
+   "area": "Audio audit (report only)",
+   "exit": 0,
+   "expected": 0,
+   "status": "PASS",
+   "seconds": 18.2,
+   "result": null
+  },
+  {
+   "step": "canon_lint",
+   "area": "Narrative canon",
+   "exit": 0,
+   "expected": 0,
+   "status": "PASS",
+   "seconds": 0.0,
+   "result": null
+  },
+  {
+   "step": "canon_lint_fixture",
+   "area": "Narrative canon (must catch planted errors)",
+   "exit": 1,
+   "expected": 1,
+   "status": "PASS",
+   "seconds": 0.0,
+   "result": null
+  },
+  {
+   "step": "cinematic_beats",
+   "area": "Cinematic timing",
+   "exit": 0,
+   "expected": 0,
+   "status": "PASS",
+   "seconds": 0.2,
+   "result": {
+    "errors": [],
+    "notes": []
+   }
+  },
+  {
+   "step": "layout_budget",
+   "area": "Streaming budget",
+   "exit": 0,
+   "expected": 0,
+   "status": "PASS",
+   "seconds": 0.1,
+   "result": null
+  },
+  {
+   "step": "session_summary",
+   "area": "Profiling (session)",
+   "exit": 0,
+   "expected": 0,
+   "status": "PASS",
+   "seconds": 0.0,
+   "result": null
+  },
+  {
+   "step": "session_compare_refused",
+   "area": "Profiling (incomparable sessions refused)",
+   "exit": 2,
+   "expected": 2,
+   "status": "PASS",
+   "seconds": 0.0,
+   "result": null
+  },
+  {
+   "step": "pacing_audit",
+   "area": "Horror pacing",
+   "exit": 0,
+   "expected": 0,
+   "status": "PASS",
+   "seconds": 0.0,
+   "result": null
+  },
+  {
+   "step": "image_diff_same",
+   "area": "Screenshot QA",
+   "exit": 0,
+   "expected": 0,
+   "status": "PASS",
+   "seconds": 0.4,
+   "result": {
+    "before": "media/screenshots/d03_after/still_004.0s.png",
+    "after": "media/screenshots/d03_after/still_004.0s.png",
+    "size": [
+     1920,
+     1080
+    ],
+    "mean_abs_diff": 0.0,
+    "changed_share": 0.0,
+    "ssim": 1.0,
+    "bbox": null,
+    "quadrants": {
+     "top_left": 0.0,
+     "top_right": 0.0,
+     "bottom_left": 0.0,
+     "bottom_right": 0.0
+    },
+    "mean_luma_delta": 0.0,
+    "pass": true
+   }
+  },
+  {
+   "step": "image_diff_changed",
+   "area": "Screenshot QA (change detected)",
+   "exit": 1,
+   "expected": 1,
+   "status": "PASS",
+   "seconds": 0.4,
+   "result": {
+    "before": "media/screenshots/d03_build/daniel_refit_old_front.png",
+    "after": "media/screenshots/d03_build/daniel_refit_new_front.png",
+    "size": [
+     900,
+     900
+    ],
+    "mean_abs_diff": 5.009,
+    "changed_share": 0.09486,
+    "ssim": 0.9351,
+    "bbox": [
+     1,
+     0,
+     899,
+     881
+    ],
+    "quadrants": {
+     "top_left": 0.0945,
+     "top_right": 0.121,
+     "bottom_left": 0.0851,
+     "bottom_right": 0.0789
+    },
+    "mean_luma_delta": -2.05,
+    "pass": false,
+    "heatmap": "sandbox/toolchain/out/results/diff_refit.png"
+   }
+  },
+  {
+   "step": "validate_skills",
+   "area": "Skill definitions",
+   "exit": 0,
+   "expected": 0,
+   "status": "PASS",
+   "seconds": 0.1,
+   "result": null
+  },
+  {
+   "step": "el4_env_report",
+   "area": "Third-party: blender-core",
+   "exit": 0,
+   "expected": 0,
+   "status": "PASS",
+   "seconds": 0.7,
+   "result": {
+    "ok": true,
+    "blender": "5.1.2",
+    "python": "3.13.18",
+    "background": true,
+    "file": null,
+    "engines": [
+     "BLENDER_EEVEE",
+     "BLENDER_WORKBENCH",
+     "CYCLES"
+    ],
+    "engine": "BLENDER_EEVEE",
+    "gpu": {
+     "backend": "NONE",
+     "devices": []
+    },
+    "addons_enabled": [
+     "bl_pkg",
+     "cycles",
+     "io_anim_bvh",
+     "io_curve_svg",
+     "io_mesh_uv_layout",
+     "io_scene_fbx",
+     "io_scene_gltf2",
+     "pose_library"
+    ],
+    "rigify_available": true,
+    "units": {
+     "system": "METRIC",
+     "scale_length": 1.0,
+     "length": "METERS"
+    },
+    "color": {
+     "view": "AgX",
+     "look": "None",
+     "display": "sRGB"
+    },
+    "frame_range": [
+     1,
+     250,
+     24
+    ],
+    "objects": {},
+    "data": {
+     "meshes": 0,
+     "materials": 0,
+     "images": 0,
+     "actions": 0,
+     "node_groups": 0,
+     "collections": 0
+    }
+   }
+  },
+  {
+   "step": "el4_mesh_stats",
+   "area": "Third-party: blender-game-optimization",
+   "exit": 0,
+   "expected": 0,
+   "status": "PASS",
+   "seconds": 0.5,
+   "result": {
+    "ok": true,
+    "objects": {
+     "col_bld_0": {
+      "tris": 12,
+      "verts": 8,
+      "materials": 1,
+      "modifiers": [],
+      "uv_maps": 1,
+      "shape_keys": 0
+     },
+     "col_bld_1": {
+      "tris": 12,
+      "verts": 8,
+      "materials": 1,
+      "modifiers": [],
+      "uv_maps": 1,
+      "shape_keys": 0
+     },
+     "col_bld_2": {
+      "tris": 12,
+      "verts": 8,
+      "materials": 1,
+      "modifiers": [],
+      "uv_maps": 1,
+      "shape_keys": 0
+     },
+     "col_sidewalk": {
+      "tris": 12,
+      "verts": 8,
+      "materials": 1,
+      "modifiers": [],
+      "uv_maps": 1,
+      "shape_keys": 0
+     }
+    },
+    "total_tris": 48,
+    "total_verts": 32,
+    "draw_calls_est": 4,
+    "unique_materials": 2,
+    "textures": [
+     {
+      "name": "asphalt_02_rough_1k.jpg",
+      "size": [
+       0,
+       0
+      ],
+      "mb": 0.0
+     },
+     {
+      "name": "asphalt_02_nor_1k.jpg",
+      "size": [
+       0,
+       0
+      ],
+      "mb": 0.0
+     },
+     {
+      "name": "asphalt_02_diff_1k.jpg",
+      "size": [
+       0,
+       0
+      ],
+      "mb": 0.0
+     }
+    ],
+    "texture_vram_mb_uncompressed": 0.0,
+    "bones": 0,
+    "kind": "prop",
+    "budget": {
+     "name": "pc",
+     "limits": {
+      "char_tris": 150000,
+      "prop_tris": 50000,
+      "materials": 6,
+      "tex": 4096,
+      "bones": 300
+     },
+     "over": [],
+     "pass": true
+    }
+   }
+  },
+  {
+   "step": "el4_make_lods",
+   "area": "Third-party: blender-game-optimization",
+   "exit": 0,
+   "expected": 0,
+   "status": "PASS",
+   "seconds": 0.6,
+   "result": {
+    "ok": true,
+    "lods": {
+     "col_bld_0": {
+      "LOD0": 12,
+      "LOD1": 6,
+      "LOD2": 2,
+      "LOD3": 2
+     },
+     "col_bld_1": {
+      "LOD0": 12,
+      "LOD1": 6,
+      "LOD2": 2,
+      "LOD3": 2
+     },
+     "col_bld_2": {
+      "LOD0": 12,
+      "LOD1": 6,
+      "LOD2": 2,
+      "LOD3": 2
+     },
+     "col_sidewalk": {
+      "LOD0": 12,
+      "LOD1": 6,
+      "LOD2": 2,
+      "LOD3": 2
+     }
+    },
+    "screen_size_hint": {
+     "LOD1": 0.5,
+     "LOD2": 0.25,
+     "LOD3": 0.125
+    },
+    "note": "check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter"
+   }
+  },
+  {
+   "step": "el4_qa_check",
+   "area": "Third-party: blender-asset-qa",
+   "exit": 0,
+   "expected": 0,
+   "status": "PASS",
+   "seconds": 0.6,
+   "result": {
+    "ok": true,
+    "pass": false,
+    "errors": [
+     "sidewalk: missing texture file '//../../../../../../../../sandbox/toolchain/out/tex/asphalt_02_diff_1k.jpg'",
+     "sidewalk: missing texture file '//../../../../../../../../sandbox/toolchain/out/tex/asphalt_02_nor_1k.jpg'",
+     "sidewalk: missing texture file '//../../../../../../../../sandbox/toolchain/out/tex/asphalt_02_rough_1k.jpg'"
+    ],
+    "warnings": [
+     "col_bld_0: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+     "col_sidewalk: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+     "hidden back-to-back faces: col_bld_0<->col_sidewalk (2 pairs) - delete to save tris",
+     "hidden back-to-back faces: col_bld_2<->col_sidewalk (2 pairs) - delete to save tris"
+    ],
+    "ground_z": 0.0,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [
+     {
+      "where": "col_bld_0<->col_sidewalk",
+      "tri_pairs": 2
+     },
+     {
+      "where": "col_bld_2<->col_sidewalk",
+      "tri_pairs": 2
+     }
+    ],
+    "enclosed": [],
+    "objects": {
+     "col_bld_0": {
+      "verts": 8,
+      "faces": 6,
+      "tris": 12,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "materials": 1,
+      "uv_maps": 1,
+      "uv_oob_pct": 75.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 100.0,
+      "uv_coverage_pct": 100.0
+     },
+     "col_bld_1": {
+      "verts": 8,
+      "faces": 6,
+      "tris": 12,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "materials": 1,
+      "uv_maps": 1,
+      "uv_oob_pct": 91.67,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.0,
+      "uv_coverage_pct": 100.0
+     },
+     "col_bld_2": {
+      "verts": 8,
+      "faces": 6,
+      "tris": 12,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "materials": 1,
+      "uv_maps": 1,
+      "uv_oob_pct": 91.67,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.0,
+      "uv_coverage_pct": 100.0
+     },
+     "col_sidewalk": {
+      "verts": 8,
+      "faces": 6,
+      "tris": 12,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "materials": 1,
+      "uv_maps": 1,
+      "uv_oob_pct": 75.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 100.0,
+      "uv_coverage_pct": 7.8
+     }
+    }
+   }
+  },
+  {
+   "step": "el4_rigify_build",
+   "area": "Third-party: blender-character-rigging",
+   "exit": 0,
+   "expected": 0,
+   "status": "PASS",
+   "seconds": 0.7,
+   "result": {
+    "ok": true,
+    "metarig": "metarig",
+    "rig": "rig",
+    "bones": 222,
+    "deform_bones": 35,
+    "game_skeleton": {
+     "name": "GAME_rig",
+     "bones": 36,
+     "retargeted_meshes": []
+    }
+   }
+  },
+  {
+   "step": "el4_shapekeys",
+   "area": "Third-party: blender-facial-shapekeys",
+   "exit": 0,
+   "expected": 0,
+   "status": "PASS",
+   "seconds": 0.5,
+   "result": {
+    "ok": true,
+    "visemes": 15,
+    "arkit": 52
+   }
+  }
+ ]
+}

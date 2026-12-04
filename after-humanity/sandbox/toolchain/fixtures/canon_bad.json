@@ -1,0 +1,23 @@
+{
+ "_chapter": 2,
+ "bad_reveal": {
+  "title": "Note",
+  "body": "Everyone knows Daniel Kane released the virus from the lab."
+ },
+ "bad_brand": {
+  "title": "Flyer",
+  "body": "Free coffee at Starbucks on Fifth, London."
+ },
+ "bad_voice": {
+  "title": "Tape",
+  "body": "The voice on the tape was your own voice all along."
+ },
+ "bad_long": {
+  "title": "Long",
+  "body": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word"
+ },
+ "good": {
+  "title": "Shelter notice",
+  "body": "Northgate shelter closed. Go to Gate 3. Do not wait for buses."
+ }
+}
