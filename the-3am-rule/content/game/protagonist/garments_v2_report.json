@@ -1,0 +1,120 @@
+{
+ "jacket": {
+  "cuts": {
+   "cuff_L": 848,
+   "cuff_R": 835,
+   "hem": 12546,
+   "neck": 2265,
+   "membrane_resting_frac": 0.511,
+   "front": 200,
+   "snapped": 328,
+   "drape": {
+    "frames": 48,
+    "seconds": 28.2,
+    "moved_mm_mean": 10.3,
+    "moved_mm_max": 29.8
+   }
+  },
+  "components_after": 1,
+  "manifold": {
+   "welded_coincident": 3,
+   "nonmanifold_edges": 0,
+   "bowtie": 0,
+   "nonmanifold_verts_after": 0,
+   "bad_boundary_verts": 0
+  },
+  "quadriflow": {
+   "result": [
+    "FINISHED"
+   ],
+   "input_prep": [
+    "asis"
+   ],
+   "faces": 8288,
+   "quads": 8288
+  },
+  "jag_mm_p95_before_retopo": [
+   4.359,
+   6.791,
+   7.128
+  ],
+  "jag_mm_p95_after_retopo": [
+   6.682,
+   2.215,
+   5.209
+  ],
+  "seconds": 51.0,
+  "construction": {
+   "collar_faces": 384,
+   "rib_faces": 788,
+   "tape_faces": 105,
+   "zip_teeth": 255,
+   "stitch_segments": 501,
+   "stitch_tris": 9032,
+   "tris": {
+    "Jacket": 35108,
+    "Zipper": 3096,
+    "Jacket_Stitches": 9032
+   }
+  }
+ },
+ "jeans": {
+  "cuts": {
+   "waist": 14163,
+   "hem": 1858,
+   "membrane_resting_frac": 0.782,
+   "snapped": 186,
+   "drape": {
+    "frames": 48,
+    "seconds": 29.7,
+    "moved_mm_mean": 22.7,
+    "moved_mm_max": 91.2
+   },
+   "waistband_faces": 330,
+   "stitch_segments": 614,
+   "belt_loops": 5
+  },
+  "manifold": {
+   "welded_coincident": 1,
+   "nonmanifold_edges": 0,
+   "bowtie": 1,
+   "nonmanifold_verts_after": 1,
+   "bad_boundary_verts": 0
+  },
+  "quadriflow": {
+   "result": [
+    "FINISHED"
+   ],
+   "input_prep": [
+    "asis"
+   ],
+   "faces": 6729,
+   "quads": 6729
+  },
+  "jag_mm_p90": [
+   2.155,
+   2.273,
+   1.252
+  ],
+  "tris": {
+   "Jeans": 26916,
+   "Jeans_Stitches": 15296,
+   "Jeans_Rivets": 252,
+   "Jeans_BeltLoops": 60
+  },
+  "seconds": 48.8
+ },
+ "removed_hidden_objects": [
+  "Button_0",
+  "Button_1",
+  "Button_2",
+  "Button_3",
+  "Button_4",
+  "Button_5",
+  "Shirt"
+ ],
+ "body_mask": {
+  "hidden_verts": 17832,
+  "was": 18286
+ }
+}

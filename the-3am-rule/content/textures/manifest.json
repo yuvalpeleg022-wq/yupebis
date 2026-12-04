@@ -206,6 +206,29 @@
   "source": "3D AI Studio Patina text-to-material (owner account)",
   "task_id": "c713a9ba-93db-4bb9-94cd-39f1993d12f6"
  },
+ "rib_knit": {
+  "maps": {
+   "basecolor": {
+    "bytes": 2026357,
+    "sha256": "69d5bafc9712cc84"
+   },
+   "height": {
+    "bytes": 666611,
+    "sha256": "85c8865b464d8b72"
+   },
+   "normal": {
+    "bytes": 2314181,
+    "sha256": "f2d1439eacae0b96"
+   },
+   "roughness": {
+    "bytes": 807512,
+    "sha256": "66452176d5415718"
+   }
+  },
+  "prompt_start": "Close-up of dark charcoal 2x2 rib knit fabric, tight vertical knitted ribs as used on bomber jacket waistbands",
+  "source": "3D AI Studio Patina text-to-material (owner account)",
+  "task_id": "66e7999a-4711-490c-8539-cced771c4001"
+ },
  "soil": {
   "maps": {
    "basecolor": {

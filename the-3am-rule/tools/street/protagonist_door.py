@@ -69,6 +69,15 @@ def boxobj(name, lo, hi, m, parent=None):
     bmesh.ops.create_cube(bm, size=1.0)
     for v in bm.verts:
         v.co = Vector([lo[i] + (v.co[i] + 0.5) * (hi[i] - lo[i]) for i in range(3)])
+    # box-projected UVs (1 unit = 1 m): without UVs the exporter writes no tangents and simplepbr's normal-map path
+    # shades these parts NaN-black in the engine (seen as a black, ragged doorway)
+    uv = bm.loops.layers.uv.new("UVMap")
+    for f in bm.faces:
+        n = f.normal
+        ax = max(range(3), key=lambda i: abs(n[i]))
+        a, b = [(1, 2), (0, 2), (0, 1)][ax]
+        for lp in f.loops:
+            lp[uv].uv = (lp.vert.co[a], lp.vert.co[b])
     bm.to_mesh(me)
     bm.free()
     ob = bpy.data.objects.new(name, me)
@@ -95,15 +104,14 @@ jd = 0.16                                                      # wall thickness 
 parts += [boxobj("JambL", (x0 - 0.02, yf, z0), (x0, yf + jd, zt), trim),
           boxobj("JambR", (x1, yf, z0), (x1 + 0.02, yf + jd, zt), trim),
           boxobj("JambH", (x0, yf, zt), (x1, yf + jd, zt + 0.02), trim)]
-# a short hall: three walls, floor, ceiling (normals face in)
+# a short hall: back + side walls, floor, ceiling
 hy0, hy1 = yf + jd, yf + jd + 2.6
 hx0, hx1 = cx - 0.75, cx + 1.25
 parts += [boxobj("HallBack", (hx0, hy1, z0), (hx1, hy1 + 0.05, z0 + 2.5), hall),
           boxobj("HallL", (hx0 - 0.05, hy0, z0), (hx0, hy1, z0 + 2.5), hall),
           boxobj("HallR", (hx1, hy0, z0), (hx1 + 0.05, hy1, z0 + 2.5), hall),
           boxobj("HallFloor", (hx0, hy0, z0 - 0.05), (hx1, hy1, z0), floor),
-          boxobj("HallCeil", (hx0, hy0, z0 + 2.5), (hx1, hy1, z0 + 2.55), hall),
-          boxobj("HallFront", (hx0, hy0, z0), (hx1, hy0 + 0.04, z0 + 2.5), hall)]
+          boxobj("HallCeil", (hx0, hy0, z0 + 2.5), (hx1, hy1, z0 + 2.55), hall)]     # no front wall: the facade is it
 # leaf: hinge at the left jamb, inner face of the wall; four raised panels on the street side
 hinge = bpy.data.objects.new("DoorHinge", None)
 bpy.context.scene.collection.objects.link(hinge)
@@ -116,6 +124,7 @@ for i, (px, pz, pw, ph) in enumerate(((0.12, 0.12, 0.29, 0.78), (lw - 0.41, 0.12
 knob = bpy.ops.mesh.primitive_uv_sphere_add(radius=0.03, location=(lw - 0.08, -0.05, 0.95))
 kb = bpy.context.active_object
 kb.data.materials.append(brass)
+kb.data.uv_layers.new(name="UVMap") if not kb.data.uv_layers else None
 kb.parent = hinge
 boxobj("Rose", (lw - 0.1, -0.012, 0.93), (lw - 0.06, 0.0, 0.97), brass, hinge)
 hinge.rotation_euler = (0, 0, math.radians(OPEN_DEG))         # +Z rotation carries the latch edge to +Y: inward (QA caught -Z swinging it out)

@@ -22,6 +22,7 @@ MATERIALS = {
  "ceramic_tile": ("9216754a-cd1c-429b-94e6-e2c301c2b2c8", "Realistic white ceramic square bathroom tiles 15 cm"),
  "carpet": ("4c9e6fc9-1c9f-4dc0-8f5d-ae4722a61cec", "Realistic dull beige low-pile carpet, slightly worn, tileable"),
  "wood_siding": ("62192bdc-290b-4bc2-a0d5-b02fd6b81447", "Realistic painted horizontal wooden lap siding, muted"),
+ "rib_knit": ("66e7999a-4711-490c-8539-cced771c4001", "Close-up of dark charcoal 2x2 rib knit fabric, tight vertical knitted ribs as used on bomber jacket waistbands"),
  "soil": ("47dc979d-dbe3-422f-8429-81cb6ec51b20", "Realistic dark garden soil with mulch and small wet leaves"),
 }
 MAPS = [("basecolor", 1), ("normal", 2), ("roughness", 3), ("height", 5)]
