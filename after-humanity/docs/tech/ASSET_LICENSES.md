@@ -20,6 +20,13 @@ No assets from other games, films or franchises are used.
 | Recorder voice treatment, mixing | ffmpeg filters in `tools/audio/build_audio.py` | Original processing |
 | Fonts: Inter | `content/fonts/Inter-*.otf` | SIL Open Font License 1.1 (`LICENSE-Inter.txt`) |
 | Fonts: DejaVu Serif / Sans Mono | `content/fonts/DejaVu*.ttf` | Bitstream Vera / DejaVu license (`LICENSE-DejaVu.txt`) |
+| **Chapter 2 (Northgate):** district geometry — 182 buildings, streets, kerbs, terrace, exit kiosk and stairwell, checkpoint, fences, street furniture | Built procedurally in Blender by `tools/blender/city/build_city.py` from the master plan (`tools/city/northgate_plan.py`) | Original (project) |
+| Chapter 2 PBR surfaces (29: asphalt, pavers, brick, plaster, cladding, shutters, gravel, debris...), 19 street props (road barrier, hydrant, chain-link fence, poles, bins, payphone, flood lights, barrels, crates...), 2 overcast HDRIs (sky) | [Poly Haven](https://polyhaven.com), list in `tools/assets/polyhaven_city_manifest.json`; LOD copies in `content/props/lod/` (`tools/assets/make_lods.py`) | **CC0 1.0** |
+| Chapter 2 texture atlases: facade window atlases, window interiors, shop signs, road markings, decals, quarantine notices, posters, graffiti, smoke sprites, skyline tower | Generated with Pillow/numpy by `tools/city/city_textures.py` from the CC0 maps above; all text fictional | Original (project), derived from CC0 |
+| Chapter 2 vehicles (sedan, hatchback, van, police car, ambulance, military truck, bus) | **3D AI Studio** Prism 3.1 text-to-3D, generated for this project; decimated and re-scaled by `tools/assets/optimize_vehicles.py` | Generated on the user's 3D AI Studio account; outputs owned by the account holder per 3D AI Studio terms |
+| Chapter 2 street infected (4 variants + LOD copies) | Derived from the project's own CC0-MakeHuman-based characters (blended body/rig, re-painted clothing, grime and blood) by `tools/blender/human/street_infected.py` | Original (project), derived from CC0 + the project's own character assets |
+| Chapter 2 voice lines (6 + 2 alternates) and sound effects/ambiences (13) | **3D AI Studio** *Voice Expressive* / *Sound Effects*; URLs in `tools/audio/audio_sources.tsv` | 3D AI Studio: "cleared for commercial use" |
+| Chapter 2 smoke/fire sprites at runtime | Procedural value noise in `game/world/city_runtime.py` | Original (project) |
 | Engine/runtime | Panda3D (BSD-3), panda3d-simplepbr (BSD-3), panda3d-gltf (BSD-3), Bullet (zlib) | permissive |
 | Content tools | Blender 5.1 `bpy` (GPL — tool only, not shipped), espeak-ng (GPL — tool only), ffmpeg (LGPL/GPL — tool only), OpenCV / SciPy (BSD — tool only) | used offline in the pipeline |
 
