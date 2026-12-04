@@ -11,9 +11,9 @@
   "Socks": {
    "region_verts": 1422,
    "vertex_groups": 73,
-   "covered_verts": 82,
-   "poke_verts": 81,
-   "poke_max_m": 0.0974,
+   "covered_verts": 70,
+   "poke_verts": 69,
+   "poke_max_m": 0.09744,
    "non_def_groups": []
   },
   "Jeans": {
@@ -27,29 +27,30 @@
   "Shirt": {
    "region_verts": 12194,
    "vertex_groups": 73,
-   "covered_verts": 560,
-   "poke_verts": 124,
-   "poke_max_m": 0.09956,
+   "covered_verts": 471,
+   "poke_verts": 105,
+   "poke_max_m": 0.09882,
    "non_def_groups": []
   },
   "Jacket": {
    "region_verts": 13000,
    "vertex_groups": 73,
-   "covered_verts": 629,
-   "poke_verts": 124,
-   "poke_max_m": 0.09909,
+   "covered_verts": 558,
+   "poke_verts": 113,
+   "poke_max_m": 0.09911,
    "non_def_groups": []
   }
  },
  "hang": {
   "Jeans": [
-   4929,
+   4838,
    5318
   ],
-  "Shirt": 5243,
-  "Jacket": 5602
+  "Shirt": 5227,
+  "Jacket": 5610
  },
- "jacket_open_front_faces_removed": 427,
+ "jacket_front_edge_smoothed": 638,
+ "jacket_open_front_faces_removed": 423,
  "buttons": 6,
  "zipper_tapes": 2,
  "shoe_L": {
@@ -66,38 +67,38 @@
   "1": {
    "Socks": 0,
    "Jeans": 0,
-   "Shirt": 124,
-   "Jacket": 124
+   "Shirt": 105,
+   "Jacket": 93
   },
   "10": {
    "Socks": 0,
    "Jeans": 0,
-   "Shirt": 130,
-   "Jacket": 124
+   "Shirt": 109,
+   "Jacket": 91
   },
   "20": {
    "Socks": 0,
-   "Jeans": 1393,
-   "Shirt": 113,
-   "Jacket": 118
+   "Jeans": 1364,
+   "Shirt": 97,
+   "Jacket": 101
   },
   "30": {
    "Socks": 0,
    "Jeans": 0,
-   "Shirt": 124,
-   "Jacket": 124
+   "Shirt": 105,
+   "Jacket": 93
   },
   "40": {
    "Socks": 0,
    "Jeans": 0,
-   "Shirt": 124,
-   "Jacket": 124
+   "Shirt": 105,
+   "Jacket": 93
   },
   "50": {
    "Socks": 0,
    "Jeans": 0,
-   "Shirt": 144,
-   "Jacket": 127
+   "Shirt": 127,
+   "Jacket": 95
   }
  },
  "tris": {
@@ -108,7 +109,7 @@
   "Button_3": 44,
   "Button_4": 44,
   "Button_5": 44,
-  "Jacket": 24598,
+  "Jacket": 24606,
   "Jeans": 25300,
   "Shirt": 23852,
   "Shoe.L": 5998,
@@ -246,8 +247,8 @@
   "WGT-rig_VIS_thigh_ik_pole.R": 0,
   "WGT-rig_VIS_upper_arm_ik_pole.L": 0,
   "WGT-rig_VIS_upper_arm_ik_pole.R": 0,
-  "Zipper.L": 232,
-  "Zipper.R": 240
+  "Zipper.L": 216,
+  "Zipper.R": 232
  },
- "seconds": 50.6
+ "seconds": 57.9
 }

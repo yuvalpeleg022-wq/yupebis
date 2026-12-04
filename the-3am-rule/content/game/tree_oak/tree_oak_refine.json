@@ -1,0 +1,86 @@
+{
+ "name": "tree_oak",
+ "source": "content/source/ai/tree_oak.glb",
+ "1_inspection": {
+  "tris": 1398082,
+  "verts": 773809,
+  "non_manifold_edges": 145000,
+  "loose_verts": 0,
+  "dims": [
+   0.8642,
+   0.8496,
+   1.0
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "2_topology": {
+  "merged_verts": null,
+  "removed_loose": 0,
+  "tris_after": 25000
+ },
+ "3_uv": {
+  "ok": true,
+  "uv_area_sum": 0.3283,
+  "faces_outside_0_1": 0,
+  "cell_coverage": 0.2585,
+  "overlap_estimate": 0.213
+ },
+ "4_pbr": {
+  "textures": {
+   "Color": {
+    "from": 2048,
+    "to": 1024,
+    "space": "sRGB"
+   },
+   "NormalGL": {
+    "from": 2048,
+    "to": 1024,
+    "space": "Non-Color"
+   },
+   "ORM": {
+    "from": 2048,
+    "to": 1024,
+    "space": "Non-Color"
+   }
+  },
+  "roughness_linked": true,
+  "normal_linked": true
+ },
+ "5_placement": {
+  "scale": 10.993,
+  "dims_m": [
+   9.516,
+   9.357,
+   11.0
+  ]
+ },
+ "post_inspection": {
+  "tris": 25000,
+  "verts": 12232,
+  "non_manifold_edges": 0,
+  "loose_verts": 0,
+  "dims": [
+   9.5157,
+   9.3568,
+   11.0
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "export": {
+  "lod0": "content/game/tree_oak/tree_oak.glb",
+  "lod0_bytes": 1845984,
+  "lod1_tris": 6250,
+  "lod1_bytes": 849600,
+  "collision": "hull",
+  "collision_bytes": 54796
+ },
+ "qa_sheet": "content/game/tree_oak/tree_oak_qa.png",
+ "seconds": 47.0,
+ "ok": true
+}

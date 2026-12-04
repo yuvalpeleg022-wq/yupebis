@@ -2,3 +2,4 @@ content/source/ai/*.glb
 build/
 __pycache__/
 save/
+content/game/sky/*.exr

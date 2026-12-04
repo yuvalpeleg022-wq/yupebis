@@ -1,0 +1,86 @@
+{
+ "name": "tricycle",
+ "source": "content/source/ai/tricycle.glb",
+ "1_inspection": {
+  "tris": 1484822,
+  "verts": 763068,
+  "non_manifold_edges": 41064,
+  "loose_verts": 0,
+  "dims": [
+   1.0,
+   0.6095,
+   0.757
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "2_topology": {
+  "merged_verts": null,
+  "removed_loose": 0,
+  "tris_after": 5000
+ },
+ "3_uv": {
+  "ok": true,
+  "uv_area_sum": 0.5192,
+  "faces_outside_0_1": 0,
+  "cell_coverage": 0.0749,
+  "overlap_estimate": 0.856
+ },
+ "4_pbr": {
+  "textures": {
+   "Color": {
+    "from": 2048,
+    "to": 512,
+    "space": "sRGB"
+   },
+   "NormalGL": {
+    "from": 2048,
+    "to": 512,
+    "space": "Non-Color"
+   },
+   "ORM": {
+    "from": 2048,
+    "to": 512,
+    "space": "Non-Color"
+   }
+  },
+  "roughness_linked": true,
+  "normal_linked": true
+ },
+ "5_placement": {
+  "scale": 0.7255,
+  "dims_m": [
+   0.726,
+   0.441,
+   0.55
+  ]
+ },
+ "post_inspection": {
+  "tris": 5000,
+  "verts": 2490,
+  "non_manifold_edges": 0,
+  "loose_verts": 0,
+  "dims": [
+   0.726,
+   0.4409,
+   0.55
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "export": {
+  "lod0": "content/game/tricycle/tricycle.glb",
+  "lod0_bytes": 305848,
+  "lod1_tris": 1250,
+  "lod1_bytes": 153484,
+  "collision": "box",
+  "collision_bytes": 2344
+ },
+ "qa_sheet": "content/game/tricycle/tricycle_qa.png",
+ "seconds": 45.0,
+ "ok": true
+}

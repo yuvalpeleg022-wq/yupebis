@@ -1,0 +1,75 @@
+[
+ {
+  "file": "amb/amb_rain_street_loop.wav",
+  "task_id": "a1a78b54-9786-4652-8ce9-05fd610c1467-0",
+  "tool": "3D AI Studio generate_sound_effect",
+  "prompt": "Steady moderate rain falling on a quiet suburban street at night, rain on asphalt and lawns, soft patter on car roofs, water trickling into a storm drain, no thunder, no voices, wide stereo ambience",
+  "seconds": 22,
+  "loop": true,
+  "licence": "3D AI Studio output, cleared for commercial use (tool terms)"
+ },
+ {
+  "file": "amb/amb_town_distant_loop.wav",
+  "task_id": "10d37ade-8eb6-41d4-a3dc-183a94dfdccc-0",
+  "tool": "3D AI Studio generate_sound_effect",
+  "prompt": "Very distant late-night town ambience: faint low rumble of a far highway, an occasional single car passing several streets away, low electrical hum of the town, no voices, no music, no rain, calm and sparse",
+  "seconds": 22,
+  "loop": true,
+  "licence": "3D AI Studio output, cleared for commercial use (tool terms)"
+ },
+ {
+  "file": "world/sfx_streetlight_buzz_loop.wav",
+  "task_id": "a97f6bb0-a7c0-4b5b-92bd-8b3f5b9809e2-0",
+  "tool": "3D AI Studio generate_sound_effect",
+  "prompt": "Low steady electrical buzz of an old outdoor streetlight fixture heard from directly underneath, 60 Hz mains hum with faint high-frequency ballast whine, occasional very slight flutter, no rain, no other sounds",
+  "seconds": 12,
+  "loop": true,
+  "licence": "3D AI Studio output, cleared for commercial use (tool terms)"
+ },
+ {
+  "file": "foley/fs_wet_concrete_00.wav",
+  "task_id": "7b3107be-038d-41bf-8980-cc65a81847d9-0",
+  "tool": "3D AI Studio generate_sound_effect",
+  "prompt": "Single footstep, man's leather-soled casual shoe stepping on a wet concrete sidewalk, small splash of a thin water film, close-miked, dry outdoor space, one-shot",
+  "seconds": 0.8,
+  "loop": false,
+  "licence": "3D AI Studio output, cleared for commercial use (tool terms)"
+ },
+ {
+  "file": "foley/fs_wet_concrete_01.wav",
+  "task_id": "7b3107be-038d-41bf-8980-cc65a81847d9-1",
+  "tool": "3D AI Studio generate_sound_effect",
+  "prompt": "Single footstep, man's leather-soled casual shoe stepping on a wet concrete sidewalk, small splash of a thin water film, close-miked, dry outdoor space, one-shot",
+  "seconds": 0.8,
+  "loop": false,
+  "licence": "3D AI Studio output, cleared for commercial use (tool terms)"
+ },
+ {
+  "file": "foley/fs_wet_concrete_02.wav",
+  "task_id": "7b3107be-038d-41bf-8980-cc65a81847d9-2",
+  "tool": "3D AI Studio generate_sound_effect",
+  "prompt": "Single footstep, man's leather-soled casual shoe stepping on a wet concrete sidewalk, small splash of a thin water film, close-miked, dry outdoor space, one-shot",
+  "seconds": 0.8,
+  "loop": false,
+  "licence": "3D AI Studio output, cleared for commercial use (tool terms)"
+ },
+ {
+  "file": "foley/fs_wet_concrete_03.wav",
+  "task_id": "7b3107be-038d-41bf-8980-cc65a81847d9-3",
+  "tool": "3D AI Studio generate_sound_effect",
+  "prompt": "Single footstep, man's leather-soled casual shoe stepping on a wet concrete sidewalk, small splash of a thin water film, close-miked, dry outdoor space, one-shot",
+  "seconds": 0.8,
+  "loop": false,
+  "licence": "3D AI Studio output, cleared for commercial use (tool terms)"
+ },
+ {
+  "file": "voice/vo_pipeline_test_keys.wav",
+  "task_id": "1afc30cf-a735-4bdb-ae8b-f1804047c5d5-0",
+  "tool": "3D AI Studio generate_speech (built-in voice 'Chris', no cloning)",
+  "prompt": "[tired, quietly, to himself] Okay... keys. [short pause] Where did I put the keys.",
+  "seconds": 4.32,
+  "loop": false,
+  "licence": "3D AI Studio output, cleared for commercial use (tool terms)",
+  "purpose": "voice pipeline test line, not narrative"
+ }
+]

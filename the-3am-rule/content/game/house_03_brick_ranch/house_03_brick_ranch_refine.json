@@ -52,8 +52,8 @@
  "5_placement": {
   "scale": 11.9967,
   "dims_m": [
-   9.357,
    11.997,
+   9.357,
    5.6
   ]
  },
@@ -63,8 +63,8 @@
   "non_manifold_edges": 0,
   "loose_verts": 0,
   "dims": [
-   9.3574,
    11.9965,
+   9.3574,
    5.6
   ],
   "materials": 1,
@@ -81,6 +81,6 @@
   "collision_bytes": 2340
  },
  "qa_sheet": "content/game/house_03_brick_ranch/house_03_brick_ranch_qa.png",
- "seconds": 41.9,
+ "seconds": 44.4,
  "ok": true
 }

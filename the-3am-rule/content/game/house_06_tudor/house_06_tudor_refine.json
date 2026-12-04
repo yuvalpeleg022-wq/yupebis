@@ -2,13 +2,13 @@
  "name": "house_06_tudor",
  "source": "content/source/ai/house_06_tudor.glb",
  "1_inspection": {
-  "tris": 1447920,
-  "verts": 749601,
-  "non_manifold_edges": 50776,
+  "tris": 1432924,
+  "verts": 750577,
+  "non_manifold_edges": 67214,
   "loose_verts": 0,
   "dims": [
-   0.8736,
-   0.7059,
+   0.8827,
+   0.9977,
    1.0
   ],
   "materials": 1,
@@ -23,10 +23,10 @@
  },
  "3_uv": {
   "ok": true,
-  "uv_area_sum": 0.5678,
+  "uv_area_sum": 0.5177,
   "faces_outside_0_1": 0,
-  "cell_coverage": 0.3334,
-  "overlap_estimate": 0.413
+  "cell_coverage": 0.2738,
+  "overlap_estimate": 0.471
  },
  "4_pbr": {
   "textures": {
@@ -50,21 +50,21 @@
   "normal_linked": true
  },
  "5_placement": {
-  "scale": 9.1994,
+  "scale": 9.2005,
   "dims_m": [
-   8.038,
-   6.493,
+   9.181,
+   8.119,
    9.2
   ]
  },
  "post_inspection": {
   "tris": 40000,
-  "verts": 19974,
+  "verts": 19868,
   "non_manifold_edges": 0,
   "loose_verts": 0,
   "dims": [
-   8.0385,
-   6.493,
+   9.1805,
+   8.119,
    9.2
   ],
   "materials": 1,
@@ -74,13 +74,13 @@
  },
  "export": {
   "lod0": "content/game/house_06_tudor/house_06_tudor.glb",
-  "lod0_bytes": 3470744,
+  "lod0_bytes": 4372352,
   "lod1_tris": 10000,
-  "lod1_bytes": 2410108,
+  "lod1_bytes": 3216960,
   "collision": "box",
   "collision_bytes": 2344
  },
  "qa_sheet": "content/game/house_06_tudor/house_06_tudor_qa.png",
- "seconds": 41.5,
+ "seconds": 43.0,
  "ok": true
 }

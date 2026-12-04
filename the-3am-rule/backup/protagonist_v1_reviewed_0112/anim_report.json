@@ -1,0 +1,109 @@
+{
+ "fps": 30,
+ "clips": {
+  "Idle": {
+   "frames": 90,
+   "seconds": 3.0,
+   "loop": true,
+   "root_speed_mps": 0.0,
+   "slip_mm_max": 0.01,
+   "slip_mm_p95": 0.01,
+   "penetration_mm_max": 0.1
+  },
+  "Walk": {
+   "frames": 30,
+   "seconds": 1.0,
+   "loop": true,
+   "root_speed_mps": 1.25,
+   "slip_mm_max": 19.46,
+   "slip_mm_p95": 3.79,
+   "penetration_mm_max": 1.0
+  },
+  "Run": {
+   "frames": 20,
+   "seconds": 0.67,
+   "loop": true,
+   "root_speed_mps": 3.4,
+   "slip_mm_max": 1.2,
+   "slip_mm_p95": 1.12,
+   "penetration_mm_max": 0.9
+  },
+  "CrouchIdle": {
+   "frames": 90,
+   "seconds": 3.0,
+   "loop": true,
+   "root_speed_mps": 0.0,
+   "slip_mm_max": 0.0,
+   "slip_mm_p95": 0.0,
+   "penetration_mm_max": 0.0
+  },
+  "CrouchWalk": {
+   "frames": 36,
+   "seconds": 1.2,
+   "loop": true,
+   "root_speed_mps": 0.6,
+   "slip_mm_max": 15.08,
+   "slip_mm_p95": 0.63,
+   "penetration_mm_max": 0.8
+  },
+  "LookBack": {
+   "frames": 75,
+   "seconds": 2.5,
+   "loop": false,
+   "root_speed_mps": 0.0,
+   "slip_mm_max": 0.0,
+   "slip_mm_p95": 0.0,
+   "penetration_mm_max": 0.0
+  },
+  "OpenDoor": {
+   "frames": 45,
+   "seconds": 1.5,
+   "loop": false,
+   "root_speed_mps": 0.0,
+   "slip_mm_max": 0.02,
+   "slip_mm_p95": 0.01,
+   "penetration_mm_max": 0.1
+  },
+  "PickUp": {
+   "frames": 54,
+   "seconds": 1.8,
+   "loop": false,
+   "root_speed_mps": 0.0,
+   "slip_mm_max": 4.09,
+   "slip_mm_p95": 3.21,
+   "penetration_mm_max": 0.0
+  },
+  "CurtainPull": {
+   "frames": 42,
+   "seconds": 1.4,
+   "loop": false,
+   "root_speed_mps": 0.0,
+   "slip_mm_max": 0.0,
+   "slip_mm_p95": 0.0,
+   "penetration_mm_max": 0.0
+  },
+  "HoldPhone": {
+   "frames": 90,
+   "seconds": 3.0,
+   "loop": true,
+   "root_speed_mps": 0.0,
+   "slip_mm_max": 0.01,
+   "slip_mm_p95": 0.01,
+   "penetration_mm_max": 0.1
+  },
+  "FearStartle": {
+   "frames": 54,
+   "seconds": 1.8,
+   "loop": false,
+   "root_speed_mps": 0.0,
+   "slip_mm_max": 2.5,
+   "slip_mm_p95": 0.01,
+   "penetration_mm_max": 0.1
+  }
+ },
+ "shoe_toe_verts": {
+  "L": 1477,
+  "R": 1422
+ },
+ "seconds": 580.8
+}

@@ -102,7 +102,7 @@ class Poser:
 def arms_down(P, swing_l=0.0, swing_r=0.0, elbow=12.0, relax=1.0):
     """Arms from the A-pose to hanging at the sides; swing (+ forward) in degrees; elbow bend forward."""
     for s, sg, sw in (("L", 1, swing_l), ("R", -1, swing_r)):
-        P.turn(f"upper_arm_fk.{s}", (0, 1, 0), sg * 19.0 * relax)          # bring the arm in to the body
+        P.turn(f"upper_arm_fk.{s}", (0, 1, 0), sg * 25.0 * relax)          # bring the arm in to the body (QA: 19 left the arms flared)
         P.turn(f"upper_arm_fk.{s}", (1, 0, 0), -sw)                        # swing forward = toward -Y
         P.turn(f"forearm_fk.{s}", (1, 0, 0), -(elbow + max(0.0, sw) * 0.5))
         P.turn(f"hand_fk.{s}", (0, 0, 1), sg * -8.0)
@@ -169,8 +169,11 @@ def gait(P, f, n, speed, stance, lift, bob, lean, arm, elbow, crouch=0.0, width=
     for s in ("L", "R"):
         pos, pitch, piv = feet[s]
         P.place(f"foot_ik.{s}", pos, pitch, piv)
+        if pitch > 0 and piv is not None and piv[1] < 0:      # heel off / toe-off: the toes stay flat on the ground
+            ball = pos + Vector(piv)
+            P.turn(f"toe_ik.{s}", (1, 0, 0), -pitch, pivot=ball)
     arms_down(P, swing_l=-arm * math.sin(ph), swing_r=arm * math.sin(ph), elbow=elbow)
-    fingers_curl(P, 18.0)
+    fingers_curl(P, 30.0)                                              # QA: 18 read as open, reaching hands
     return feet
 
 
@@ -360,6 +363,26 @@ def foot_metrics(rig, act, n, speed):
     return out
 
 
+def flex_shoes(rig):
+    """Real shoes bend at the ball of the foot: weight the shoe ahead of the ball to DEF-toe (2 cm blend)."""
+    out = {}
+    for s in "LR":
+        sh = bpy.data.objects[f"Shoe.{s}"]
+        ball = rig.matrix_world @ rig.data.bones[f"DEF-toe.{s}"].head_local
+        foot_g = sh.vertex_groups[f"DEF-foot.{s}"]
+        toe_g = sh.vertex_groups.get(f"DEF-toe.{s}") or sh.vertex_groups.new(name=f"DEF-toe.{s}")
+        n = 0
+        for v in sh.data.vertices:
+            y = (sh.matrix_world @ v.co).y
+            w = min(1.0, max(0.0, (ball.y + 0.01 - y) / 0.02))     # -Y is forward: in front of the ball -> toe
+            if w > 0:
+                toe_g.add([v.index], w, "REPLACE")
+                foot_g.add([v.index], 1 - w, "REPLACE")
+                n += 1
+        out[s] = n
+    return out
+
+
 def main():
     t0 = time.time()
     bpy.ops.wm.open_mainfile(filepath=str(ROOT / "build/protagonist/outfit.blend"))
@@ -371,8 +394,9 @@ def main():
         rig.pose.bones[f"thigh_parent.{s}"]["IK_Stretch"] = 0.0     # no rubber legs
         rig.pose.bones[f"upper_arm_parent.{s}"]["IK_FK"] = 1.0      # arms FK
     rig.animation_data_create()
+    rep_shoe = flex_shoes(rig)
     P = Poser(rig)
-    rep = {"fps": FPS, "clips": {}}
+    rep = {"fps": FPS, "clips": {}, "shoe_toe_verts": rep_shoe}
     for name, (n, loop, speed, fn) in CLIPS.items():
         act = bpy.data.actions.new(name)
         act.use_fake_user = True

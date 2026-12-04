@@ -2,14 +2,14 @@
  "name": "house_10_victorian_cottage",
  "source": "content/source/ai/house_10_victorian_cottage.glb",
  "1_inspection": {
-  "tris": 1391002,
-  "verts": 744355,
-  "non_manifold_edges": 95846,
+  "tris": 1382166,
+  "verts": 732440,
+  "non_manifold_edges": 81334,
   "loose_verts": 0,
   "dims": [
-   0.6759,
-   0.9626,
-   1.0
+   1.0,
+   0.7884,
+   0.9917
   ],
   "materials": 1,
   "uv_layers": [
@@ -23,10 +23,10 @@
  },
  "3_uv": {
   "ok": true,
-  "uv_area_sum": 0.4293,
+  "uv_area_sum": 0.46,
   "faces_outside_0_1": 0,
-  "cell_coverage": 0.3244,
-  "overlap_estimate": 0.244
+  "cell_coverage": 0.3026,
+  "overlap_estimate": 0.342
  },
  "4_pbr": {
   "textures": {
@@ -50,21 +50,21 @@
   "normal_linked": true
  },
  "5_placement": {
-  "scale": 8.1991,
+  "scale": 8.2699,
   "dims_m": [
-   5.544,
-   7.894,
+   6.518,
+   8.268,
    8.2
   ]
  },
  "post_inspection": {
   "tris": 40000,
-  "verts": 19792,
-  "non_manifold_edges": 1,
+  "verts": 19795,
+  "non_manifold_edges": 0,
   "loose_verts": 0,
   "dims": [
-   5.5438,
-   7.8939,
+   6.5185,
+   8.2676,
    8.2
   ],
   "materials": 1,
@@ -74,13 +74,13 @@
  },
  "export": {
   "lod0": "content/game/house_10_victorian_cottage/house_10_victorian_cottage.glb",
-  "lod0_bytes": 4028564,
+  "lod0_bytes": 4147924,
   "lod1_tris": 10000,
-  "lod1_bytes": 2788460,
+  "lod1_bytes": 2946216,
   "collision": "box",
   "collision_bytes": 2360
  },
  "qa_sheet": "content/game/house_10_victorian_cottage/house_10_victorian_cottage_qa.png",
- "seconds": 39.3,
+ "seconds": 45.7,
  "ok": true
 }

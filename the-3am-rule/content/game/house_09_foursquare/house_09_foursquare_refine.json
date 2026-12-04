@@ -2,14 +2,14 @@
  "name": "house_09_foursquare",
  "source": "content/source/ai/house_09_foursquare.glb",
  "1_inspection": {
-  "tris": 1440140,
-  "verts": 758679,
-  "non_manifold_edges": 75816,
+  "tris": 1423706,
+  "verts": 771462,
+  "non_manifold_edges": 116646,
   "loose_verts": 0,
   "dims": [
    1.0,
-   0.6265,
-   0.8518
+   0.6876,
+   0.7317
   ],
   "materials": 1,
   "uv_layers": [
@@ -19,14 +19,14 @@
  "2_topology": {
   "merged_verts": null,
   "removed_loose": 0,
-  "tris_after": 40000
+  "tris_after": 39999
  },
  "3_uv": {
   "ok": true,
-  "uv_area_sum": 0.5127,
+  "uv_area_sum": 0.3839,
   "faces_outside_0_1": 0,
-  "cell_coverage": 0.3129,
-  "overlap_estimate": 0.39
+  "cell_coverage": 0.2868,
+  "overlap_estimate": 0.253
  },
  "4_pbr": {
   "textures": {
@@ -50,21 +50,21 @@
   "normal_linked": true
  },
  "5_placement": {
-  "scale": 11.7445,
+  "scale": 13.6669,
   "dims_m": [
-   11.744,
-   7.355,
+   9.393,
+   13.668,
    10.0
   ]
  },
  "post_inspection": {
-  "tris": 40000,
-  "verts": 19438,
-  "non_manifold_edges": 0,
+  "tris": 39999,
+  "verts": 18918,
+  "non_manifold_edges": 12,
   "loose_verts": 0,
   "dims": [
-   11.7437,
-   7.3545,
+   9.3935,
+   13.6681,
    10.0
   ],
   "materials": 1,
@@ -74,13 +74,13 @@
  },
  "export": {
   "lod0": "content/game/house_09_foursquare/house_09_foursquare.glb",
-  "lod0_bytes": 4287284,
-  "lod1_tris": 10000,
-  "lod1_bytes": 3147368,
+  "lod0_bytes": 4595268,
+  "lod1_tris": 9998,
+  "lod1_bytes": 3288400,
   "collision": "box",
   "collision_bytes": 2336
  },
  "qa_sheet": "content/game/house_09_foursquare/house_09_foursquare_qa.png",
- "seconds": 39.8,
+ "seconds": 43.1,
  "ok": true
 }

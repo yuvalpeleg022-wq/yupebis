@@ -142,6 +142,7 @@ def pbr(ob, tex):
 
 def place(ob, axis, metres, yaw):
     if yaw:
+        ob.rotation_mode = "XYZ"          # the glTF importer leaves QUATERNION: rotation_euler was silently ignored
         ob.rotation_euler = (0, 0, math.radians(yaw))
         bpy.ops.object.transform_apply(rotation=True)
     d = ob.dimensions["xyz".index(axis)]

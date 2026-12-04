@@ -1,0 +1,86 @@
+{
+ "name": "realestate_sign",
+ "source": "content/source/ai/realestate_sign.glb",
+ "1_inspection": {
+  "tris": 1433152,
+  "verts": 735526,
+  "non_manifold_edges": 37624,
+  "loose_verts": 0,
+  "dims": [
+   0.1152,
+   1.0,
+   0.9723
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "2_topology": {
+  "merged_verts": null,
+  "removed_loose": 0,
+  "tris_after": 2998
+ },
+ "3_uv": {
+  "ok": true,
+  "uv_area_sum": 0.4784,
+  "faces_outside_0_1": 0,
+  "cell_coverage": 0.045,
+  "overlap_estimate": 0.906
+ },
+ "4_pbr": {
+  "textures": {
+   "Color": {
+    "from": 2048,
+    "to": 512,
+    "space": "sRGB"
+   },
+   "NormalGL": {
+    "from": 2048,
+    "to": 512,
+    "space": "Non-Color"
+   },
+   "ORM": {
+    "from": 2048,
+    "to": 512,
+    "space": "Non-Color"
+   }
+  },
+  "roughness_linked": true,
+  "normal_linked": true
+ },
+ "5_placement": {
+  "scale": 1.5439,
+  "dims_m": [
+   1.544,
+   0.177,
+   1.5
+  ]
+ },
+ "post_inspection": {
+  "tris": 2998,
+  "verts": 1501,
+  "non_manifold_edges": 0,
+  "loose_verts": 0,
+  "dims": [
+   1.5437,
+   0.177,
+   1.5
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "export": {
+  "lod0": "content/game/realestate_sign/realestate_sign.glb",
+  "lod0_bytes": 237868,
+  "lod1_tris": 748,
+  "lod1_bytes": 134408,
+  "collision": "box",
+  "collision_bytes": 2336
+ },
+ "qa_sheet": "content/game/realestate_sign/realestate_sign_qa.png",
+ "seconds": 42.1,
+ "ok": true
+}

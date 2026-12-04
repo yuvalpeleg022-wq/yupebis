@@ -1,0 +1,14 @@
+{
+ "ok": true,
+ "facade_y": -2.206,
+ "sill_z": 0.7,
+ "opening_m": [
+  0.9,
+  2.03
+ ],
+ "faces_removed": 513,
+ "open_deg": 15.0,
+ "latch_gap_x_m": 0.03,
+ "leaf_swing_depth_m": 0.23,
+ "bytes": 4273104
+}

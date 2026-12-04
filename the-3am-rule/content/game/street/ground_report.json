@@ -1,0 +1,22 @@
+{
+ "objects": {
+  "Road": 4192,
+  "RoadPatches": 168,
+  "RoadCrackSeal": 276,
+  "RoadPaint": 21,
+  "Manholes": 72,
+  "Curbs": 1824,
+  "PlantingStrip": 1431,
+  "Sidewalk": 2100,
+  "DriveAprons": 72,
+  "StormGrates": 360,
+  "Lawns": 15072,
+  "LawnNeglected": 1344,
+  "Driveways": 426,
+  "FrontWalks": 275,
+  "PlantingBeds": 462,
+  "GravelBeds": 39,
+  "Puddles": 260
+ },
+ "puddles": 13
+}

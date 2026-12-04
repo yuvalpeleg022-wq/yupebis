@@ -52,8 +52,8 @@
  "5_placement": {
   "scale": 11.2142,
   "dims_m": [
-   11.213,
    8.955,
+   11.213,
    8.5
   ]
  },
@@ -63,8 +63,8 @@
   "non_manifold_edges": 0,
   "loose_verts": 0,
   "dims": [
-   11.2129,
    8.9553,
+   11.2129,
    8.5
   ],
   "materials": 1,
@@ -76,11 +76,11 @@
   "lod0": "content/game/house_01_craftsman/house_01_craftsman.glb",
   "lod0_bytes": 3783696,
   "lod1_tris": 10000,
-  "lod1_bytes": 2694316,
+  "lod1_bytes": 2694320,
   "collision": "box",
   "collision_bytes": 2336
  },
  "qa_sheet": "content/game/house_01_craftsman/house_01_craftsman_qa.png",
- "seconds": 37.1,
+ "seconds": 45.7,
  "ok": true
 }

@@ -52,8 +52,8 @@
  "5_placement": {
   "scale": 9.3169,
   "dims_m": [
-   8.211,
    9.316,
+   8.211,
    7.6
   ]
  },
@@ -63,8 +63,8 @@
   "non_manifold_edges": 0,
   "loose_verts": 0,
   "dims": [
-   8.2109,
    9.3165,
+   8.2109,
    7.6
   ],
   "materials": 1,
@@ -81,6 +81,6 @@
   "collision_bytes": 2348
  },
  "qa_sheet": "content/game/house_05_cape_cod/house_05_cape_cod_qa.png",
- "seconds": 42.4,
+ "seconds": 46.0,
  "ok": true
 }

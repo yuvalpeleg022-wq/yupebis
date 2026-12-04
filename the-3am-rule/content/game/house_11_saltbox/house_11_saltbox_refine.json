@@ -2,14 +2,14 @@
  "name": "house_11_saltbox",
  "source": "content/source/ai/house_11_saltbox.glb",
  "1_inspection": {
-  "tris": 1412586,
-  "verts": 733749,
-  "non_manifold_edges": 54364,
+  "tris": 1390972,
+  "verts": 750638,
+  "non_manifold_edges": 107972,
   "loose_verts": 0,
   "dims": [
+   0.9469,
    1.0,
-   0.7262,
-   0.9144
+   0.7528
   ],
   "materials": 1,
   "uv_layers": [
@@ -19,14 +19,14 @@
  "2_topology": {
   "merged_verts": null,
   "removed_loose": 0,
-  "tris_after": 40000
+  "tris_after": 39999
  },
  "3_uv": {
   "ok": true,
-  "uv_area_sum": 0.5488,
+  "uv_area_sum": 0.4321,
   "faces_outside_0_1": 0,
-  "cell_coverage": 0.3577,
-  "overlap_estimate": 0.348
+  "cell_coverage": 0.2809,
+  "overlap_estimate": 0.35
  },
  "4_pbr": {
   "textures": {
@@ -50,21 +50,21 @@
   "normal_linked": true
  },
  "5_placement": {
-  "scale": 9.4072,
+  "scale": 11.4218,
   "dims_m": [
-   9.406,
-   6.829,
+   11.418,
+   10.817,
    8.6
   ]
  },
  "post_inspection": {
-  "tris": 40000,
-  "verts": 20000,
-  "non_manifold_edges": 0,
+  "tris": 39999,
+  "verts": 18717,
+  "non_manifold_edges": 3,
   "loose_verts": 0,
   "dims": [
-   9.4058,
-   6.8287,
+   11.4177,
+   10.8171,
    8.6
   ],
   "materials": 1,
@@ -74,13 +74,13 @@
  },
  "export": {
   "lod0": "content/game/house_11_saltbox/house_11_saltbox.glb",
-  "lod0_bytes": 3846424,
-  "lod1_tris": 10000,
-  "lod1_bytes": 2778632,
+  "lod0_bytes": 4718092,
+  "lod1_tris": 9999,
+  "lod1_bytes": 3436900,
   "collision": "box",
   "collision_bytes": 2348
  },
  "qa_sheet": "content/game/house_11_saltbox/house_11_saltbox_qa.png",
- "seconds": 39.0,
+ "seconds": 43.7,
  "ok": true
 }

@@ -1,0 +1,507 @@
+{
+ "name": "Elm Hollow Lane",
+ "length": 182.0,
+ "section": {
+  "road": 4.0,
+  "curb": 4.15,
+  "strip": 5.9,
+  "walk": 7.4
+ },
+ "lots": [
+  {
+   "side": "N",
+   "x0": 0.0,
+   "x1": 27.0,
+   "number": 1101,
+   "house": "house_02_colonial",
+   "house_pos": [
+    11.39,
+    21.42,
+    0.408
+   ],
+   "house_yaw": -0.79,
+   "house_dims": [
+    11.3,
+    9.04,
+    9.0
+   ],
+   "front_y": 16.9,
+   "driveway_x": 19.04,
+   "driveway_w": 3.03,
+   "door_x": 11.39,
+   "door_modelled": true,
+   "drive_to_garage": false,
+   "garden": "formal",
+   "fence": "picket",
+   "trees": 1,
+   "car": "sedan_drive",
+   "lit": [
+    "upstairs"
+   ],
+   "bins": 2,
+   "porch_light": true
+  },
+  {
+   "side": "N",
+   "x0": 27.0,
+   "x1": 58.0,
+   "number": 1103,
+   "house": "house_04_split_level",
+   "house_pos": [
+    43.02,
+    23.58,
+    0.313
+   ],
+   "house_yaw": -0.44,
+   "house_dims": [
+    11.34,
+    10.36,
+    7.0
+   ],
+   "front_y": 18.4,
+   "driveway_x": 39.7,
+   "driveway_w": 3.54,
+   "door_x": 44.74,
+   "door_modelled": false,
+   "drive_to_garage": true,
+   "garden": "overgrown",
+   "trees": 2,
+   "car": "suv_drive",
+   "lit": [],
+   "bins": 1,
+   "toys": true
+  },
+  {
+   "side": "N",
+   "x0": 58.0,
+   "x1": 82.0,
+   "number": 1105,
+   "house": "house_10_victorian_cottage",
+   "house_pos": [
+    68.23,
+    19.53,
+    0.26
+   ],
+   "house_yaw": -0.41,
+   "house_dims": [
+    6.52,
+    8.27,
+    8.2
+   ],
+   "front_y": 15.4,
+   "driveway_x": 73.49,
+   "driveway_w": 3.0,
+   "door_x": 66.85,
+   "door_modelled": true,
+   "drive_to_garage": false,
+   "garden": "cottage",
+   "fence": "picket",
+   "trees": 1,
+   "lit": [
+    "downstairs"
+   ],
+   "porch_light": true,
+   "watcher": true
+  },
+  {
+   "side": "N",
+   "x0": 82.0,
+   "x1": 115.0,
+   "number": 1107,
+   "house": "house_08_mid_century",
+   "house_pos": [
+    100.54,
+    26.35,
+    0.331
+   ],
+   "house_yaw": -0.01,
+   "house_dims": [
+    7.88,
+    13.91,
+    6.4
+   ],
+   "front_y": 19.4,
+   "driveway_x": 94.6,
+   "driveway_w": 3.51,
+   "door_x": 98.43,
+   "door_modelled": true,
+   "drive_to_garage": false,
+   "garden": "gravel",
+   "trees": 1,
+   "car": "sedan_street",
+   "lit": [],
+   "bins": 2
+  },
+  {
+   "side": "N",
+   "x0": 115.0,
+   "x1": 143.0,
+   "number": 1109,
+   "house": "house_01_craftsman",
+   "house_pos": [
+    126.9,
+    22.01,
+    0.223
+   ],
+   "house_yaw": -0.09,
+   "house_dims": [
+    8.96,
+    11.21,
+    8.5
+   ],
+   "front_y": 16.4,
+   "driveway_x": 133.38,
+   "driveway_w": 3.09,
+   "door_x": 126.48,
+   "door_modelled": false,
+   "drive_to_garage": false,
+   "garden": "lawn",
+   "trees": 2,
+   "car": "suv_street",
+   "lit": [
+    "downstairs"
+   ],
+   "porch_light": true
+  },
+  {
+   "side": "N",
+   "x0": 143.0,
+   "x1": 172.0,
+   "number": 1111,
+   "house": "house_07_dutch_colonial",
+   "house_pos": [
+    159.66,
+    24.2,
+    0.413
+   ],
+   "house_yaw": -0.75,
+   "house_dims": [
+    11.53,
+    13.59,
+    8.6
+   ],
+   "front_y": 17.4,
+   "driveway_x": 151.9,
+   "driveway_w": 3.09,
+   "door_x": 158.76,
+   "door_modelled": true,
+   "drive_to_garage": false,
+   "garden": "formal",
+   "trees": 1,
+   "lit": [],
+   "bins": 1,
+   "for_sale": true
+  },
+  {
+   "side": "S",
+   "x0": 0.0,
+   "x1": 30.0,
+   "number": 1100,
+   "house": "house_09_foursquare",
+   "house_pos": [
+    17.88,
+    -24.73,
+    0.194
+   ],
+   "house_yaw": 179.59,
+   "house_dims": [
+    9.39,
+    13.67,
+    10.0
+   ],
+   "front_y": -17.9,
+   "driveway_x": 11.19,
+   "driveway_w": 3.52,
+   "door_x": 17.88,
+   "door_modelled": true,
+   "drive_to_garage": false,
+   "garden": "lawn",
+   "trees": 2,
+   "car": "sedan_drive",
+   "lit": [
+    "upstairs"
+   ],
+   "porch_light": true,
+   "bins": 2
+  },
+  {
+   "side": "S",
+   "x0": 30.0,
+   "x1": 55.0,
+   "number": 1102,
+   "house": "house_05_cape_cod",
+   "house_pos": [
+    39.99,
+    -20.01,
+    0.267
+   ],
+   "house_yaw": 180.72,
+   "house_dims": [
+    9.32,
+    8.21,
+    7.6
+   ],
+   "front_y": -15.9,
+   "driveway_x": 46.65,
+   "driveway_w": 3.44,
+   "door_x": 38.22,
+   "door_modelled": true,
+   "drive_to_garage": false,
+   "garden": "cottage",
+   "fence": "picket",
+   "trees": 1,
+   "lit": [],
+   "bins": 1
+  },
+  {
+   "side": "S",
+   "x0": 55.0,
+   "x1": 83.0,
+   "number": 1104,
+   "house": "house_12_protagonist",
+   "house_pos": [
+    68.32,
+    -21.81,
+    0.274
+   ],
+   "house_yaw": 180.01,
+   "house_dims": [
+    9.48,
+    10.81,
+    8.4
+   ],
+   "front_y": -16.4,
+   "driveway_x": 65.48,
+   "driveway_w": 3.4,
+   "door_x": 70.8,
+   "door_modelled": true,
+   "drive_to_garage": true,
+   "garden": "neglected",
+   "trees": 1,
+   "lit": [],
+   "protagonist": true,
+   "door_ajar": true,
+   "porch_light": true
+  },
+  {
+   "side": "S",
+   "x0": 83.0,
+   "x1": 115.0,
+   "number": 1106,
+   "house": "house_03_brick_ranch",
+   "house_pos": [
+    99.64,
+    -23.58,
+    0.365
+   ],
+   "house_yaw": 179.92,
+   "house_dims": [
+    12.0,
+    9.36,
+    5.6
+   ],
+   "front_y": -18.9,
+   "driveway_x": 96.3,
+   "driveway_w": 3.53,
+   "door_x": 99.49,
+   "door_modelled": true,
+   "drive_to_garage": true,
+   "garden": "lawn",
+   "trees": 2,
+   "car": "suv_drive",
+   "lit": [
+    "downstairs"
+   ],
+   "porch_light": true,
+   "bins": 2
+  },
+  {
+   "side": "S",
+   "x0": 115.0,
+   "x1": 141.0,
+   "number": 1108,
+   "house": "house_06_tudor",
+   "house_pos": [
+    129.8,
+    -20.96,
+    0.181
+   ],
+   "house_yaw": 179.38,
+   "house_dims": [
+    9.18,
+    8.12,
+    9.2
+   ],
+   "front_y": -16.9,
+   "driveway_x": 123.21,
+   "driveway_w": 3.32,
+   "door_x": 129.8,
+   "door_modelled": true,
+   "drive_to_garage": false,
+   "garden": "formal",
+   "fence": "hedge",
+   "trees": 1,
+   "lit": [
+    "upstairs"
+   ],
+   "car": "sedan_street"
+  },
+  {
+   "side": "S",
+   "x0": 141.0,
+   "x1": 170.0,
+   "number": 1110,
+   "house": "house_11_saltbox",
+   "house_pos": [
+    152.71,
+    -22.81,
+    0.219
+   ],
+   "house_yaw": 181.12,
+   "house_dims": [
+    11.42,
+    10.82,
+    8.6
+   ],
+   "front_y": -17.4,
+   "driveway_x": 160.41,
+   "driveway_w": 3.56,
+   "door_x": 152.66,
+   "door_modelled": true,
+   "drive_to_garage": false,
+   "garden": "overgrown",
+   "trees": 2,
+   "lit": [],
+   "bins": 1,
+   "toys": false
+  }
+ ],
+ "poles": [
+  [
+   3.0,
+   -4.8,
+   1.0
+  ],
+  [
+   37.52,
+   -4.75,
+   2.4
+  ],
+  [
+   70.94,
+   -4.66,
+   1.1
+  ],
+  [
+   111.19,
+   -4.69,
+   -1.5
+  ],
+  [
+   146.13,
+   -4.76,
+   2.6
+  ]
+ ],
+ "lights": [
+  {
+   "pos": [
+    3.0,
+    -4.8,
+    0
+   ],
+   "side": "S",
+   "on_pole": true
+  },
+  {
+   "pos": [
+    70.94,
+    -4.66,
+    0
+   ],
+   "side": "S",
+   "on_pole": true
+  },
+  {
+   "pos": [
+    146.13,
+    -4.76,
+    0
+   ],
+   "side": "S",
+   "on_pole": true
+  },
+  {
+   "pos": [
+    22.96219296159543,
+    4.7,
+    0
+   ],
+   "side": "N",
+   "on_pole": false
+  },
+  {
+   "pos": [
+    62.9349031884415,
+    4.7,
+    0
+   ],
+   "side": "N",
+   "on_pole": false
+  },
+  {
+   "pos": [
+    99.22374941551575,
+    4.7,
+    0
+   ],
+   "side": "N",
+   "on_pole": false
+  },
+  {
+   "pos": [
+    143.31187566536443,
+    4.7,
+    0
+   ],
+   "side": "N",
+   "on_pole": false
+  },
+  {
+   "pos": [
+    177.62912580225264,
+    4.7,
+    0
+   ],
+   "side": "N",
+   "on_pole": false
+  }
+ ],
+ "drains": [
+  [
+   14,
+   3.75
+  ],
+  [
+   47,
+   -3.75
+  ],
+  [
+   79,
+   3.75
+  ],
+  [
+   112,
+   -3.75
+  ],
+  [
+   139,
+   3.75
+  ],
+  [
+   168,
+   -3.75
+  ]
+ ],
+ "seed": 31337
+}

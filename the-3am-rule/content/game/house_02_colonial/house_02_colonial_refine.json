@@ -52,8 +52,8 @@
  "5_placement": {
   "scale": 11.3002,
   "dims_m": [
-   9.038,
    11.3,
+   9.038,
    9.0
   ]
  },
@@ -63,8 +63,8 @@
   "non_manifold_edges": 1,
   "loose_verts": 0,
   "dims": [
-   9.0375,
    11.3002,
+   9.0375,
    9.0
   ],
   "materials": 1,
@@ -78,9 +78,9 @@
   "lod1_tris": 10000,
   "lod1_bytes": 2945976,
   "collision": "box",
-  "collision_bytes": 2332
+  "collision_bytes": 2328
  },
  "qa_sheet": "content/game/house_02_colonial/house_02_colonial_qa.png",
- "seconds": 43.4,
+ "seconds": 47.4,
  "ok": true
 }

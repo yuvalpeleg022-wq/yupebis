@@ -52,8 +52,8 @@
  "5_placement": {
   "scale": 11.3449,
   "dims_m": [
-   10.356,
    11.344,
+   10.356,
    7.0
   ]
  },
@@ -63,8 +63,8 @@
   "non_manifold_edges": 21,
   "loose_verts": 0,
   "dims": [
-   10.3561,
    11.3442,
+   10.3561,
    7.0
   ],
   "materials": 1,
@@ -81,6 +81,6 @@
   "collision_bytes": 2348
  },
  "qa_sheet": "content/game/house_04_split_level/house_04_split_level_qa.png",
- "seconds": 41.1,
+ "seconds": 45.4,
  "ok": true
 }

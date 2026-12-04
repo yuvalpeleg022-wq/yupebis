@@ -248,6 +248,44 @@ def world_uv(ob, cube=0.35):
     bpy.ops.object.mode_set(mode="OBJECT")
 
 
+def smooth_boundary(g, proxy, ease, iters=40, ring=2):
+    """Open edges (neck, cuffs, hems, the jacket front) inherit the voxel proxy's stair steps when a region is cut.
+    Relax every boundary loop as a 1-D curve (each boundary vertex toward the mean of its two boundary neighbours),
+    let the first `ring` rows of faces follow with a gentler umbrella smooth, then put the moved vertices back at
+    the garment's ease distance from the body so the hem neither sinks in nor floats."""
+    from mathutils.bvhtree import BVHTree
+    tree = BVHTree.FromObject(proxy, bpy.context.evaluated_depsgraph_get())
+    bm = bmesh.new()
+    bm.from_mesh(g.data)
+    bnd = [v for v in bm.verts if v.is_boundary]
+    nb = {v: [e.other_vert(v) for e in v.link_edges if e.is_boundary] for v in bnd}
+    rows, seen = [], set(bnd)
+    front = set(bnd)
+    for _ in range(ring):
+        nxt = {w for v in front for e in v.link_edges for w in (e.other_vert(v),) if w not in seen}
+        rows.append(list(nxt))
+        seen |= nxt
+        front = nxt
+    moved = set(bnd)
+    for _ in range(iters):
+        new = {v: v.co * 0.5 + (sum((w.co for w in nb[v]), Vector()) / len(nb[v])) * 0.5 for v in bnd if len(nb[v]) == 2}
+        for v, c in new.items():
+            v.co = c
+        for k, row in enumerate(rows):
+            bmesh.ops.smooth_vert(bm, verts=row, factor=0.35 / (k + 1), use_axis_x=True, use_axis_y=True, use_axis_z=True)
+            moved |= set(row)
+    for v in moved:
+        loc, nor, _, _ = tree.find_nearest(v.co)
+        if loc is not None:
+            d = (v.co - loc).dot(nor)
+            if d < ease:
+                v.co = loc + nor * ease
+    bm.to_mesh(g.data)
+    bm.free()
+    g.data.update()
+    return len(bnd)
+
+
 def apply_mods(ob, keep=("Armature",)):
     bpy.context.view_layer.objects.active = ob
     for m in list(ob.modifiers):
@@ -481,7 +519,7 @@ def main():
     rep["body_hidden_verts"] = int(hide.sum())
     specs = [  # name, group, offset, thickness, hide body (done above, on the real body)
         ("Socks", "R_socks", 0.003, 0.0015, False),
-        ("Jeans", "R_jeans", 0.010, 0.003, False),
+        ("Jeans", "R_jeans", 0.016, 0.003, False),
         ("Shirt", "R_shirt", 0.007, 0.002, False),
         ("Jacket", "R_jacket", 0.026, 0.004, False),
     ]
@@ -500,6 +538,7 @@ def main():
         garment._transfer_weights(gob, proxy, 4)
         r["vertex_groups"] = len(gob.vertex_groups)
         r["non_def_groups"] = [vg.name for vg in gob.vertex_groups if not vg.name.startswith("DEF-")]
+        r["boundary_smoothed"] = smooth_boundary(garments[name], proxy, off)
         loosen(garments[name], proxy, off, LOOSE[name])
         if name in ("Jacket", "Shirt"):
             rep.setdefault("hang", {})[name] = hang(garments[name], ("DEF-spine", "DEF-breast", "DEF-pelvis"),
@@ -517,6 +556,16 @@ def main():
     # jacket: open front + zipper tapes
     jk = garments["Jacket"]
     edges, cut = open_front(jk)
+    rep["jacket_front_edge_smoothed"] = smooth_boundary(jk, proxy, 0.026, iters=60)
+    edges = {sd: [] for sd in (1, -1)}                    # zipper tapes follow the smoothed edge, not the steps
+    bmj = bmesh.new()
+    bmj.from_mesh(jk.data)
+    for e in bmj.edges:
+        if e.is_boundary:
+            c = (e.verts[0].co + e.verts[1].co) / 2
+            if c.y < -0.02 and c.z > 0.82 and abs(c.x) < 0.035 * 2.6:
+                edges[1 if c.x > 0 else -1].append(c.copy())
+    bmj.free()
     zmat = metal("M_Zipper", (0.05, 0.05, 0.055), 0.4)
     tapes = [strip_along(pts, f"Zipper.{'L' if s > 0 else 'R'}", mat=zmat) for s, pts in edges.items()]
     rep["jacket_open_front_faces_removed"] = cut

@@ -1,0 +1,86 @@
+{
+ "name": "tree_spruce",
+ "source": "content/source/ai/tree_spruce.glb",
+ "1_inspection": {
+  "tris": 1439632,
+  "verts": 829592,
+  "non_manifold_edges": 211264,
+  "loose_verts": 0,
+  "dims": [
+   0.5429,
+   0.5796,
+   1.0
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "2_topology": {
+  "merged_verts": null,
+  "removed_loose": 0,
+  "tris_after": 20000
+ },
+ "3_uv": {
+  "ok": true,
+  "uv_area_sum": 0.1935,
+  "faces_outside_0_1": 0,
+  "cell_coverage": 0.224,
+  "overlap_estimate": 0.0
+ },
+ "4_pbr": {
+  "textures": {
+   "Color": {
+    "from": 2048,
+    "to": 1024,
+    "space": "sRGB"
+   },
+   "NormalGL": {
+    "from": 2048,
+    "to": 1024,
+    "space": "Non-Color"
+   },
+   "ORM": {
+    "from": 2048,
+    "to": 1024,
+    "space": "Non-Color"
+   }
+  },
+  "roughness_linked": true,
+  "normal_linked": true
+ },
+ "5_placement": {
+  "scale": 9.4892,
+  "dims_m": [
+   5.177,
+   5.534,
+   9.5
+  ]
+ },
+ "post_inspection": {
+  "tris": 20000,
+  "verts": 9733,
+  "non_manifold_edges": 0,
+  "loose_verts": 0,
+  "dims": [
+   5.1767,
+   5.5336,
+   9.5
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "export": {
+  "lod0": "content/game/tree_spruce/tree_spruce.glb",
+  "lod0_bytes": 1860372,
+  "lod1_tris": 5000,
+  "lod1_bytes": 820720,
+  "collision": "hull",
+  "collision_bytes": 30428
+ },
+ "qa_sheet": "content/game/tree_spruce/tree_spruce_qa.png",
+ "seconds": 47.4,
+ "ok": true
+}

@@ -1,0 +1,86 @@
+{
+ "name": "car_hatchback",
+ "source": "content/source/ai/car_hatchback.glb",
+ "1_inspection": {
+  "tris": 1489136,
+  "verts": 779538,
+  "non_manifold_edges": 69238,
+  "loose_verts": 0,
+  "dims": [
+   0.5127,
+   1.0,
+   0.4088
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "2_topology": {
+  "merged_verts": null,
+  "removed_loose": 0,
+  "tris_after": 20000
+ },
+ "3_uv": {
+  "ok": true,
+  "uv_area_sum": 0.4951,
+  "faces_outside_0_1": 0,
+  "cell_coverage": 0.2068,
+  "overlap_estimate": 0.582
+ },
+ "4_pbr": {
+  "textures": {
+   "Color": {
+    "from": 2048,
+    "to": 1024,
+    "space": "sRGB"
+   },
+   "NormalGL": {
+    "from": 2048,
+    "to": 1024,
+    "space": "Non-Color"
+   },
+   "ORM": {
+    "from": 2048,
+    "to": 1024,
+    "space": "Non-Color"
+   }
+  },
+  "roughness_linked": true,
+  "normal_linked": true
+ },
+ "5_placement": {
+  "scale": 3.6199,
+  "dims_m": [
+   1.857,
+   3.621,
+   1.48
+  ]
+ },
+ "post_inspection": {
+  "tris": 20000,
+  "verts": 9828,
+  "non_manifold_edges": 0,
+  "loose_verts": 0,
+  "dims": [
+   1.8566,
+   3.6213,
+   1.48
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "export": {
+  "lod0": "content/game/car_hatchback/car_hatchback.glb",
+  "lod0_bytes": 1137088,
+  "lod1_tris": 5000,
+  "lod1_bytes": 549372,
+  "collision": "box",
+  "collision_bytes": 2348
+ },
+ "qa_sheet": "content/game/car_hatchback/car_hatchback_qa.png",
+ "seconds": 42.2,
+ "ok": true
+}

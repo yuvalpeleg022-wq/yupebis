@@ -1,0 +1,86 @@
+{
+ "name": "porch_chair",
+ "source": "content/source/ai/porch_chair.glb",
+ "1_inspection": {
+  "tris": 1443654,
+  "verts": 745192,
+  "non_manifold_edges": 46390,
+  "loose_verts": 0,
+  "dims": [
+   0.9002,
+   0.9138,
+   1.0
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "2_topology": {
+  "merged_verts": null,
+  "removed_loose": 0,
+  "tris_after": 6000
+ },
+ "3_uv": {
+  "ok": true,
+  "uv_area_sum": 0.4913,
+  "faces_outside_0_1": 0,
+  "cell_coverage": 0.0872,
+  "overlap_estimate": 0.823
+ },
+ "4_pbr": {
+  "textures": {
+   "Color": {
+    "from": 2048,
+    "to": 1024,
+    "space": "sRGB"
+   },
+   "NormalGL": {
+    "from": 2048,
+    "to": 1024,
+    "space": "Non-Color"
+   },
+   "ORM": {
+    "from": 2048,
+    "to": 1024,
+    "space": "Non-Color"
+   }
+  },
+  "roughness_linked": true,
+  "normal_linked": true
+ },
+ "5_placement": {
+  "scale": 1.0497,
+  "dims_m": [
+   0.961,
+   0.946,
+   1.05
+  ]
+ },
+ "post_inspection": {
+  "tris": 6000,
+  "verts": 2972,
+  "non_manifold_edges": 0,
+  "loose_verts": 0,
+  "dims": [
+   0.961,
+   0.9464,
+   1.05
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "export": {
+  "lod0": "content/game/porch_chair/porch_chair.glb",
+  "lod0_bytes": 567700,
+  "lod1_tris": 1500,
+  "lod1_bytes": 381696,
+  "collision": "box",
+  "collision_bytes": 2352
+ },
+ "qa_sheet": "content/game/porch_chair/porch_chair_qa.png",
+ "seconds": 48.1,
+ "ok": true
+}

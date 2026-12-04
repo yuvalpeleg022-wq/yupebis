@@ -21,6 +21,39 @@
   "source": "3D AI Studio (owner account, paid MONTHLY_STUDIO plan)",
   "task_id": "cf38d96e-847e-4db9-a73f-9b3d763ff24a"
  },
+ "bicycle": {
+  "bytes": 46023072,
+  "fetched": "2026-12-04 20:25",
+  "file": "content/source/ai/bicycle.glb",
+  "licence": "3D AI Studio generation, commercial use per plan",
+  "model": "Prism 3.1",
+  "prompt": "Realistic adult bicycle...",
+  "sha256": "af0e5c708049107a7191c5a1421c3c53910b21037ae89ccf34d9fdde498dd46a",
+  "source": "3D AI Studio (owner account, paid MONTHLY_STUDIO plan)",
+  "task_id": "5266e2c3-e02f-49b3-a491-2b3a3ef3c458"
+ },
+ "car_hatchback": {
+  "bytes": 45361908,
+  "fetched": "2026-12-04 21:02",
+  "file": "content/source/ai/car_hatchback.glb",
+  "licence": "3D AI Studio generation, commercial use per plan",
+  "model": "Prism 3.1",
+  "prompt": "img2-3d from Nano ref 28859dda (unbranded compact hatchback), texture 3.5 pbr",
+  "sha256": "733ba6ce983236750fe6d03c4a08c21cc066edde84be6a7719fcbc2467618d69",
+  "source": "3D AI Studio (owner account, paid MONTHLY_STUDIO plan)",
+  "task_id": "d9e9ba58-d76f-4e06-9eb7-53f7095aef49"
+ },
+ "car_pickup": {
+  "bytes": 43474208,
+  "fetched": "2026-12-04 20:56",
+  "file": "content/source/ai/car_pickup.glb",
+  "licence": "3D AI Studio generation, commercial use per plan",
+  "model": "Prism 3.1",
+  "prompt": "img2-3d from Nano ref deccc9d0 (unbranded crew-cab pickup), texture 3.5 pbr",
+  "sha256": "015b5568fa47f12c0b61e00b077d45d36fff665afc3e1efab0a875a8dd07730e",
+  "source": "3D AI Studio (owner account, paid MONTHLY_STUDIO plan)",
+  "task_id": "efa8c0c1-6101-42fe-af84-7048bfad2d7d"
+ },
  "car_sedan": {
   "bytes": 43571748,
   "fetched": "2026-12-04 19:20",
@@ -132,59 +165,59 @@
   "task_id": "35fca2e7-805d-46e0-a996-64d3f441b8a2"
  },
  "house_06_tudor": {
-  "bytes": 45090512,
-  "fetched": "2026-12-04 19:20",
+  "bytes": 46124260,
+  "fetched": "2026-12-04 20:15",
   "file": "content/source/ai/house_06_tudor.glb",
   "licence": "3D AI Studio generation, commercial use per plan",
-  "model": "Prism 3.1",
-  "prompt": "",
-  "sha256": "41bffb021e914d2199fa5a4ccd12ec4f42663ac815f394cae2b064a8de1f5abf",
+  "model": "Prism 3.1 (image-to-3D, tex 3.5)",
+  "prompt": "ref image a3c92107-dc4a-402f-b3a9-cae0c2c6a6d6-0 (tudor)",
+  "sha256": "d6e0220c532724ccace0f1e9573d1ed52ba99e90b5d25f9631f6eff212075222",
   "source": "3D AI Studio (owner account, paid MONTHLY_STUDIO plan)",
-  "task_id": "cf9ea793-0455-48a4-b67b-6b85714ff170"
+  "task_id": "08efda4d-ceda-4160-a658-3df0c19e01a6"
  },
  "house_07_dutch_colonial": {
-  "bytes": 46548464,
-  "fetched": "2026-12-04 19:20",
+  "bytes": 46967476,
+  "fetched": "2026-12-04 20:16",
   "file": "content/source/ai/house_07_dutch_colonial.glb",
   "licence": "3D AI Studio generation, commercial use per plan",
-  "model": "Prism 3.1",
-  "prompt": "",
-  "sha256": "6cdaf5724ed83259602a3a9ac201e87fb9eec5a993cd8ec8ba12f30c92e059d7",
+  "model": "Prism 3.1 (image-to-3D, tex 3.5)",
+  "prompt": "ref image 1ff6de2c-f9f6-42bc-9b5a-8b86ccf4879a-0",
+  "sha256": "847626e4f3319d7c531af8702317cb4499f02b44964ce9c86d4bc961a0c3cc5c",
   "source": "3D AI Studio (owner account, paid MONTHLY_STUDIO plan)",
-  "task_id": "45b0519e-0c49-4236-b927-9b6337369377"
+  "task_id": "2e1adc53-c2cd-406c-8217-67ab4e83555c"
  },
  "house_08_mid_century": {
-  "bytes": 43492076,
-  "fetched": "2026-12-04 19:19",
+  "bytes": 44111960,
+  "fetched": "2026-12-04 20:24",
   "file": "content/source/ai/house_08_mid_century.glb",
   "licence": "3D AI Studio generation, commercial use per plan",
-  "model": "Prism 3.1",
-  "prompt": "",
-  "sha256": "7386906927d4e6a38d736af1e295475abce223ff8e099cbd9c73ef9cb67d4335",
+  "model": "Prism 3.1 (image-to-3D, tex 3.5)",
+  "prompt": "ref image abf9db42-56df-4ee9-acc5-1d25a0d1e8f4-0 (1950s brick bungalow)",
+  "sha256": "290f16f3e6518ab6ec3c2183e9fba1b4120fb994c8547ba58fa5a6d11766bbce",
   "source": "3D AI Studio (owner account, paid MONTHLY_STUDIO plan)",
-  "task_id": "e90ae443-d710-42b9-85f3-c8d3793b4620"
+  "task_id": "b274cc54-c699-49a1-b32e-27d88841fbaa"
  },
  "house_09_foursquare": {
-  "bytes": 45884100,
-  "fetched": "2026-12-04 19:20",
+  "bytes": 45991588,
+  "fetched": "2026-12-04 20:16",
   "file": "content/source/ai/house_09_foursquare.glb",
   "licence": "3D AI Studio generation, commercial use per plan",
-  "model": "Prism 3.1",
-  "prompt": "",
-  "sha256": "c983a1089f733ef9eabbaf1437d671db43b36f8987f1b40a22a1af5c103fba0c",
+  "model": "Prism 3.1 (image-to-3D, tex 3.5)",
+  "prompt": "ref image 430975b5-ece5-46f4-8c14-1af3c0867fa2-0",
+  "sha256": "9eee64fa65cfddc13f60fb5d330295a055a95a49e6c6a609d6a994b8d2461b86",
   "source": "3D AI Studio (owner account, paid MONTHLY_STUDIO plan)",
-  "task_id": "b851e1aa-49b3-4be2-a18c-bd2f373ac223"
+  "task_id": "0a7605b2-4ea5-4123-8ff6-8c009f288186"
  },
  "house_10_victorian_cottage": {
-  "bytes": 44265756,
-  "fetched": "2026-12-04 19:20",
+  "bytes": 44070828,
+  "fetched": "2026-12-04 20:16",
   "file": "content/source/ai/house_10_victorian_cottage.glb",
   "licence": "3D AI Studio generation, commercial use per plan",
-  "model": "Prism 3.1",
-  "prompt": "",
-  "sha256": "8852591d737f71ad456938acb78925d5d2590021e47bcc4ecc27695772034419",
+  "model": "Prism 3.1 (image-to-3D, tex 3.5)",
+  "prompt": "ref image cf9dd037-b2c3-42c9-b9ea-8f93b78ed6b6-0",
+  "sha256": "67fb1f53ff7bb1b357e01fa8bee4030ac42956853efedc7d57f51fcde7d098c4",
   "source": "3D AI Studio (owner account, paid MONTHLY_STUDIO plan)",
-  "task_id": "e1c70d8b-1d8a-4d50-a014-f1fcdd761f98"
+  "task_id": "51f92f63-d096-4fe3-8c6c-edafd4345a90"
  },
  "house_11_saltbox": {
   "bytes": 45324148,
@@ -196,6 +229,17 @@
   "sha256": "9619888abd2ff9528e7e399d34525da27d6adf096d4549ee7e39ad00d997f58b",
   "source": "3D AI Studio (owner account, paid MONTHLY_STUDIO plan)",
   "task_id": "d6b7674f-ce45-4115-8108-806eda73846d"
+ },
+ "house_12_protagonist": {
+  "bytes": 43767420,
+  "fetched": "2026-12-04 20:16",
+  "file": "content/source/ai/house_12_protagonist.glb",
+  "licence": "3D AI Studio generation, commercial use per plan",
+  "model": "Prism 3.1 (image-to-3D, tex 3.5)",
+  "prompt": "ref image c1efdba2-25bb-4517-b318-cc5df169ca23-0",
+  "sha256": "9e1c06605ff793123e65648855efdf9a6a4bed0331a56e57f103d482fffc5885",
+  "source": "3D AI Studio (owner account, paid MONTHLY_STUDIO plan)",
+  "task_id": "c2de6f79-dcc0-4129-b5be-35658e154ddf"
  },
  "kitchen_counter": {
   "bytes": 43374576,
@@ -230,6 +274,17 @@
   "source": "3D AI Studio (owner account, paid MONTHLY_STUDIO plan)",
   "task_id": "e98a936a-a148-4fc4-8c08-fbc93b600c0a"
  },
+ "porch_chair": {
+  "bytes": 44948540,
+  "fetched": "2026-12-04 20:25",
+  "file": "content/source/ai/porch_chair.glb",
+  "licence": "3D AI Studio generation, commercial use per plan",
+  "model": "Prism 3.1",
+  "prompt": "Realistic white painted wooden porch rocking chair...",
+  "sha256": "ea51881c9dd4c6957c55cf0a71218cc73e76e01b6bd859cda3c7ae13a7572301",
+  "source": "3D AI Studio (owner account, paid MONTHLY_STUDIO plan)",
+  "task_id": "6d7f9287-5ab9-4e59-82cc-2bacd40cc3a9"
+ },
  "protagonist_body": {
   "bytes": 79875092,
   "fetched": "2026-12-04 19:23",
@@ -240,6 +295,28 @@
   "sha256": "1fbf4a7eee27d884a51adefeb79b53ee8e8d7307867ac6254eeeb95beaf79218",
   "source": "3D AI Studio (owner account, paid MONTHLY_STUDIO plan)",
   "task_id": "262bbe7f-8e03-4bcf-a8ac-c0708330897f"
+ },
+ "realestate_sign": {
+  "bytes": 43801216,
+  "fetched": "2026-12-04 20:25",
+  "file": "content/source/ai/realestate_sign.glb",
+  "licence": "3D AI Studio generation, commercial use per plan",
+  "model": "Prism 3.1",
+  "prompt": "Realistic real estate yard sign...",
+  "sha256": "3f9742e5fc2db71b0120e4fd7dd9641f62c6d8eb40ca2af1cedc001b59ffb66f",
+  "source": "3D AI Studio (owner account, paid MONTHLY_STUDIO plan)",
+  "task_id": "e5be2a17-994f-4df5-b757-dbe37f047173"
+ },
+ "recycling_bin": {
+  "bytes": 42057800,
+  "fetched": "2026-12-04 20:25",
+  "file": "content/source/ai/recycling_bin.glb",
+  "licence": "3D AI Studio generation, commercial use per plan",
+  "model": "Prism 3.1",
+  "prompt": "Realistic blue plastic wheeled recycling bin...",
+  "sha256": "7375cee7970ae572a27a5a8f8bdbe3e0e396062bc216b659971a4d072949dca9",
+  "source": "3D AI Studio (owner account, paid MONTHLY_STUDIO plan)",
+  "task_id": "3b691ab9-3575-4cee-9fbc-1944237e9ac4"
  },
  "shoe": {
   "bytes": 44466084,
@@ -306,6 +383,39 @@
   "sha256": "c8fbb96dd62859fca1942a6c6caaaaaf73365b543d11f4046c6fa08c09273803",
   "source": "3D AI Studio (owner account, paid MONTHLY_STUDIO plan)",
   "task_id": "12fbf6e8-d5d6-4631-aac1-2c795df65961"
+ },
+ "tree_oak": {
+  "bytes": 45330496,
+  "fetched": "2026-12-04 20:51",
+  "file": "content/source/ai/tree_oak.glb",
+  "licence": "3D AI Studio generation, commercial use per plan",
+  "model": "Prism 3.1",
+  "prompt": "img2-3d from Nano ref 45fc3842 (white oak, late autumn), texture 3.5 pbr",
+  "sha256": "3ae08047aa99d9827c2f28627dd1c1de112404b143a74ba0e5c270055ccb2f7a",
+  "source": "3D AI Studio (owner account, paid MONTHLY_STUDIO plan)",
+  "task_id": "73f43f23-7c02-4f56-bd7e-9a355887dbb0"
+ },
+ "tree_spruce": {
+  "bytes": 47057776,
+  "fetched": "2026-12-04 20:54",
+  "file": "content/source/ai/tree_spruce.glb",
+  "licence": "3D AI Studio generation, commercial use per plan",
+  "model": "Prism 3.1",
+  "prompt": "img2-3d from Nano ref e93db915 (Colorado blue spruce), texture 3.5 pbr",
+  "sha256": "09f3abab752392f46d941c8318545ad37292cbc985e2cd41886d7cbf864f76dc",
+  "source": "3D AI Studio (owner account, paid MONTHLY_STUDIO plan)",
+  "task_id": "e3311d70-8489-4adf-b487-d93d6542b384"
+ },
+ "tricycle": {
+  "bytes": 44979424,
+  "fetched": "2026-12-04 20:25",
+  "file": "content/source/ai/tricycle.glb",
+  "licence": "3D AI Studio generation, commercial use per plan",
+  "model": "Prism 3.1",
+  "prompt": "Realistic child's plastic tricycle...",
+  "sha256": "b0414a2fbe4e5ac68a3f1a7fd92f4fd47648205de21943b58d05d2ace0a4181a",
+  "source": "3D AI Studio (owner account, paid MONTHLY_STUDIO plan)",
+  "task_id": "300fbf17-92ba-4ed4-82c0-9a9ae890f994"
  },
  "utility_pole": {
   "bytes": 39288768,

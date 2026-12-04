@@ -1,0 +1,86 @@
+{
+ "name": "bicycle",
+ "source": "content/source/ai/bicycle.glb",
+ "1_inspection": {
+  "tris": 1494400,
+  "verts": 788170,
+  "non_manifold_edges": 80872,
+  "loose_verts": 0,
+  "dims": [
+   0.4696,
+   1.0,
+   0.6399
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "2_topology": {
+  "merged_verts": null,
+  "removed_loose": 0,
+  "tris_after": 12000
+ },
+ "3_uv": {
+  "ok": true,
+  "uv_area_sum": 0.4219,
+  "faces_outside_0_1": 0,
+  "cell_coverage": 0.158,
+  "overlap_estimate": 0.626
+ },
+ "4_pbr": {
+  "textures": {
+   "Color": {
+    "from": 2048,
+    "to": 1024,
+    "space": "sRGB"
+   },
+   "NormalGL": {
+    "from": 2048,
+    "to": 1024,
+    "space": "Non-Color"
+   },
+   "ORM": {
+    "from": 2048,
+    "to": 1024,
+    "space": "Non-Color"
+   }
+  },
+  "roughness_linked": true,
+  "normal_linked": true
+ },
+ "5_placement": {
+  "scale": 1.7507,
+  "dims_m": [
+   0.822,
+   1.75,
+   1.121
+  ]
+ },
+ "post_inspection": {
+  "tris": 12000,
+  "verts": 5794,
+  "non_manifold_edges": 0,
+  "loose_verts": 0,
+  "dims": [
+   0.822,
+   1.75,
+   1.1213
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "export": {
+  "lod0": "content/game/bicycle/bicycle.glb",
+  "lod0_bytes": 936176,
+  "lod1_tris": 3000,
+  "lod1_bytes": 538640,
+  "collision": "box",
+  "collision_bytes": 2316
+ },
+ "qa_sheet": "content/game/bicycle/bicycle_qa.png",
+ "seconds": 43.7,
+ "ok": true
+}
