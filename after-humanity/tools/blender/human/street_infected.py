@@ -9,7 +9,9 @@ same UV layout, same 114-bone rig.  That makes new, anonymous people cheap to de
            weight t, so every variant has its own face, height and build and resembles neither source
   dress    the body albedo is re-dressed: clothing pixels (anything that is not skin) are recoloured per
            variant (top / bottom colour, shading kept), then grime, blood and wear are layered on
-  skin     infected pallor (desaturated, grey-cold), the head albedo is the t-blend of both heads plus pallor
+  skin     infected pallor (desaturated, grey-cold).  Each variant has its own face: a 3D AI Studio head scan
+           baked onto the shared head UVs by street_heads.py (albedo, normal, ORM); the body skin is re-toned
+           to that face.  Without the baked head it falls back to the t-blend of both leads' heads
   budget   face parts (teeth, tongue, gums, lashes, brows, tear line) and hair cards are dropped; the body is
            decimated to ~6.5k triangles, eyes to ~300; textures 1024 / 512 px
   clips    the infected clip set (walk, run, attack, stagger, idle, search, turn, kneel_weep, kneel_rise, clutch_head)
@@ -155,7 +157,13 @@ def make_body_tex(v, rng):
     g = noise(size, rng, 90.0)[..., None]
     dirt = smoothstep(0.45, 0.85, g) * v["grime"]
     dressed = dressed * (1 - 0.55 * dirt) + np.array([0.09, 0.075, 0.06]) * 0.55 * dirt
-    skin = pallor(c, 0.62)
+    if own_head(v):                   # re-tone the body skin to the variant's own face, same pallor as the head
+        tone = np.asarray(head_tone(v), np.float32) / 255.0
+        w = sk[..., 0] > 0.9
+        ratio = np.clip(tone / np.maximum(np.median(c[w], 0), 1e-3), 0.6, 1.6) if w.any() else np.ones(3)
+        skin = pallor(np.clip(c * ratio[None, None], 0, 1), 0.38)
+    else:
+        skin = pallor(c, 0.62)
     skin_dirt = smoothstep(0.55, 0.9, noise(size, rng, 60.0))[..., None] * v["grime"] * 0.6
     skin = skin * (1 - 0.5 * skin_dirt) + np.array([0.12, 0.1, 0.09]) * 0.5 * skin_dirt
     out = skin * sk + dressed * cloth
@@ -164,12 +172,29 @@ def make_body_tex(v, rng):
     return np.clip(out, 0, 1)
 
 
+def own_head(v):
+    """The variant's own baked face (tools/blender/human/street_heads.py), if it has been built."""
+    p = TEXC / f"street_{v['id']}_skin_head_d03.png"
+    return p if p.exists() else None
+
+
+def head_tone(v):
+    """Median face skin tone (sRGB 0-255) measured by detail.compose_head for the variant's own head."""
+    rp = WORK / "heads" / "street_heads_report.json"
+    rep = json.loads(rp.read_text()).get(v["id"], {}) if rp.exists() else {}
+    return rep.get("skin_tone_rgb", [180.0, 140.0, 120.0])
+
+
 def make_head_tex(v, rng):
     size = TEX_HEAD
-    a = load_rgb("okafor_skin_head_d04.png" if (TEXC / "okafor_skin_head_d04.png").exists() else "okafor_skin_head_d03.png", size)
-    b = load_rgb("daniel_skin_head_d03.png", size)
-    c = a * (1 - v["t"]) + b * v["t"]
-    c = pallor(c, 0.55)
+    if own_head(v):                                  # its own scanned face: lighter pallor keeps the identity
+        c = load_rgb(own_head(v).name, size)
+        c = pallor(c, 0.38)
+    else:                                            # fallback: the t-blend of both leads' heads
+        a = load_rgb("okafor_skin_head_d04.png" if (TEXC / "okafor_skin_head_d04.png").exists() else "okafor_skin_head_d03.png", size)
+        b = load_rgb("daniel_skin_head_d03.png", size)
+        c = a * (1 - v["t"]) + b * v["t"]
+        c = pallor(c, 0.55)
     d = smoothstep(0.5, 0.9, noise(size, rng, 50.0))[..., None] * v["grime"] * 0.7
     c = c * (1 - 0.45 * d) + np.array([0.1, 0.085, 0.075]) * 0.45 * d
     return np.clip(c, 0, 1)
@@ -268,9 +293,10 @@ def build(v, male):
             set_image(mat, "normal", aux_map(f"{v['base']}_skin_body_nrm_d03.png", TEX_AUX))
             set_image(mat, "orm", aux_map(f"{v['base']}_skin_body_orm_d03.png", TEX_AUX))
         elif mat.name == "skin_head":
+            hn = f"street_{v['id']}" if own_head(v) else near
             set_image(mat, "base", ht)
-            set_image(mat, "normal", aux_map(f"{near}_skin_head_nrm_d03.png", TEX_AUX))
-            set_image(mat, "orm", aux_map(f"{near}_skin_head_orm_d03.png", TEX_AUX))
+            set_image(mat, "normal", aux_map(f"{hn}_skin_head_nrm_d03.png", TEX_AUX))
+            set_image(mat, "orm", aux_map(f"{hn}_skin_head_orm_d03.png", TEX_AUX))
     for img in bpy.data.images:
         if img.users and img.size[0] > TEX_BODY:
             img.scale(TEX_BODY, TEX_BODY)

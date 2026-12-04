@@ -127,6 +127,14 @@ def street():
             seen_t = t
             break
     out(agent=f"{a.group}_{a.idx}", agent_state=a.state, reacted_in=seen_t if seen_t is not None else -1)
+    # the near (full-detail) model is animated, not frozen in its rest pose: the hand moves relative to the root
+    hand = a.actor.expose_joint(None, "modelRoot", "hand_l", "hi")
+    hp = []
+    for _ in range(8):
+        run_for(g, 0.12)
+        hp.append(hand.get_pos(a.root))
+    span = max((u - v).length() for u in hp for v in hp)
+    out(hand_motion_cm=round(span * 100.0, 1), near_dist=round((a.pos - g.player.controller.pos).length(), 2))
     # checkpoint inside Chapter 2: save, take damage, reload (the real save file is set aside and restored)
     backup = None
     sf = SAVE_DIR / SAVE_FILE

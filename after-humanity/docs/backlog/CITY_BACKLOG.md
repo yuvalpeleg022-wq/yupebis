@@ -7,10 +7,21 @@ names the milestone it belongs to.
 
 - There are four variants, all derived from the two lead characters' CC0 MakeHuman bodies: geometry and rig
   are blended, and clothing and skin are re-painted.
-  - Faces are blends of the two leads, so the crowd reads as "related" up close.
-  - Hair is a painted cap; there are no hair cards.
+  - **Fixed after C2-1 review:** each variant now has its own face (a 3D AI Studio head scan per variant,
+    baked onto the shared head UVs by `tools/blender/human/street_heads.py`), so the four no longer read as
+    relatives. Evidence: `media/screenshots/c2_faces/street_faces_before_after.jpg`.
+  - The head *shape* is still the blended lead head; only the maps (albedo, normal, ORM) are per variant.
+    Up close, the jaw and skull outline is the same family of shapes.
+  - Hair is the scan's hair baked flat onto the scalp and smoothed (no hair cards). It reads as hair at
+    street distances, but is clearly a painted cap in a close-up.
+  - Eyes are the shared procedural eyes. The irises are too bright in daylight close-ups.
   - Shoes are painted onto the foot geometry.
-  - **Plan (C2-4):** more base bodies, per-variant heads, hair cards on the near LOD, real footwear meshes.
+  - **Plan (C2-4):** more base bodies, head shape fitted to each scan, hair cards on the near LOD, infected
+    eyes (bloodshot, dull iris), real footwear meshes.
+- **Fixed after C2-1 review:** the near (full-detail) LOD of every street infected stood in its rest pose.
+  Panda3D's merged LOD bundles drove only the far copy's joints under GPU skinning. Each LOD now has its own
+  bundle (`Actor(mergeLODBundles=False)`). `test_chapter2_street_slice` asserts that a chasing infected's hand
+  moves (51 cm over 1 s; 0.0 cm with the old setting).
 - Clothing is the body texture re-coloured. There is no separate garment geometry: no jackets, no torn
   hems. **(C2-3/C2-4)**
 - The animation set is the Chapter 1 infected clips (walk/run/attack/stagger/search/idle, kneel). Street

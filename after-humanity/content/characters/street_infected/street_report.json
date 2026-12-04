@@ -21,9 +21,9 @@
   ],
   "height_m": 1.762,
   "bones": 122,
-  "bytes": 1623144,
+  "bytes": 1590960,
   "lo_body_tris": 1400,
-  "lo_bytes": 896252
+  "lo_bytes": 896356
  },
  "_source": "Derived from the project's own CC0 MakeHuman-based characters (tools/blender/human); see tools/blender/human/street_infected.py",
  "s2": {
@@ -48,9 +48,9 @@
   ],
   "height_m": 1.678,
   "bones": 122,
-  "bytes": 1638952,
+  "bytes": 1582588,
   "lo_body_tris": 1400,
-  "lo_bytes": 896488
+  "lo_bytes": 893004
  },
  "s3": {
   "t": 0.62,
@@ -74,9 +74,9 @@
   ],
   "height_m": 1.733,
   "bones": 122,
-  "bytes": 1619124,
+  "bytes": 1580232,
   "lo_body_tris": 1400,
-  "lo_bytes": 895696
+  "lo_bytes": 893004
  },
  "s4": {
   "t": 0.42,
@@ -100,8 +100,8 @@
   ],
   "height_m": 1.7,
   "bones": 122,
-  "bytes": 1643944,
+  "bytes": 1598980,
   "lo_body_tris": 1400,
-  "lo_bytes": 898496
+  "lo_bytes": 896664
  }
 }

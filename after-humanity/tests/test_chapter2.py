@@ -158,6 +158,7 @@ def test_chapter2_street_slice():
     assert r["objective"] == "subway", log
     assert "c2_sarah_radio_01" in r["spoken"], log
     assert r["agent_state"] in ("chase", "attack") and 0 < float(r["reacted_in"]) <= 6.0, log
+    assert float(r["hand_motion_cm"]) >= 5.0, log       # the near LOD is animated, not stuck in its rest pose
     assert r["reload_state"] == "play" and float(r["reload_health"]) >= 60.0, log
     assert float(r["reload_y"]) > 100.0 and r["reload_radio"] == "1", log          # back at the exit, radio kept
     assert r["reload_objective"] == "subway", log

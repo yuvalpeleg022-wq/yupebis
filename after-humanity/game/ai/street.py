@@ -18,7 +18,7 @@ Scalability (StreetCrowd):
   - distance tiers: near (< NEAR m) every frame, mid (< MID m) at 5 Hz, far at 1 Hz; agents beyond
     HIDE m are not drawn
   - Actor LOD: full model (6.5k triangles) within LOD_SWITCH m, a 1.4k-triangle copy beyond, both driven
-    by one skeleton (merged LOD bundles); joint animation is throttled with distance (setLODAnimation)
+    by the same clips (one bundle per LOD); joint animation is throttled with distance (setLODAnimation)
   - path finding (A* on the nav grid) is budgeted to one request per frame; open-street pursuit steers
     directly when the grid line is clear
   - at most LOOP_VOICES positional groan loops play at once (the nearest agents)
@@ -466,7 +466,9 @@ class StreetCrowd:
     def make_actor(self, variant):
         d = CHARACTERS / "street_infected"
         hi, lo = d / f"street_{variant}.glb", d / f"street_{variant}_lo.glb"
-        a = Actor()
+        # One bundle per LOD: with merged LOD bundles the near model kept its rest pose under GPU skinning (the
+        # animation drove only the far copy's joints).  Only the LOD being drawn is animated, so this costs nothing.
+        a = Actor(mergeLODBundles=False)
         a.set_lod_node()
         a.add_lod("hi", LOD_SWITCH, 0.0)
         a.add_lod("lo", 1000.0, LOD_SWITCH)

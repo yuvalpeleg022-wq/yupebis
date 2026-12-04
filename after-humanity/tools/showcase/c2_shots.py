@@ -7,6 +7,9 @@ This is the game itself (game.core.app.Game, Chapter 2), not a separate renderer
 each spot and the game runs for a few seconds of game time before the frame is saved, so the infected move,
 smoke animates and the HUD shows the current objective. The cinematic stills run the surface exit cinematic
 and save frames at given cinematic times.
+
+Benchmark mode (--bench-frames N, --no-save): at every spot, after settling, N full game frames (AI, crowd,
+FX, post, render) are timed with a wall clock; the per-spot mean / p95 ms and process RSS go to the report.
 """
 from __future__ import annotations
 
@@ -41,6 +44,8 @@ def main():
     ap.add_argument("--out", default="media/screenshots/c2")
     ap.add_argument("--spots", default=",".join(SPOTS))
     ap.add_argument("--cinematic", action="store_true", help="also save surface exit cinematic stills")
+    ap.add_argument("--bench-frames", type=int, default=0, help="time N game frames at every spot")
+    ap.add_argument("--no-save", action="store_true", help="benchmark only, no PNGs")
     a = ap.parse_args()
     w, h = (int(v) for v in a.res.split("x"))
     from panda3d.core import Filename, Point3, load_prc_file_data
@@ -78,6 +83,12 @@ def main():
         report["shots"].append(dict(name=name, file=str(f), frame_ms=round(ms, 1), state=g.state))
         print("[shot]", f, f"{ms:.0f} ms", flush=True)
 
+    def rss_mb():
+        for line in open("/proc/self/status"):
+            if line.startswith("VmRSS:"):
+                return round(int(line.split()[1]) / 1024.0, 1)
+        return 0.0
+
     run_for(1.0)
     g.director.take_radio()                      # objective: reach the subway entrance (HUD)
     run_for(1.0)
@@ -92,7 +103,19 @@ def main():
         run_for(settle)
         g.player.camera.set_view(yaw, pitch)
         base.taskMgr.step()
-        save(f"play_{name}")
+        if a.bench_frames:
+            ft = []
+            for _ in range(a.bench_frames):
+                t0 = time.perf_counter()
+                base.taskMgr.step()
+                ft.append((time.perf_counter() - t0) * 1000.0)
+            ft.sort()
+            report.setdefault("bench", {})[name] = dict(
+                mean_ms=round(sum(ft) / len(ft), 2), p95_ms=round(ft[int(0.95 * (len(ft) - 1))], 2),
+                rss_mb=rss_mb())
+            print("[bench]", name, report["bench"][name], flush=True)
+        if not a.no_save:
+            save(f"play_{name}")
         if g.player.stats.dead or g.state != "play":
             g.player.stats.dead = False
             g.player.stats.health = 100.0
@@ -107,7 +130,13 @@ def main():
             while cin.t < t and g.cinematic is cin:
                 base.taskMgr.step()
             save(f"cinematic_{t:04.1f}s")
-    (out / "shots_report.json").write_text(json.dumps(report, indent=1))
+    if a.bench_frames:
+        b = report["bench"]
+        report["bench_mean_ms"] = round(sum(v["mean_ms"] for v in b.values()) / len(b), 2)
+        print("BENCH " + json.dumps(dict(quality=a.quality, res=a.res, renderer=report["renderer"],
+                                         frames=a.bench_frames, spots=b, mean_ms=report["bench_mean_ms"])), flush=True)
+    name = "bench_report.json" if a.no_save else "shots_report.json"
+    (out / name).write_text(json.dumps(report, indent=1))
     base.destroy()
 
 
