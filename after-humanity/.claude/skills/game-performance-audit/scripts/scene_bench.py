@@ -19,6 +19,7 @@ import argparse
 import json
 import math
 import statistics
+import sys
 import time
 from pathlib import Path
 
@@ -116,6 +117,9 @@ def instancing(model, count, frames, res):
     return out
 
 
+TINTS = [(1, 1, 1, 1), (1, 0.55, 0.55, 1), (0.55, 0.55, 1, 1), (0.55, 1, 0.55, 1)]
+
+
 def lod(levels, switch, res):
     from panda3d.core import LODNode, NodePath, PNMImage
     base = setup(res)
@@ -124,6 +128,9 @@ def lod(levels, switch, res):
     for i, f in enumerate(levels):
         m = base.loader.load_model(str(Path(f).resolve()))
         m.reparent_to(lp)
+        # Distinct tint per level: decimated levels can be pixel-identical at range (flat untextured materials),
+        # which made the image match ambiguous.  The tint makes every level identifiable on screen.
+        m.set_color_scale(*TINTS[i % len(TINTS)])
         node.add_switch(switch[i + 1], switch[i])
     lp.reparent_to(base.render)
     lo, hi = lp.get_tight_bounds()
@@ -178,3 +185,4 @@ if __name__ == "__main__":
     print(json.dumps(r))
     if a.json:
         Path(a.json).write_text(json.dumps(r, indent=1))
+    sys.exit(0 if r.get("ok", True) else 1)       # a failed LOD sample must fail the step, not only the JSON

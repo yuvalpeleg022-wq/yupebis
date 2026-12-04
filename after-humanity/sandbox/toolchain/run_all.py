@@ -45,6 +45,10 @@ STEPS = [
     ("polyhaven_red_brick", "PBR materials", [PY, "-I", f"{SK}/procedural-apocalypse/scripts/polyhaven_pbr.py", "red_brick_03", f"{O}/tex"], 0, True),
     ("polyhaven_asphalt", "PBR materials", [PY, "-I", f"{SK}/procedural-apocalypse/scripts/polyhaven_pbr.py", "asphalt_02", f"{O}/tex"], 0, True),
     ("procedural_block", "Procedural urban geometry + game-ready export", [PY, "-I", f"{SK}/procedural-apocalypse/scripts/procedural_block.py", "--out", f"{O}/urban", "--tex", f"{O}/tex", "--blend"], 0, False),
+    # Offline PBR path (no network): synthetic maps in Poly Haven naming -> Blender material -> glb -> Panda3D.
+    ("pbr_synth_maps", "PBR materials (offline maps)", [PY, "-I", "sandbox/toolchain/make_synth_pbr.py", f"{O}/tex_synth"], 0, False),
+    ("pbr_offline_block", "PBR materials (offline) + game-ready export", [PY, "-I", f"{SK}/procedural-apocalypse/scripts/procedural_block.py", "--out", f"{O}/urban_synth", "--tex", f"{O}/tex_synth", "--wall", "synth_brick"], 0, False),
+    ("pbr_offline_import", "PBR materials (offline) in Panda3D", ["sh", "-c", f"{PY} {SK}/panda3d-engine-expert/scripts/inspect_model.py {O}/urban_synth/block.glb --json {O}/results/pbr_offline.json >/dev/null && {PY} -I -c \"import json, sys; m = json.load(open('{O}/results/pbr_offline.json'))[0]; t = m['textures']; ok = len(t) >= 3 and 'tangent' in m['columns'] and not m['warnings'] and any(v['mode'] == '9' for v in t.values()); print(json.dumps({{'ok': ok, 'textures': sorted(t), 'tangents': 'tangent' in m['columns'], 'warnings': m['warnings']}})); sys.exit(0 if ok else 1)\""], 0, False),
     ("voronoi_fracture", "Blender automation (fracture)", [PY, "-I", f"{SK}/dynamic-destruction/scripts/voronoi_fracture.py", "--out", f"{O}/fracture"], 0, False),
     ("rigify_game_rig", "Rig compatibility (Rigify)", [PY, "-I", f"{SK}/human-biomechanics/scripts/rigify_game_rig.py", "--out", f"{O}/rig"], 0, False),
     ("morph_head", "Facial morphs (export)", [PY, "-I", f"{SK}/facial-performance/scripts/morph_head.py", "--out", f"{O}/morph"], 0, False),

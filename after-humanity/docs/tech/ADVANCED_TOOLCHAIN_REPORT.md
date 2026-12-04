@@ -25,7 +25,7 @@ Blender was not upgraded and Panda3D was not migrated.
 | Project skills written, validated, discovered and invoked | **14 / 14** |
 | Third-party skills vendored unmodified (MIT) and tested | **5** |
 | Skills listed by Claude Code at session start in `after-humanity/` | **19 / 19** |
-| Sandbox integration steps | **34 / 34 PASS** (`sandbox/toolchain/results.md`) |
+| Sandbox integration steps | First run: **34 / 34 PASS**, with Poly Haven reachable. Re-verification in a fresh container: **35 / 37 PASS**. The 2 failures are the Poly Haven downloads, which that container's network policy blocks; the PBR path passed offline. See section 12 |
 | Regression suite | **91 passed, 0 failed, 0 skipped** in 202.9 s. This is the **78 baseline tests** (files byte-identical to `9949c10`) plus the 13 C2-1 tests in `tests/test_chapter2.py`. Log: `docs/reports/tc_test_run.txt` |
 | Paid tools or assets bought | **0** |
 
@@ -148,19 +148,19 @@ To run the suite:
 python3 sandbox/toolchain/run_all.py
 ```
 
-Last full run: 34/34 PASS.
+First full run: 34/34 PASS. Current suite: 37 steps, after the 3 offline PBR steps were added. Last run, in a container with Poly Haven blocked: 35/37 (section 12).
 
 | Required area | Step(s) | Result |
 |---|---|---|
 | Blender automation | `procedural_block`, `voronoi_fracture`, `el4_*` | PASS |
 | Procedural urban geometry | `procedural_block` | PASS: block, facades and kerb with 3 LODs plus collision boxes |
-| PBR materials | `polyhaven_red_brick`, `polyhaven_asphalt` | PASS: 4 maps each, applied in Blender, rendered by simplepbr |
+| PBR materials | `polyhaven_red_brick`, `polyhaven_asphalt`; offline: `pbr_synth_maps`, `pbr_offline_block`, `pbr_offline_import` | Poly Haven: PASS in the first run (4 maps each, applied in Blender, rendered by simplepbr). Blocked by the network in the re-verification container. Offline path: PASS. Synthetic maps load in Panda3D as 3 textures (base colour, metal-roughness, normal with tangents), with no warnings |
 | Game-ready export | `procedural_block`, `morph_head`, `rigify_game_rig` | PASS. glb export needs these flags for panda3d-gltf: `export_try_sparse_sk=False`, `export_try_omit_sparse_sk=False`, `export_optimize_animation_size=False` with NLA_TRACKS, and the model cache disabled |
 | Panda3D import | `inspect_sandbox`, `inspect_production` | PASS |
 | Character rig compatibility | `rigify_game_rig`, `rig_audit_nurse` | PASS |
 | Animation playback | `rig_audit_rigify`, `rig_audit_nurse` | PASS. Walk loop seam: 14.7 cm on the Rigify test clip, 7.0 cm on the nurse |
 | Facial morph compatibility | `morph_head`, `morph_audit`, `face_units_daniel`, `el4_shapekeys` | PASS: 8/8 sliders move in render |
-| LOD generation | `lod_switch`, `el4_make_lods` | PASS: 6/6 distance samples draw the expected LOD (switch points 40 / 90 / 200 m) |
+| LOD generation | `lod_switch`, `el4_make_lods` | PASS: 6/6 distance samples draw the expected LOD (switch points 40 / 90 / 200 m). A false-PASS defect was found and fixed in the re-verification (section 12) |
 | Mesh instancing | `instancing` | PASS. 400 hydrants at 1280×720 on llvmpipe: copies 53.7 ms (4000 geoms), instance 46.4 ms, flatten 32.8 ms (458 geoms), hardware instancing 33.7 ms (10 geoms) |
 | Collision generation | `bullet_physics` | PASS: box and trimesh build, rays, capsule sweep, debris simulation |
 | Performance profiling | `instancing`, `crowd_bench`, `session_summary`, `session_compare_refused` | PASS |
@@ -205,3 +205,50 @@ Last full run: 34/34 PASS.
   docs.panda3d.org, overpass-api.de) prevented verifying those tools. The official documentation links in the
   skills are cited, not fetched.
 - The vendored EL4CTEO skills target Blender 5.2+; only the paths listed in section 5 were tested on 5.1.2.
+
+## 12. Re-verification in a fresh container (2026-12-04, second session)
+
+The deliverables above were re-checked in a new, empty cloud container. Packages were installed from
+`requirements.txt` at the pinned versions: bpy 5.1.2, Panda3D 1.10.16, panda3d-gltf 1.3.0, simplepbr 0.13.1. Nothing
+was upgraded or migrated.
+
+| Check | Result |
+|---|---|
+| Baseline regression (78 tests; test files byte-identical to `9949c10`) | **78 passed**, 0 failed, 0 skipped, in 182.6 s |
+| Full suite (78 + 13 C2-1) | **91 passed** in 233.4 s. Log: `docs/reports/tc_verify_run.txt` |
+| Gameplay, characters, narrative and level files touched by the toolchain work (diff against `d90e8a8`) | **0**. `game/`, `content/`, `tests/` and `docs/narrative/` are unchanged |
+| Claude Code 2.1.336 discovery (`claude -p`, headless, from `after-humanity/`) | All 19 skills present in the `system/init` skill list. With the 2 new ones: 21 skills, all passing `validate_skills.py` |
+| Claude Code invocation | `Skill {"skill": "survival-combat"}` was emitted and answered from the skill's *Reusable scripts* section. Result: `success` |
+| Sandbox suite (`run_all.py`, now 37 steps) | **35 / 37 PASS**. Failed: `polyhaven_red_brick` and `polyhaven_asphalt`. This container's network policy refuses `api.polyhaven.com` (proxy 403). It was not bypassed |
+
+### Defects found and fixed (toolchain code only)
+1. **False PASS in `lod_switch`.** The test identifies the drawn LOD by comparing pixels. Without textures, LOD0 and
+   LOD1 rendered identically at 30 m. The sample recorded `ok: false`, but `scene_bench.py` still exited 0, so the
+   step showed PASS.
+   - Fix: each level gets a distinct colour scale during the comparison, and `scene_bench.py lod` exits 1 when any
+     sample fails.
+   - Result: 6/6 samples now draw exactly the expected level.
+   - A scan of all step results found no other step that reports `ok: false` while passing.
+2. **The PBR test depended on the network.** Three offline steps were added:
+   - `pbr_synth_maps`: `sandbox/toolchain/make_synth_pbr.py` writes procedural brick maps in Poly Haven naming.
+   - `pbr_offline_block`: Blender Principled material → glb export.
+   - `pbr_offline_import`: the model loads in Panda3D with 3 textures (base colour, metal-roughness, and the normal
+     map in normal mode), the tangent column present and no warnings.
+   - Negative check: the untextured block fails `pbr_offline_import` (exit 1).
+
+### Clothing skills added on request
+Both were reviewed before installing. They were copied by hand at pinned commits, unmodified, with LICENSE and
+`VENDORED.md`. The `npx` installers were not run.
+
+| Skill | Source / licence | Contents | Verified on bpy 5.1.2 |
+|---|---|---|---|
+| `blender-clothing` | EL4CTEO/blender-skills `71f20f2`, MIT, free | `garment.py`: shell from a body region, weight transfer, body mask, cloth drape, morph transfer, poke check | **Works.** On the sandbox Rigify mannequin, a torso band produced a shell from 888 region verts, 35 weight groups, the rig armature, a body mask and a 20-frame cloth drape. The poke check ran: 26 of 60 covered verts poke through on this crude mannequin, so use a larger offset on real bodies. `--morphs`: **not verified** |
+| `cloth-sim` | arjun988/blender-skills `904f095`, MIT, free | Guidance only: pins, collision, presets, bake targets. Written for a live Blender MCP session | Documentation: loads and validates. No scripts to run. Panda3D needs cloth baked to shape keys or bones, not Alembic or USD caches |
+
+Security: no network, subprocess, eval or exec in either skill. Upstream `blender-clothing` targets Blender 5.3; only
+the path above was tested on 5.1.2.
+
+### Recommended for future categories (addition)
+- Character outfits (Category 2+ survivors, infected variants): `blender-clothing` for the shell, weights and body
+  masks. Bake the drape and use shape keys for morphs. Then run `human-biomechanics` stress poses and the
+  `blender-asset-qa` checks.

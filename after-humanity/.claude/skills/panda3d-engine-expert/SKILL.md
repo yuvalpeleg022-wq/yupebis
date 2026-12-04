@@ -37,7 +37,8 @@ Do not use it for gameplay design questions (see `survival-combat`, `aaa-horror-
    must be 0.
 4. **Tangents**: any normal map needs `export_tangents=True` in Blender; simplepbr reads the `tangent` column.
 5. **LOD**: `LODNode.add_switch(far, near)`; there is no runtime query for the active child. Verify by rendering
-   and comparing against `force_switch(i)` (done in `game-performance-audit/scripts/scene_bench.py lod`).
+   and comparing against `force_switch(i)` with a distinct colour scale per level (done in
+   `game-performance-audit/scripts/scene_bench.py lod`).
 6. **Camera near plane** defaults to 1.0: anything closer than 1 m is clipped. Offline renders of small objects
    need `base.camLens.set_near(...)`.
 7. **Bullet**: static level geometry = `BulletRigidBodyNode` mass 0 with box shapes (CityLevel builds them from

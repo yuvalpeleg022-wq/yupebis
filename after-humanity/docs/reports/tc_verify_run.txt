@@ -1,0 +1,17 @@
+# Toolchain re-verification, fresh container, 2026-12-04 (second session)
+# Command: xvfb-run -a python3 -m pytest tests -q -rs --ignore=tests/test_chapter2.py   (78 baseline tests, files identical to 9949c10)
+........................................................................ [ 92%]
+......                                                                   [100%]
+78 passed in 182.63s (0:03:02)
+
+real	3m3.429s
+user	3m6.914s
+sys	0m23.545s
+
+# Command: xvfb-run -a python3 -m pytest tests -q -rs   (78 baseline + 13 C2-1)
+...................                                                      [100%]
+91 passed in 233.39s (0:03:53)
+
+real	3m53.831s
+user	4m11.429s
+sys	0m32.069s

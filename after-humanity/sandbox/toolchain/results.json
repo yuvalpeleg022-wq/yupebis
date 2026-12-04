@@ -1,35 +1,27 @@
 {
- "when": "2026-12-04 08:11:25",
- "passed": 34,
- "total": 34,
+ "when": "2026-12-04 19:05:43",
+ "passed": 35,
+ "total": 37,
  "steps": [
   {
    "step": "polyhaven_red_brick",
    "area": "PBR materials",
-   "exit": 0,
+   "exit": 1,
    "expected": 0,
-   "status": "PASS",
-   "seconds": 0.6,
-   "result": {
-    "diff": 694500,
-    "nor": 955430,
-    "rough": 286623,
-    "ao": 400013
-   }
+   "status": "FAIL",
+   "seconds": 0.1,
+   "result": null,
+   "stderr_tail": "13/urllib/request.py\", line 466, in _call_chain\n    result = func(*args)\n  File \"/usr/local/lib/python3.13/urllib/request.py\", line 1379, in https_open\n    return self.do_open(http.client.HTTPSConnection, req,\n           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                        context=self._context)\n                        ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/urllib/request.py\", line 1334, in do_open\n    raise URLError(err)\nurllib.error.URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>\n"
   },
   {
    "step": "polyhaven_asphalt",
    "area": "PBR materials",
-   "exit": 0,
+   "exit": 1,
    "expected": 0,
-   "status": "PASS",
-   "seconds": 0.3,
-   "result": {
-    "diff": 731707,
-    "nor": 1240122,
-    "rough": 544032,
-    "ao": 533336
-   }
+   "status": "FAIL",
+   "seconds": 0.1,
+   "result": null,
+   "stderr_tail": "13/urllib/request.py\", line 466, in _call_chain\n    result = func(*args)\n  File \"/usr/local/lib/python3.13/urllib/request.py\", line 1379, in https_open\n    return self.do_open(http.client.HTTPSConnection, req,\n           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                        context=self._context)\n                        ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/urllib/request.py\", line 1334, in do_open\n    raise URLError(err)\nurllib.error.URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>\n"
   },
   {
    "step": "procedural_block",
@@ -37,8 +29,54 @@
    "exit": 0,
    "expected": 0,
    "status": "PASS",
-   "seconds": 1.6,
+   "seconds": 0.8,
    "result": null
+  },
+  {
+   "step": "pbr_synth_maps",
+   "area": "PBR materials (offline maps)",
+   "exit": 0,
+   "expected": 0,
+   "status": "PASS",
+   "seconds": 0.2,
+   "result": {
+    "ok": true,
+    "asset": "synth_brick",
+    "size": 512,
+    "maps": {
+     "diff": "sandbox/toolchain/out/tex_synth/synth_brick_diff_1k.jpg",
+     "nor": "sandbox/toolchain/out/tex_synth/synth_brick_nor_1k.jpg",
+     "rough": "sandbox/toolchain/out/tex_synth/synth_brick_rough_1k.jpg",
+     "ao": "sandbox/toolchain/out/tex_synth/synth_brick_ao_1k.jpg"
+    }
+   }
+  },
+  {
+   "step": "pbr_offline_block",
+   "area": "PBR materials (offline) + game-ready export",
+   "exit": 0,
+   "expected": 0,
+   "status": "PASS",
+   "seconds": 1.0,
+   "result": null
+  },
+  {
+   "step": "pbr_offline_import",
+   "area": "PBR materials (offline) in Panda3D",
+   "exit": 0,
+   "expected": 0,
+   "status": "PASS",
+   "seconds": 0.3,
+   "result": {
+    "ok": true,
+    "textures": [
+     "synth_brick_diff_1k",
+     "synth_brick_nor_1k",
+     "synth_brick_rough_1k"
+    ],
+    "tangents": true,
+    "warnings": []
+   }
   },
   {
    "step": "voronoi_fracture",
@@ -55,7 +93,7 @@
    "exit": 0,
    "expected": 0,
    "status": "PASS",
-   "seconds": 0.8,
+   "seconds": 1.0,
    "result": null
   },
   {
@@ -64,7 +102,7 @@
    "exit": 0,
    "expected": 0,
    "status": "PASS",
-   "seconds": 0.5,
+   "seconds": 0.6,
    "result": null
   },
   {
@@ -73,7 +111,7 @@
    "exit": 0,
    "expected": 0,
    "status": "PASS",
-   "seconds": 0.5,
+   "seconds": 0.3,
    "result": {
     "file": "sandbox/toolchain/out/morph/morph_head.glb",
     "geoms": 1,
@@ -145,7 +183,7 @@
    "exit": 0,
    "expected": 0,
    "status": "PASS",
-   "seconds": 0.3,
+   "seconds": 0.2,
    "result": {
     "file": "sandbox/toolchain/out/rig/rigify_mannequin.glb",
     "joints": 35,
@@ -192,7 +230,7 @@
    "exit": 0,
    "expected": 0,
    "status": "PASS",
-   "seconds": 3.3,
+   "seconds": 3.2,
    "result": {
     "file": "content/characters/infected_nurse/infected_nurse_game.glb",
     "joints": 90,
@@ -343,7 +381,7 @@
    "exit": 0,
    "expected": 0,
    "status": "PASS",
-   "seconds": 0.9,
+   "seconds": 0.8,
    "result": {
     "file": "sandbox/toolchain/out/morph/morph_head.glb",
     "sliders": 8,
@@ -384,9 +422,9 @@
     },
     "dead_sliders": [],
     "missing_expected": [],
-    "frame_ms_static": 0.18,
-    "frame_ms_morphing": 1.261,
-    "cpu_morph_ms_per_frame": 1.081,
+    "frame_ms_static": 0.236,
+    "frame_ms_morphing": 1.613,
+    "cpu_morph_ms_per_frame": 1.377,
     "ok": true
    }
   },
@@ -396,7 +434,7 @@
    "exit": 0,
    "expected": 0,
    "status": "PASS",
-   "seconds": 1.6,
+   "seconds": 0.5,
    "result": {
     "levels": [
      "sandbox/toolchain/out/urban/block.glb",
@@ -468,7 +506,7 @@
    "exit": 0,
    "expected": 0,
    "status": "PASS",
-   "seconds": 11.8,
+   "seconds": 11.7,
    "result": {
     "model": "content/props/lod/fire_hydrant_l1.glb",
     "count": 400,
@@ -477,23 +515,23 @@
     "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
     "modes": {
      "copies": {
-      "mean_ms": 53.65,
-      "p95_ms": 64.9,
+      "mean_ms": 48.6,
+      "p95_ms": 63.28,
       "scene_geoms": 4000
      },
      "instance": {
-      "mean_ms": 46.36,
-      "p95_ms": 51.54,
+      "mean_ms": 44.77,
+      "p95_ms": 55.35,
       "scene_geoms": 4000
      },
      "flatten": {
-      "mean_ms": 32.83,
-      "p95_ms": 41.57,
+      "mean_ms": 38.03,
+      "p95_ms": 51.26,
       "scene_geoms": 458
      },
      "hardware": {
-      "mean_ms": 33.7,
-      "p95_ms": 37.22,
+      "mean_ms": 32.3,
+      "p95_ms": 35.46,
       "scene_geoms": 10
      }
     }
@@ -505,13 +543,13 @@
    "exit": 0,
    "expected": 0,
    "status": "PASS",
-   "seconds": 0.3,
+   "seconds": 0.2,
    "result": {
     "collision": {
      "col_boxes": 4,
-     "box_build_ms": 1.16,
+     "box_build_ms": 0.19,
      "trimesh_triangles": 48,
-     "trimesh_build_ms": 0.07,
+     "trimesh_build_ms": 0.04,
      "rays": 576,
      "ray_hit_share": 0.849,
      "hit_height_hist_m": {
@@ -529,8 +567,8 @@
      "pieces": 14,
      "total_mass_kg": 3744.6,
      "steps": 240,
-     "step_ms_mean": 0.127,
-     "step_ms_max": 1.099,
+     "step_ms_mean": 0.117,
+     "step_ms_max": 0.744,
      "fell_through_ground": 0,
      "at_rest_after": 13,
      "max_speed_end": 0.225,
@@ -555,7 +593,7 @@
     "cell": 0.5,
     "walkable_ratio": 0.332,
     "obstacles_blocked": 95,
-    "nav_build_ms": 0.5,
+    "nav_build_ms": 0.4,
     "player": [
      -5.6,
      124.1
@@ -569,12 +607,12 @@
        "far": 7,
        "hidden": 0
       },
-      "perception_ms_per_tick": 0.009,
+      "perception_ms_per_tick": 0.008,
       "perception_p95_ms": 0.009,
-      "astar_mean_ms": 5.14,
-      "astar_max_ms": 28.86,
-      "budgeted_path_ms_per_frame": 5.14,
-      "burst_path_ms_one_frame": 77.1,
+      "astar_mean_ms": 4.27,
+      "astar_max_ms": 23.32,
+      "budgeted_path_ms_per_frame": 4.27,
+      "burst_path_ms_one_frame": 64.0,
       "frames_to_serve_burst_at_budget": 15
      },
      {
@@ -586,11 +624,11 @@
        "hidden": 0
       },
       "perception_ms_per_tick": 0.02,
-      "perception_p95_ms": 0.027,
-      "astar_mean_ms": 5.44,
-      "astar_max_ms": 22.49,
-      "budgeted_path_ms_per_frame": 5.44,
-      "burst_path_ms_one_frame": 195.7,
+      "perception_p95_ms": 0.026,
+      "astar_mean_ms": 4.33,
+      "astar_max_ms": 17.6,
+      "budgeted_path_ms_per_frame": 4.33,
+      "burst_path_ms_one_frame": 155.8,
       "frames_to_serve_burst_at_budget": 36
      },
      {
@@ -601,12 +639,12 @@
        "far": 29,
        "hidden": 0
       },
-      "perception_ms_per_tick": 0.044,
-      "perception_p95_ms": 0.069,
-      "astar_mean_ms": 3.96,
-      "astar_max_ms": 21.66,
-      "budgeted_path_ms_per_frame": 3.96,
-      "burst_path_ms_one_frame": 281.3,
+      "perception_ms_per_tick": 0.045,
+      "perception_p95_ms": 0.07,
+      "astar_mean_ms": 4.56,
+      "astar_max_ms": 22.12,
+      "budgeted_path_ms_per_frame": 4.56,
+      "burst_path_ms_one_frame": 323.9,
       "frames_to_serve_burst_at_budget": 71
      },
      {
@@ -617,12 +655,12 @@
        "far": 57,
        "hidden": 0
       },
-      "perception_ms_per_tick": 0.065,
-      "perception_p95_ms": 0.084,
-      "astar_mean_ms": 2.72,
-      "astar_max_ms": 21.07,
-      "budgeted_path_ms_per_frame": 2.72,
-      "burst_path_ms_one_frame": 388.6,
+      "perception_ms_per_tick": 0.082,
+      "perception_p95_ms": 0.099,
+      "astar_mean_ms": 2.89,
+      "astar_max_ms": 21.0,
+      "budgeted_path_ms_per_frame": 2.89,
+      "burst_path_ms_one_frame": 413.7,
       "frames_to_serve_burst_at_budget": 143
      },
      {
@@ -633,12 +671,12 @@
        "far": 122,
        "hidden": 0
       },
-      "perception_ms_per_tick": 0.118,
-      "perception_p95_ms": 0.135,
-      "astar_mean_ms": 2.81,
-      "astar_max_ms": 16.92,
-      "budgeted_path_ms_per_frame": 2.81,
-      "burst_path_ms_one_frame": 780.8,
+      "perception_ms_per_tick": 0.17,
+      "perception_p95_ms": 0.24,
+      "astar_mean_ms": 3.77,
+      "astar_max_ms": 22.81,
+      "budgeted_path_ms_per_frame": 3.77,
+      "burst_path_ms_one_frame": 1047.1,
       "frames_to_serve_burst_at_budget": 278
      }
     ]
@@ -659,7 +697,7 @@
    "exit": 0,
    "expected": 0,
    "status": "PASS",
-   "seconds": 18.2,
+   "seconds": 20.7,
    "result": null
   },
   {
@@ -668,7 +706,7 @@
    "exit": 0,
    "expected": 0,
    "status": "PASS",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "result": null
   },
   {
@@ -734,7 +772,7 @@
    "exit": 0,
    "expected": 0,
    "status": "PASS",
-   "seconds": 0.4,
+   "seconds": 0.6,
    "result": {
     "before": "media/screenshots/d03_after/still_004.0s.png",
     "after": "media/screenshots/d03_after/still_004.0s.png",
@@ -762,7 +800,7 @@
    "exit": 1,
    "expected": 1,
    "status": "PASS",
-   "seconds": 0.4,
+   "seconds": 0.5,
    "result": {
     "before": "media/screenshots/d03_build/daniel_refit_old_front.png",
     "after": "media/screenshots/d03_build/daniel_refit_new_front.png",
@@ -805,7 +843,7 @@
    "exit": 0,
    "expected": 0,
    "status": "PASS",
-   "seconds": 0.7,
+   "seconds": 0.6,
    "result": {
     "ok": true,
     "blender": "5.1.2",
@@ -865,7 +903,7 @@
    "exit": 0,
    "expected": 0,
    "status": "PASS",
-   "seconds": 0.5,
+   "seconds": 0.6,
    "result": {
     "ok": true,
     "objects": {
@@ -906,32 +944,7 @@
     "total_verts": 32,
     "draw_calls_est": 4,
     "unique_materials": 2,
-    "textures": [
-     {
-      "name": "asphalt_02_rough_1k.jpg",
-      "size": [
-       0,
-       0
-      ],
-      "mb": 0.0
-     },
-     {
-      "name": "asphalt_02_nor_1k.jpg",
-      "size": [
-       0,
-       0
-      ],
-      "mb": 0.0
-     },
-     {
-      "name": "asphalt_02_diff_1k.jpg",
-      "size": [
-       0,
-       0
-      ],
-      "mb": 0.0
-     }
-    ],
+    "textures": [],
     "texture_vram_mb_uncompressed": 0.0,
     "bones": 0,
     "kind": "prop",
@@ -955,7 +968,7 @@
    "exit": 0,
    "expected": 0,
    "status": "PASS",
-   "seconds": 0.6,
+   "seconds": 0.7,
    "result": {
     "ok": true,
     "lods": {
@@ -1001,12 +1014,8 @@
    "seconds": 0.6,
    "result": {
     "ok": true,
-    "pass": false,
-    "errors": [
-     "sidewalk: missing texture file '//../../../../../../../../sandbox/toolchain/out/tex/asphalt_02_diff_1k.jpg'",
-     "sidewalk: missing texture file '//../../../../../../../../sandbox/toolchain/out/tex/asphalt_02_nor_1k.jpg'",
-     "sidewalk: missing texture file '//../../../../../../../../sandbox/toolchain/out/tex/asphalt_02_rough_1k.jpg'"
-    ],
+    "pass": true,
+    "errors": [],
     "warnings": [
      "col_bld_0: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
      "col_sidewalk: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
@@ -1145,7 +1154,7 @@
    "exit": 0,
    "expected": 0,
    "status": "PASS",
-   "seconds": 0.7,
+   "seconds": 0.9,
    "result": {
     "ok": true,
     "metarig": "metarig",
@@ -1165,7 +1174,7 @@
    "exit": 0,
    "expected": 0,
    "status": "PASS",
-   "seconds": 0.5,
+   "seconds": 0.6,
    "result": {
     "ok": true,
     "visemes": 15,

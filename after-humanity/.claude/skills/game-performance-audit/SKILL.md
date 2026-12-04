@@ -32,7 +32,8 @@ Use this skill when you:
    memory, not draw cost), `flatten_strong` 36.4 ms (458 geoms), hardware instancing 40.0 ms with only 10 geoms
    (a custom unlit shader; simplepbr has no instancing path). Use flattening for static clutter, hardware instancing
    only for far crowds/debris with its own shader.
-5. LOD: verify switching by render comparison (`force_switch`), not by reading code.
+5. LOD: verify switching by render comparison (`force_switch`), not by reading code. Tint each level differently
+   while comparing (scene_bench does this): untextured decimated levels can be pixel-identical at range.
 6. Memory: watch RSS growth after the first 20 s; level changes call the pools' `garbage_collect`.
 
 ## Official documentation
@@ -69,6 +70,9 @@ xvfb-run -a python3 .claude/skills/game-performance-audit/scripts/scene_bench.py
 4. Put numbers in the report with the session file names.
 
 ## Common failure modes
+- **Ambiguous LOD match / silent pass.** Without per-level tints, LOD0 and LOD1 of an untextured block rendered
+  identically at 30 m, the sample recorded `ok: false`, and the script still exited 0. Fixed 2026-12-04: tints per
+  level, and `scene_bench.py lod` exits 1 when any sample fails.
 - Comparing different presets/resolutions or a GPU run with llvmpipe; quoting a single second; including the loading
   stall in averages; measuring with debug overlays on; trusting `instance_to` to reduce draw cost.
 
