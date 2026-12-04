@@ -29,6 +29,10 @@ VIEWS = {
     "look_back": ((1.0, -20.0, 1.8), (5, 6, 0)),
     "facade_w": ((5.5, 70.0, 1.8), (110, 18, 0)),
     "facade_e": ((-5.5, 20.0, 1.8), (-75, 22, 0)),
+    # exit kiosk interior (Service Stair B-4), the cinematic marks
+    "stair_bottom": ((-4.75, 130.45, 4.32), (180, 16, 0)),
+    "stair_top": ((-5.05, 127.0, 6.16), (178, 0, 0)),
+    "at_door": ((-6.0, 126.5, 6.16), (180, 0, 0)),
 }
 
 

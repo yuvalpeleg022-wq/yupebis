@@ -434,3 +434,11 @@ class CityAtmosphere:
 
     def set_intensity(self, k: float):
         self.sun_np.node().set_color(Vec4(1.55 * k, 1.55 * k, 1.62 * k, 1))
+
+    def set_daylight(self, k: float):
+        """Scale sun, ambient and sky/ground fill together (k=1 outdoors; ~0.06 inside the exit stairwell)."""
+        self.set_intensity(k)
+        a = 0.08 + 0.92 * k
+        if self.rp.ambient is not None:
+            self.rp.ambient.node().set_color((0.36 * a, 0.38 * a, 0.42 * a, 1))
+        self.base.render.set_shader_input("u_hemi", (0.55 * a, 1.3 * a))

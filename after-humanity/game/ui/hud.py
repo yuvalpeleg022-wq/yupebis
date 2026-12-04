@@ -78,7 +78,7 @@ class HUD:
         if not self.game.settings.subtitles:
             return
         name = {"daniel": "DANIEL", "okafor": "WOMAN", "recorder": "RECORDER", "broadcast": "BROADCAST",
-                "reyes": "REYES (RECORDING)"}.get(speaker or "", "")
+                "reyes": "REYES (RECORDING)", "radio": "RADIO"}.get(speaker or "", "")
         if speaker == "okafor" and self.game.director.flags.get("okafor_named"):
             name = "OKAFOR"
         self.subtitle.setText(f"{name}:  {text}" if name else text)
@@ -102,9 +102,16 @@ class HUD:
         self.note.setText(text)
         self.note_t = seconds
 
-    def big(self, title, sub=""):
+    def big(self, title, sub="", seconds=None):
+        """Centre title card.  With `seconds` it fades in, holds and fades out (Chapter 2 opening);
+        without, it stays (Chapter 1 end card)."""
         self.center_text.setText(title)
         self.center_sub.setText(sub)
+        self.big_t = seconds
+        self.big_len = seconds
+        if seconds is None:
+            self.center_text.setFg((0.85, 0.85, 0.82, 1))
+            self.center_sub.setFg((0.7, 0.7, 0.68, 1))
 
     def set_visible(self, v):
         self.root.show() if v else self.root.hide()
@@ -112,6 +119,16 @@ class HUD:
     # ---------------------------------------------------------------- frame
     def update(self, dt):
         g = self.game
+        if getattr(self, "big_t", None) is not None:
+            self.big_t -= dt
+            el = self.big_len - self.big_t
+            a = max(0.0, min(1.0, el / 1.2, self.big_t / 1.5))
+            self.center_text.setFg((0.85, 0.85, 0.82, a))
+            self.center_sub.setFg((0.7, 0.7, 0.68, a))
+            if self.big_t <= 0.0:
+                self.big_t = None
+                self.center_text.setText("")
+                self.center_sub.setText("")
         self.sub_t -= dt
         if self.sub_t <= 0:
             self.subtitle.setText("")

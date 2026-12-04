@@ -9,6 +9,7 @@ encounter to settle), but never moves the player or the enemy directly.
 Routes:
   full       complete Chapter 1 from the opening cinematic to the surface
   encounter  from the 'power restored' checkpoint: encounter + escape + stairs
+  c2_street  Chapter 2 (run with --chapter 2): exit cinematic, radio, the avenue to Gate 3
 """
 from __future__ import annotations
 
@@ -35,7 +36,7 @@ class AutoPlayer:
         self.log: list[str] = []
         self.t0 = time.time()
         self.script = {"full": self.full, "encounter": self.encounter_route, "walk": self.walk_route,
-                       "witness": self.witness_route}[route]()
+                       "witness": self.witness_route, "c2_street": self.c2_street_route}[route]()
         self.done = False
         game.base.taskMgr.add(self._tick, "autoplay", sort=5)
         game.events.on("chapter_complete", lambda **k: self.note("CHAPTER COMPLETE"))
@@ -530,4 +531,108 @@ class AutoPlayer:
         yield from self.interact(28.6, 15.7, 4.65, hold=1.2)
         yield from self.until(lambda: g.state in ("ending", "done"), 6, "ending")
         self.note(f"state {g.state}")
+        if g.continues_into_chapter2():
+            yield from self.until(lambda: g.chapter == 2, 30, "chapter 2 hand-off")
+            self.note(f"chapter {g.chapter}: state {g.state}")
+            yield from self.c2_street_route()
+            return
         yield from self.until(lambda: g.state == "done", 30, "chapter complete")
+
+    # ------------------------------------------------------------------ Chapter 2 (C2-1 street)
+    def _hostiles_near(self, r):
+        crowd = getattr(self.g, "crowd", None)
+        if crowd is None:
+            return []
+        out = []
+        for a in crowd.agents:
+            if a.state in ("chase", "attack") and (a.pos - self.pos).length() < r:
+                out.append(a)
+        return out
+
+    def street_goto(self, x, y, run=False, crouch=False, timeout=45.0, shove=True):
+        """goto() for the street: same input path, plus the reflex a player has when something grabs at
+        them — turn and shove it away, then carry on."""
+        self.goal_xy = (round(x, 1), round(y, 1))
+        path = self.g.nav.find_path((self.pos.x, self.pos.y), (x, y)) or [(x, y)]
+        path[-1] = (x, y)
+        t = 0.0
+        last_p, stuck_t = Point3(self.pos), 0.0
+        while path and t < timeout:
+            t += self.dt
+            if self.g.state != "play":
+                self.stop()
+                yield
+                continue
+            close = self._hostiles_near(1.6) if shove else []
+            if close and self.g.player.stats.stamina > 35:
+                a = close[0]
+                self.note(f"shoving {a.group}_{a.idx}")
+                self.set_held("sprint", False)
+                yield from self.look_at(a.pos.x, a.pos.y, a.pos.z + 1.3, tol=12, timeout=0.8)
+                self.v.press("shove")
+                yield
+                yield from self.wait(0.25)
+                continue
+            chased = bool(self._hostiles_near(9.0))
+            # sneak while unseen; once something is after him, run (loud, but a walker cannot outpace them)
+            self.set_held("sprint", run or (chased and self.g.player.stats.stamina > 8))
+            self.set_held("crouch", crouch and not chased)
+            wx, wy = path[0]
+            if math.hypot(wx - self.pos.x, wy - self.pos.y) < (0.5 if len(path) == 1 else 0.6):
+                path.pop(0)
+                continue
+            self._steer_to(wx, wy)
+            stuck_t += self.dt
+            if stuck_t > 1.5:
+                if (self.pos - last_p).length() < 0.2:
+                    self.note(f"stuck near ({self.pos.x:.1f},{self.pos.y:.1f}); re-planning")
+                    self.v.move = (0.0, -1.0)
+                    yield from self.wait(0.3)
+                    p2 = self.g.nav.find_path((self.pos.x, self.pos.y), (x, y))
+                    if p2:
+                        path = p2
+                        path[-1] = (x, y)
+                last_p, stuck_t = Point3(self.pos), 0.0
+            yield
+        self.stop()
+        self.set_held("sprint", False)
+        self.set_held("crouch", False)
+
+    def c2_street_route(self):
+        """Chapter 2, C2-1: the surface exit cinematic, the radio, the steps, Kessler Avenue to Gate 3."""
+        g = self.g
+        self.note("chapter 2: waiting for the surface exit cinematic")
+        yield from self.until(lambda: g.state == "play", 150, "play state")
+        self.note("control handed to player")
+        yield from self.wait(1.5)
+        yield from self.use("c2_radio", wait_after=1.0)
+        yield from self.look_at(0.0, 60.0, 2.0, tol=4, timeout=3.0)
+        yield from self.until(lambda: g.director.flags.get("objective_key") == "subway", 45, "subway objective")
+        self.note(f"objective: {g.director.objective}")
+        yield from self.wait(1.0)
+        # down the steps, then the east pavement, crouched past the ones by the steps
+        yield from self.street_goto(1.0, 110.5)
+        yield from self.street_goto(1.0, 101.5)
+        yield from self.street_goto(9.4, 92.0, crouch=True)
+        yield from self.street_goto(9.6, 66.0, crouch=True)
+        yield from self.look_at(-3.0, 60.0, 1.4, tol=5, timeout=2.0)
+        yield from self.wait(0.8)
+        yield from self.street_goto(9.4, 44.0, crouch=True)
+        yield from self.street_goto(9.0, 30.0, crouch=True)
+        # through the evacuation jam, keeping to the east pavement
+        yield from self.street_goto(9.4, 12.0, crouch=True)
+        yield from self.street_goto(9.4, -8.0, crouch=True)
+        yield from self.street_goto(4.0, -24.0, crouch=True)
+        yield from self.look_at(0.0, -52.0, 1.6, tol=5, timeout=2.5)
+        yield from self.wait(2.0)
+        yield from self.street_goto(0.6, -42.6, crouch=True)
+        yield from self.use("c2_gate3", wait_after=2.0)
+        if self._hostiles_near(14.0):
+            yield from self.street_goto(9.4, -10.0, timeout=25.0)     # the gate is a dead end: break away north
+        else:
+            yield from self.look_at(-4.0, -52.0, 1.5, tol=5, timeout=2.0)
+            yield from self.wait(3.0)
+        self.note(f"route end: health={g.player.stats.health:.0f} hostile={g.crowd.hostile_count()} "
+                  f"spoken={g.dialogue.spoken}")
+        if g.args.quit_on_complete:
+            g.quit()

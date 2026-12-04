@@ -3,6 +3,7 @@
     python3 -m game.main                 # play (title screen)
     python3 -m game.main --skip-menu     # straight into the opening cinematic
     python3 -m game.main --bot           # automated playthrough (testing / footage)
+    python3 -m game.main --chapter 2     # Chapter 2: surface exit cinematic, then the first street
 """
 from __future__ import annotations
 
@@ -36,6 +37,10 @@ def parse_args(argv=None):
     ap.add_argument("--shot-dir", default="", help="directory for --shots")
     ap.add_argument("--showcase", action="store_true", help="in-engine character showcase (Category 1.1)")
     ap.add_argument("--capture", default="", help="with --showcase: render at a fixed 30 fps and encode to this .mp4")
+    ap.add_argument("--chapter", type=int, choices=[1, 2], default=1,
+                    help="2: start Chapter 2 (City of the Dead) directly (surface exit cinematic unless --skip-intro)")
+    ap.add_argument("--continue-chapter2", action="store_true",
+                    help="with --bot / --quit-on-complete: continue from the Chapter 1 ending into Chapter 2")
     return ap.parse_args(argv)
 
 

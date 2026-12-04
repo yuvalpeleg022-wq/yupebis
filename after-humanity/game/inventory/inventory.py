@@ -25,6 +25,9 @@ ITEMS = {
                        "Calder Institute clinical staff card. LEVEL 2 ACCESS.", "key", takes_slot=False),
     "recorder": ItemDef("recorder", "Cassette Recorder",
                         "The recorder from your bedside. One tape. One message.", "key", takes_slot=False),
+    "radio": ItemDef("radio", "Handheld Radio",
+                     "A battered two-way radio from the terrace guard post. Someone is still transmitting.", "key",
+                     takes_slot=False),
 }
 
 

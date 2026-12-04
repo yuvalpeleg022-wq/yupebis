@@ -310,6 +310,13 @@ class EndingCinematic:
             cam.root.set_h(cam.yaw)
             cam.head.set_hpr(0, cam.pitch, 0)
             g.render.post.exposure = 1.25 + 2.5 * k
+        if t >= 5.9 and not self.done and g.continues_into_chapter2():
+            # the daylight white-out is the hand-off frame: Chapter 2 continues the same moment
+            self.done = True
+            g.render.post.fade = 1.0
+            self.sky.remove_node()
+            g.chapter1_to_chapter2()
+            return
         g.render.post.fade_color = Vec3(0.75, 0.77, 0.8) if t < 6.0 else Vec3(0, 0, 0)
         if 3.0 < t < 6.0:
             g.render.post.fade = smooth((t - 3.0) / 3.0)

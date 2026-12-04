@@ -33,6 +33,7 @@ class Player:
         self.low_health_barked = False
         self.battery_barked = False
         self.speed = 0.0
+        self.step_sound = "sfx_step_bare"      # Chapter 2 (streets): sfx_step_asphalt
 
     # ------------------------------------------------------------------ noise
     def emit_noise(self, kind: str, pos=None, loudness=None):
@@ -134,7 +135,7 @@ class Player:
             if self._step_acc >= stride:
                 self._step_acc = 0.0
                 vol = 0.25 if ctl.crouching else (0.95 if self.sprinting else 0.55)
-                self.game.audio.play(f"sfx_step_bare_{random.randint(1, 4)}", vol,
+                self.game.audio.play(f"{self.step_sound}_{random.randint(1, 4)}", vol,
                                      rate=random.uniform(0.92, 1.08))
                 self.emit_noise("crouch" if ctl.crouching else ("sprint" if self.sprinting else "walk"))
         self.flashlight.update(dt)

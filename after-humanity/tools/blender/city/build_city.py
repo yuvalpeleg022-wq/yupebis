@@ -1508,15 +1508,22 @@ def build_kiosk():
         ya, yb = land2 - (k + 1) * runA, land2 - k * runA
         ztop = zl2 - (k + 1) * rA
         it.box(ix0, ya, ztop - 0.25, mid - 0.1, yb, ztop, conc, ("+z", "-y"))
-    it.box(mid - 0.1, land1, zl2 - 2.0, mid + 0.1, land2, kz - 0.25, wall, ("-x", "+x"))      # spine wall
+    it.box(mid - 0.1, land1, zl2 - 2.0, mid + 0.1, land2, kz - 0.25, flat("stair_paint", (0.34, 0.36, 0.33), 0.85),
+           ("-x", "+x"))                                                                    # spine wall
     # inner wall faces (walls of the exterior shell seen from inside, down into the stairwell)
-    it.box(ix0 - 0.01, iy0, kz - 3.2, ix0, iy1, top, wall, ("+x",))
-    it.box(ix1, iy0, kz - 3.2, ix1 + 0.01, iy1, top, wall, ("-x",))
-    it.box(ix0, iy1, kz - 3.2, ix1, iy1 + 0.01, top, wall, ("-y",))
-    it.box(ix0, iy0 - 0.01, kz, door_c - door_w / 2, iy0, top, wall, ("+y",))
-    it.box(door_c + door_w / 2, iy0 - 0.01, kz, ix1, iy0, top, wall, ("+y",))
-    it.box(door_c - door_w / 2, iy0 - 0.01, kz + door_h, door_c + door_w / 2, iy0, top, wall, ("+y",))
+    iwall = flat("stair_paint", (0.34, 0.36, 0.33), 0.85)          # painted blockwork inside the stairwell
+    it.box(ix0 - 0.01, iy0, kz - 3.2, ix0, iy1, top, iwall, ("+x",))
+    it.box(ix1, iy0, kz - 3.2, ix1 + 0.01, iy1, top, iwall, ("-x",))
+    it.box(ix0, iy1, kz - 3.2, ix1, iy1 + 0.01, top, iwall, ("-y",))
+    it.box(ix0, iy0 - 0.01, kz, door_c - door_w / 2, iy0, top, iwall, ("+y",))
+    it.box(door_c + door_w / 2, iy0 - 0.01, kz, ix1, iy0, top, iwall, ("+y",))
+    it.box(door_c - door_w / 2, iy0 - 0.01, kz + door_h, door_c + door_w / 2, iy0, top, iwall, ("+y",))
+    # dado band and painted stencil arrow toward the exit (reads in the half-dark)
+    it.box(ix0, iy0 - 0.012, kz + 0.9, door_c - door_w / 2, iy0 - 0.011, kz + 1.0, flat("dado_green", (0.08, 0.2, 0.12), 0.7), ("+y",))
+    it.box(door_c + door_w / 2, iy0 - 0.012, kz + 0.9, ix1, iy0 - 0.011, kz + 1.0, flat("dado_green", (0.08, 0.2, 0.12), 0.7), ("+y",))
     it.box(ix0, iy0, top - 0.01, ix1, iy1, top, conc, ("-z",))
+    it.box(door_c - 0.22, iy0, kz + door_h + 0.12, door_c + 0.22, iy0 + 0.09, kz + door_h + 0.3,     # inner exit sign
+           flat("exit_green", (0.05, 0.4, 0.15), 0.3, emit=(0.1, 0.9, 0.3), emit_strength=2.0), "all")
     it.box(ix0, iy0, kz - 3.6, ix1, iy1, kz - 3.5, M.dark, ("+z",))
     # handrail on flight A, caged light fitting, pipe
     it.tube((ix1 - 0.06, land1, kz + 0.95), (ix1 - 0.06, land2, zl2 + 0.95), 0.025, 0.025, M.pole, seg=6, caps=False)
@@ -1527,9 +1534,17 @@ def build_kiosk():
     # door leaf: separate node, origin on the hinge (west jamb, outer face); opens outward (south)
     dmb = MB("kiosk_door")
     hx, hy = door_c - door_w / 2 + 0.01, y0 + 0.02
-    dmb.box(hx, hy, kz + 0.01, hx + door_w - 0.02, hy + 0.06, kz + door_h - 0.02, M.precast, "all", tile=1.2)
-    dmb.box(hx + 0.15, hy - 0.06, kz + 1.0, hx + door_w - 0.15, hy, kz + 1.07, M.pole, "all")      # push bar
-    dmb.box(hx + door_w - 0.12, hy - 0.04, kz + 0.95, hx + door_w - 0.06, hy, kz + 1.12, M.pole, "all")
+    steel = flat("door_steel", (0.15, 0.165, 0.155), 0.55, metal=0.5)            # painted steel fire door
+    dmb.box(hx, hy, kz + 0.01, hx + door_w - 0.02, hy + 0.06, kz + door_h - 0.02, steel, "all")
+    iy = hy + 0.06                                                    # inner (stairwell) face of the leaf
+    bar = flat("panic_bar", (0.62, 0.6, 0.55), 0.35, metal=0.9)
+    dmb.box(hx + 0.2, iy + 0.035, kz + 1.0, hx + door_w - 0.2, iy + 0.085, kz + 1.06, bar, "all")      # panic bar
+    for a0, a1 in ((hx + 0.08, hx + 0.22), (hx + door_w - 0.24, hx + door_w - 0.08)):              # bar housings
+        dmb.box(a0, iy, kz + 0.96, a1, iy + 0.09, kz + 1.1, M.pole, "all")
+    dmb.box(hx + 0.03, iy, kz + 0.03, hx + door_w - 0.05, iy + 0.006, kz + 0.3, M.metal, ("+y",))  # kick plate
+    dmb.box(hx + 0.06, iy, kz + door_h - 0.24, hx + 0.42, iy + 0.08, kz + door_h - 0.12, M.pole, "all")  # closer
+    dmb.box(hx + 0.4, iy + 0.03, kz + door_h - 0.2, hx + 0.75, iy + 0.06, kz + door_h - 0.16, M.pole, "all")
+    dmb.box(hx + door_w - 0.16, hy - 0.012, kz + 0.98, hx + door_w - 0.08, hy, kz + 1.1, M.pole, ("-y",))  # blank plate
     dmb.to_object(COLL, origin=(hx, hy, kz))
     return dict(pos=[kx, ky, kz], door=dict(hinge=[round(hx, 3), round(hy, 3), kz], width=door_w, height=door_h),
                 interior=dict(land1=round(land1, 3), land2=round(land2, 3), z_lower=round(zl2, 3), mid_x=mid,
@@ -2113,7 +2128,7 @@ def write_layout(raised, kiosk, jam, tris, stats):
                                    kiosk["interior"]["z_lower"] + 1.62], hpr=[180, 18, 0]),
             stair_top=dict(pos=[kiosk["interior"]["flight_a_x"] - 0.3, kiosk["interior"]["land1"] - 0.15, kz + 1.66],
                            hpr=[178, 0, 0]),
-            at_door=dict(pos=[kx, ky - KIOSK["size"][1] / 2 + 0.75, kz + 1.66], hpr=[180, 0, 0]),
+            at_door=dict(pos=[kx + 0.05, ky - KIOSK["size"][1] / 2 + 1.05, kz + 1.66], hpr=[180, -22, 0]),
             outside=dict(pos=[kx + 0.2, ky - KIOSK["size"][1] / 2 - 1.6, kz + 1.66], hpr=[182, 2, 0]),
             edge=dict(pos=[-2.0, 113.6, kz + 1.66], hpr=[182, -6, 0]),
             vista_targets=[[-1.5, 74.0, 1.2], [2.0, 30.0, 1.5], [0.0, -45.0, 3.0], [0.0, -600.0, 60.0]],
@@ -2126,8 +2141,10 @@ def write_layout(raised, kiosk, jam, tris, stats):
         ],
         pa_speaker=dict(pos=[5.6, -46.2, 5.5], interval=[55.0, 80.0]),
         lights=[
-            dict(kind="point", pos=[kx, ky + KIOSK["size"][1] / 2 - 0.45, kz + 3.0], color=[1.0, 0.82, 0.58], energy=0.9,
-                 radius=6.0, flicker=True, tag="kiosk"),
+            dict(kind="point", pos=[kx, ky + KIOSK["size"][1] / 2 - 0.45, kz + 3.0], color=[1.0, 0.82, 0.58], energy=1.3,
+                 radius=6.5, flicker=True, tag="kiosk"),
+            dict(kind="point", pos=[kx, ky - KIOSK["size"][1] / 2 + 0.45, kz + 2.4], color=[0.2, 0.9, 0.4],
+                 energy=0.3, radius=3.0, tag="exit_sign_in"),
             dict(kind="point", pos=[kx, ky - KIOSK["size"][1] / 2 - 0.3, kz + 2.45], color=[0.15, 0.9, 0.35],
                  energy=0.25, radius=3.0, tag="exit_sign"),
         ],

@@ -51,7 +51,7 @@ class AudioManager:
     def category_of(self, name: str) -> str:
         if name.startswith("amb_"):
             return "ambience"
-        if name.startswith(("d_", "ok_", "rec_", "bc_", "reyes_")):
+        if name.startswith(("d_", "ok_", "rec_", "bc_", "reyes_", "c2_")):
             return "voice"
         return "sfx"
 
@@ -124,6 +124,12 @@ class AudioManager:
         L["speed"] = max(L["vol"], 0.01) / max(fade, 0.01)
         L["dying"] = True
         self.layers[f"__dying_{key}_{id(L)}"] = L
+
+    def stop_layers(self, fade: float = 1.0) -> None:
+        """Fade out every looping layer (chapter change)."""
+        for key in list(self.layers):
+            if not key.startswith("__dying_"):
+                self.layer_stop(key, fade)
 
     def duck_ambience(self, target: float, seconds: float) -> None:
         self._duck_target = target

@@ -1,0 +1,251 @@
+{
+ "label": "session",
+ "summary": {
+  "frames": 241,
+  "avg_ms": 95.52,
+  "avg_fps": 10.5,
+  "p50_ms": 81.75,
+  "p95_ms": 111.42,
+  "p99_ms": 419.66,
+  "max_ms": 472.62,
+  "fps_1pct_low": 2.4,
+  "rss_mb_now": 1960.4,
+  "rss_mb_peak": 1965.8
+ },
+ "per_second": [
+  {
+   "t": 11.69,
+   "tag": "cinematic",
+   "fps": 0.1,
+   "avg_ms": 130.22,
+   "max_ms": 130.22,
+   "rss_mb": 1922.6
+  },
+  {
+   "t": 12.71,
+   "tag": "cinematic",
+   "fps": 9.8,
+   "avg_ms": 102.01,
+   "max_ms": 121.64,
+   "rss_mb": 1958.2
+  },
+  {
+   "t": 13.93,
+   "tag": "cinematic",
+   "fps": 9.8,
+   "avg_ms": 101.69,
+   "max_ms": 423.73,
+   "rss_mb": 1958.4
+  },
+  {
+   "t": 14.96,
+   "tag": "cinematic",
+   "fps": 11.6,
+   "avg_ms": 85.95,
+   "max_ms": 122.75,
+   "rss_mb": 1958.6
+  },
+  {
+   "t": 15.98,
+   "tag": "cinematic",
+   "fps": 8.9,
+   "avg_ms": 112.78,
+   "max_ms": 378.03,
+   "rss_mb": 1958.6
+  },
+  {
+   "t": 16.99,
+   "tag": "cinematic",
+   "fps": 12.8,
+   "avg_ms": 77.87,
+   "max_ms": 91.09,
+   "rss_mb": 1958.9
+  },
+  {
+   "t": 18.01,
+   "tag": "cinematic",
+   "fps": 9.8,
+   "avg_ms": 102.14,
+   "max_ms": 356.04,
+   "rss_mb": 1958.9
+  },
+  {
+   "t": 19.07,
+   "tag": "cinematic",
+   "fps": 14.2,
+   "avg_ms": 70.34,
+   "max_ms": 83.16,
+   "rss_mb": 1959.9
+  },
+  {
+   "t": 20.08,
+   "tag": "cinematic",
+   "fps": 10.9,
+   "avg_ms": 91.64,
+   "max_ms": 356.2,
+   "rss_mb": 1959.9
+  },
+  {
+   "t": 21.09,
+   "tag": "cinematic",
+   "fps": 12.8,
+   "avg_ms": 78.01,
+   "max_ms": 92.18,
+   "rss_mb": 1960.0
+  },
+  {
+   "t": 22.1,
+   "tag": "cinematic",
+   "fps": 7.9,
+   "avg_ms": 126.35,
+   "max_ms": 408.04,
+   "rss_mb": 1960.0
+  },
+  {
+   "t": 23.17,
+   "tag": "cinematic",
+   "fps": 12.2,
+   "avg_ms": 81.88,
+   "max_ms": 103.2,
+   "rss_mb": 1960.0
+  },
+  {
+   "t": 24.17,
+   "tag": "cinematic",
+   "fps": 8.0,
+   "avg_ms": 125.1,
+   "max_ms": 403.54,
+   "rss_mb": 1960.0
+  },
+  {
+   "t": 25.26,
+   "tag": "cinematic",
+   "fps": 11.9,
+   "avg_ms": 84.06,
+   "max_ms": 103.55,
+   "rss_mb": 1960.0
+  },
+  {
+   "t": 26.28,
+   "tag": "cinematic",
+   "fps": 7.8,
+   "avg_ms": 127.92,
+   "max_ms": 387.18,
+   "rss_mb": 1960.0
+  },
+  {
+   "t": 27.29,
+   "tag": "cinematic",
+   "fps": 12.9,
+   "avg_ms": 77.76,
+   "max_ms": 90.83,
+   "rss_mb": 1960.0
+  },
+  {
+   "t": 28.32,
+   "tag": "cinematic",
+   "fps": 7.8,
+   "avg_ms": 127.85,
+   "max_ms": 432.75,
+   "rss_mb": 1960.0
+  },
+  {
+   "t": 29.36,
+   "tag": "cinematic",
+   "fps": 12.5,
+   "avg_ms": 79.94,
+   "max_ms": 88.62,
+   "rss_mb": 1960.0
+  },
+  {
+   "t": 30.36,
+   "tag": "cinematic",
+   "fps": 8.0,
+   "avg_ms": 125.5,
+   "max_ms": 415.48,
+   "rss_mb": 1960.0
+  },
+  {
+   "t": 31.36,
+   "tag": "cinematic",
+   "fps": 13.0,
+   "avg_ms": 77.21,
+   "max_ms": 87.15,
+   "rss_mb": 1960.0
+  },
+  {
+   "t": 32.42,
+   "tag": "cinematic",
+   "fps": 11.4,
+   "avg_ms": 88.03,
+   "max_ms": 99.08,
+   "rss_mb": 1960.0
+  },
+  {
+   "t": 33.47,
+   "tag": "cinematic",
+   "fps": 7.6,
+   "avg_ms": 130.96,
+   "max_ms": 422.45,
+   "rss_mb": 1960.0
+  },
+  {
+   "t": 34.54,
+   "tag": "cinematic",
+   "fps": 11.2,
+   "avg_ms": 89.55,
+   "max_ms": 98.12,
+   "rss_mb": 1960.0
+  },
+  {
+   "t": 35.96,
+   "tag": "cinematic",
+   "fps": 8.5,
+   "avg_ms": 117.94,
+   "max_ms": 472.62,
+   "rss_mb": 1960.1
+  },
+  {
+   "t": 36.96,
+   "tag": "cinematic",
+   "fps": 10.0,
+   "avg_ms": 100.38,
+   "max_ms": 111.29,
+   "rss_mb": 1960.2
+  }
+ ],
+ "context": {
+  "load_seconds": 11.56,
+  "quality": "medium",
+  "resolution": [
+   960,
+   540
+  ],
+  "level_stats": {
+   "prop_instances": 127,
+   "unique_models": 23,
+   "colliders": 811,
+   "cells": 64,
+   "geoms": 1111,
+   "triangles": 126778
+  },
+  "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+  "gl_version": "4.5 (Compatibility Profile) Mesa 25.2.8-0ubuntu0.24.04.5",
+  "chapter": 2,
+  "city_stats": {
+   "prop_instances": 127,
+   "unique_models": 23,
+   "colliders": 811,
+   "cells": 64,
+   "geoms": 1111,
+   "triangles": 126778
+  }
+ },
+ "pid": 4558,
+ "events": [
+  "cinematic",
+  "state"
+ ],
+ "wall_seconds": 37.6,
+ "final_state": "cinematic"
+}

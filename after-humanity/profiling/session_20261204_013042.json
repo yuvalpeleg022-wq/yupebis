@@ -1,0 +1,244 @@
+{
+ "label": "session",
+ "summary": {
+  "frames": 239,
+  "avg_ms": 93.23,
+  "avg_fps": 10.7,
+  "p50_ms": 87.93,
+  "p95_ms": 111.81,
+  "p99_ms": 135.48,
+  "max_ms": 457.71,
+  "fps_1pct_low": 7.4,
+  "rss_mb_now": 1965.9,
+  "rss_mb_peak": 1971.1
+ },
+ "per_second": [
+  {
+   "t": 11.27,
+   "tag": "play",
+   "fps": 0.1,
+   "avg_ms": 172.6,
+   "max_ms": 172.6,
+   "rss_mb": 1923.2
+  },
+  {
+   "t": 12.37,
+   "tag": "play",
+   "fps": 11.0,
+   "avg_ms": 91.29,
+   "max_ms": 125.04,
+   "rss_mb": 1962.8
+  },
+  {
+   "t": 13.39,
+   "tag": "play",
+   "fps": 11.8,
+   "avg_ms": 84.75,
+   "max_ms": 112.35,
+   "rss_mb": 1964.0
+  },
+  {
+   "t": 14.44,
+   "tag": "play",
+   "fps": 12.4,
+   "avg_ms": 80.71,
+   "max_ms": 96.18,
+   "rss_mb": 1965.4
+  },
+  {
+   "t": 15.49,
+   "tag": "play",
+   "fps": 11.4,
+   "avg_ms": 87.47,
+   "max_ms": 103.23,
+   "rss_mb": 1965.8
+  },
+  {
+   "t": 16.56,
+   "tag": "play",
+   "fps": 11.2,
+   "avg_ms": 89.39,
+   "max_ms": 100.62,
+   "rss_mb": 1965.8
+  },
+  {
+   "t": 17.57,
+   "tag": "play",
+   "fps": 11.8,
+   "avg_ms": 84.46,
+   "max_ms": 96.99,
+   "rss_mb": 1965.8
+  },
+  {
+   "t": 18.61,
+   "tag": "play",
+   "fps": 10.6,
+   "avg_ms": 94.74,
+   "max_ms": 105.14,
+   "rss_mb": 1965.8
+  },
+  {
+   "t": 19.62,
+   "tag": "play",
+   "fps": 7.0,
+   "avg_ms": 143.3,
+   "max_ms": 457.71,
+   "rss_mb": 1965.8
+  },
+  {
+   "t": 20.65,
+   "tag": "play",
+   "fps": 10.7,
+   "avg_ms": 93.72,
+   "max_ms": 131.76,
+   "rss_mb": 1965.9
+  },
+  {
+   "t": 21.74,
+   "tag": "play",
+   "fps": 10.1,
+   "avg_ms": 99.32,
+   "max_ms": 136.62,
+   "rss_mb": 1965.9
+  },
+  {
+   "t": 22.76,
+   "tag": "play",
+   "fps": 9.8,
+   "avg_ms": 102.28,
+   "max_ms": 127.87,
+   "rss_mb": 1965.9
+  },
+  {
+   "t": 23.86,
+   "tag": "play",
+   "fps": 10.0,
+   "avg_ms": 99.89,
+   "max_ms": 133.62,
+   "rss_mb": 1965.9
+  },
+  {
+   "t": 24.92,
+   "tag": "play",
+   "fps": 11.3,
+   "avg_ms": 88.44,
+   "max_ms": 98.28,
+   "rss_mb": 1965.9
+  },
+  {
+   "t": 25.98,
+   "tag": "play",
+   "fps": 11.3,
+   "avg_ms": 88.47,
+   "max_ms": 93.45,
+   "rss_mb": 1965.9
+  },
+  {
+   "t": 27.03,
+   "tag": "play",
+   "fps": 11.4,
+   "avg_ms": 87.5,
+   "max_ms": 97.18,
+   "rss_mb": 1965.9
+  },
+  {
+   "t": 28.09,
+   "tag": "play",
+   "fps": 11.3,
+   "avg_ms": 88.24,
+   "max_ms": 99.85,
+   "rss_mb": 1965.9
+  },
+  {
+   "t": 29.15,
+   "tag": "play",
+   "fps": 11.3,
+   "avg_ms": 88.13,
+   "max_ms": 104.72,
+   "rss_mb": 1965.9
+  },
+  {
+   "t": 30.24,
+   "tag": "play",
+   "fps": 11.1,
+   "avg_ms": 90.46,
+   "max_ms": 108.2,
+   "rss_mb": 1965.9
+  },
+  {
+   "t": 31.46,
+   "tag": "play",
+   "fps": 8.2,
+   "avg_ms": 122.7,
+   "max_ms": 428.94,
+   "rss_mb": 1965.9
+  },
+  {
+   "t": 32.52,
+   "tag": "play",
+   "fps": 11.4,
+   "avg_ms": 88.04,
+   "max_ms": 123.52,
+   "rss_mb": 1965.9
+  },
+  {
+   "t": 33.54,
+   "tag": "play",
+   "fps": 11.8,
+   "avg_ms": 84.85,
+   "max_ms": 87.26,
+   "rss_mb": 1965.9
+  },
+  {
+   "t": 34.59,
+   "tag": "play",
+   "fps": 11.4,
+   "avg_ms": 87.74,
+   "max_ms": 97.49,
+   "rss_mb": 1965.9
+  },
+  {
+   "t": 35.63,
+   "tag": "play",
+   "fps": 10.5,
+   "avg_ms": 94.88,
+   "max_ms": 127.72,
+   "rss_mb": 1965.9
+  }
+ ],
+ "context": {
+  "load_seconds": 11.1,
+  "quality": "medium",
+  "resolution": [
+   960,
+   540
+  ],
+  "level_stats": {
+   "prop_instances": 127,
+   "unique_models": 23,
+   "colliders": 811,
+   "cells": 64,
+   "geoms": 1107,
+   "triangles": 126722
+  },
+  "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+  "gl_version": "4.5 (Compatibility Profile) Mesa 25.2.8-0ubuntu0.24.04.5",
+  "chapter": 2,
+  "city_stats": {
+   "prop_instances": 127,
+   "unique_models": 23,
+   "colliders": 811,
+   "cells": 64,
+   "geoms": 1107,
+   "triangles": 126722
+  }
+ },
+ "pid": 3820,
+ "events": [
+  "objective",
+  "checkpoint",
+  "state"
+ ],
+ "wall_seconds": 36.2,
+ "final_state": "play"
+}

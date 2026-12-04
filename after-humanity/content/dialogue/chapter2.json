@@ -1,0 +1,9 @@
+{
+ "_note": "Chapter 2 line database (C2-1). Audio: content/audio/voice/<id>.ogg (3D AI Studio speech, see tools/audio/audio_sources.tsv). No line reveals Daniel's part in the outbreak.",
+ "c2_d_what_happened":     {"speaker": "daniel", "text": "What happened here?"},
+ "c2_bc_no_evacuation":    {"speaker": "broadcast", "text": "If anyone can hear this... do not enter the city centre. There is no evacuation. I repeat... there is no evacuation."},
+ "c2_sarah_radio_01":      {"speaker": "radio", "text": "...anyone on this frequency. There are people moving through the subway... Northgate station is still open. Get below the streets, don't stay up there after dark... If you can hear this... there is a light on the water."},
+ "c2_d_northgate_station": {"speaker": "daniel", "text": "Northgate station. Underground."},
+ "c2_d_sealed":            {"speaker": "daniel", "text": "They sealed off the whole avenue. There has to be another way round."},
+ "c2_d_so_many":           {"speaker": "daniel", "text": "There are so many of them..."}
+}

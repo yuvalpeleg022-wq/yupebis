@@ -1,0 +1,107 @@
+{
+ "s1": {
+  "t": 0.8,
+  "base": "daniel",
+  "body_tris": 6500,
+  "eye_tris": [
+   300,
+   300
+  ],
+  "clips": [
+   "attack",
+   "clutch_head",
+   "idle",
+   "kneel_rise",
+   "kneel_weep",
+   "run",
+   "search",
+   "stagger",
+   "turn",
+   "walk"
+  ],
+  "height_m": 1.762,
+  "bones": 122,
+  "bytes": 1623144,
+  "lo_body_tris": 1400,
+  "lo_bytes": 896252
+ },
+ "_source": "Derived from the project's own CC0 MakeHuman-based characters (tools/blender/human); see tools/blender/human/street_infected.py",
+ "s2": {
+  "t": 0.28,
+  "base": "okafor",
+  "body_tris": 6500,
+  "eye_tris": [
+   300,
+   300
+  ],
+  "clips": [
+   "attack",
+   "clutch_head",
+   "idle",
+   "kneel_rise",
+   "kneel_weep",
+   "run",
+   "search",
+   "stagger",
+   "turn",
+   "walk"
+  ],
+  "height_m": 1.678,
+  "bones": 122,
+  "bytes": 1638952,
+  "lo_body_tris": 1400,
+  "lo_bytes": 896488
+ },
+ "s3": {
+  "t": 0.62,
+  "base": "daniel",
+  "body_tris": 6500,
+  "eye_tris": [
+   300,
+   300
+  ],
+  "clips": [
+   "attack",
+   "clutch_head",
+   "idle",
+   "kneel_rise",
+   "kneel_weep",
+   "run",
+   "search",
+   "stagger",
+   "turn",
+   "walk"
+  ],
+  "height_m": 1.733,
+  "bones": 122,
+  "bytes": 1619124,
+  "lo_body_tris": 1400,
+  "lo_bytes": 895696
+ },
+ "s4": {
+  "t": 0.42,
+  "base": "okafor",
+  "body_tris": 6500,
+  "eye_tris": [
+   300,
+   300
+  ],
+  "clips": [
+   "attack",
+   "clutch_head",
+   "idle",
+   "kneel_rise",
+   "kneel_weep",
+   "run",
+   "search",
+   "stagger",
+   "turn",
+   "walk"
+  ],
+  "height_m": 1.7,
+  "bones": 122,
+  "bytes": 1643944,
+  "lo_body_tris": 1400,
+  "lo_bytes": 898496
+ }
+}

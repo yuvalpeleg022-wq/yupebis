@@ -63,17 +63,27 @@ class Game:
         self.audio = AudioManager(base, settings)
         self.input = InputManager(base, settings)
         self.hud = HUD(self)
-        self.level = Level(base, self.world)
-        self.doors = DoorSystem(self.level, self.world)
-        self.lights = LightManager(base, self.level, settings.preset["max_lights"])
-        self.nav = self._build_nav()
+        self.chapter = 2 if getattr(args, "chapter", 1) == 2 else 1
+        self.crowd = None                 # Chapter 2 street infected (game.ai.street.StreetCrowd)
+        self.city_fx = None
+        self.atmosphere = None
+        if self.chapter == 1:
+            self.level = Level(base, self.world)
+            self.doors = DoorSystem(self.level, self.world)
+            self.lights = LightManager(base, self.level, settings.preset["max_lights"])
+            self.nav = self._build_nav()
+        else:
+            self._build_city_world()
         self.inventory = Inventory()
         self.player = Player(self)
         self.player.controller.doors = self.doors     # doors stop short of the player; push-out if inside
         self.particles = Particles(base)
         self.dialogue = DialogueManager(self)
-        self.enemies = [Infected(self, self.level.data["infected_start"])]
-        self.director = Director(self)
+        if self.chapter == 1:
+            self.enemies = [Infected(self, self.level.data["infected_start"])]
+            self.director = Director(self)
+        else:
+            self._build_city_actors()
         self.interaction = InteractionSystem(self)
         self.halluc = Hallucinations(self)
         # screens
@@ -112,6 +122,8 @@ class Game:
             self.showcase = Showcase(self, capture=getattr(args, "capture", "") or "")
         elif args.checkpoint:
             self.continue_game()
+        elif self.chapter == 2:
+            self.start_chapter2(intro=not args.skip_intro)
         elif args.skip_menu:
             self.new_game(skip_intro=args.skip_intro)
         else:
@@ -142,6 +154,112 @@ class Game:
         self.player.controller.teleport(Point3(*c["pos"]))
         self.player.camera.set_view(c["heading"], 0.0)
         self.level.update_visibility(c["pos"][0], c["pos"][1])
+
+    # ---------------------------------------------------------------- Chapter 2 (city)
+    def _build_city_world(self):
+        """CityLevel + outdoor light rig + street services (Chapter 2)."""
+        from ..world.city import CityAtmosphere, CityLevel
+        from ..world.city_runtime import CityFX, CityLights, NullDoors, build_city_nav
+        q = self.settings.quality
+        self.level = CityLevel(self.base, self.world, q)
+        self.atmosphere = CityAtmosphere(self.base, self.render, q)
+        self.doors = NullDoors()
+        self.lights = CityLights(self.base, self.level, self.settings.preset["max_lights"])
+        self.nav = build_city_nav(self.level)
+        self.city_fx = CityFX(self.base, self.level, q)
+        edge = self.level.data["cinematic"]["edge"]
+        # the cinematic hands over at the terrace edge: that is where Chapter 2 starts and restarts
+        self.level.data["checkpoints"]["start"] = dict(pos=[edge["pos"][0], edge["pos"][1], 4.5], heading=182.0)
+
+    def _build_city_actors(self):
+        from ..ai.street import StreetCrowd
+        from ..narrative.chapter2 import Chapter2Director
+        self.crowd = StreetCrowd(self, self.level, self.nav)
+        self.enemies = self.crowd.agents
+        self.director = Chapter2Director(self)
+        self.player.camera.near_far = (0.08, 3200.0)
+        self.player.camera.apply_fov()
+        self.player.step_sound = "sfx_step_asphalt"
+        if self.player.flashlight.on:
+            self.player.flashlight.toggle()
+
+    def _teardown_chapter1(self):
+        """Release the facility: physics bodies, lights, Okafor, scripted tasks, loops."""
+        b = self.base
+        b.taskMgr.remove("director")
+        self.audio.stop_layers(0.5)
+        for l in getattr(self.lights, "lights", []):
+            if l.bound:
+                b.render.clear_light(l.np)
+        for body in list(self.world.get_rigid_bodies()):
+            self.world.remove_rigid_body(body)
+        for e in self.enemies:
+            if hasattr(e, "actor"):
+                e.actor.cleanup()
+            if hasattr(e, "root"):
+                e.root.remove_node()
+        self.enemies = []
+        self.level.root.remove_node()
+        # drop every system that still points into the facility so its geometry can actually be freed
+        from ..world.city_runtime import NullDoors
+        self.doors = NullDoors()
+        self.player.controller.doors = self.doors
+        self.lights = self.director = self.interaction = self.halluc = self.nav = None
+        self.level = None
+        # let the facility's models and textures go before the city loads (keeps the hand-off's peak down)
+        import gc
+        from panda3d.core import ModelPool, RenderState, TexturePool, TransformState
+        gc.collect()
+        ModelPool.garbage_collect()
+        TexturePool.garbage_collect()
+        RenderState.garbage_collect()
+        TransformState.garbage_collect()
+
+    def start_chapter2(self, intro=True, from_chapter1=False, checkpoint=None):
+        """Enter Chapter 2.  From a running Chapter 1 the facility is released first and the city loaded
+        behind the white hand-off frame; the surface exit cinematic then continues the same moment."""
+        from ..narrative.chapter2 import SurfaceExitCinematic
+        if self.chapter == 1:
+            self._teardown_chapter1()
+            self.chapter = 2
+            self._build_city_world()
+            self.player.controller.doors = self.doors
+            self._build_city_actors()
+            self.interaction = InteractionSystem(self)
+            self.halluc = Hallucinations(self)
+            try:
+                gsg = self.base.win.get_gsg()
+                self.base.render.prepare_scene(gsg)
+            except Exception:
+                pass
+        self.profiler.context["chapter"] = 2
+        self.profiler.context["city_stats"] = self.level.stats
+        if self.title:
+            self.title.hide()
+        if checkpoint is not None:
+            return self.apply_checkpoint(checkpoint)
+        self._teleport_start()
+        if intro:
+            self.cinematic = SurfaceExitCinematic(self, from_chapter1=from_chapter1)
+            self.set_state(CINEMATIC)
+            self.hud.set_visible(True)
+        else:
+            self.audio.layer("amb_wind", "amb_city_wind_loop", 0.85, fade=1.0)
+            self.audio.layer("amb_city", "amb_city_distant_loop", 0.35, fade=1.0)
+            self.on_c2_opening_finished(None, None)
+
+    def on_c2_opening_finished(self, yaw, pitch):
+        self.cinematic = None
+        cam = self.player.camera
+        cam.locked = False
+        if yaw is not None:
+            edge = self.level.data["checkpoints"]["start"]
+            self.player.controller.teleport(Point3(*edge["pos"]))
+            cam.set_view(yaw, pitch)
+        self.director.set_objective("look")
+        self.hud.show_hint("Move: W A S D    Sprint: Shift    Crouch: Ctrl    Shove: Mouse 1", 6)
+        self.save_checkpoint("start", silent=True)
+        self.set_state(PLAY)
 
     def emit_noise(self, pos, loudness, kind):
         for e in self.enemies:
@@ -196,9 +314,13 @@ class Game:
             self.title.hide()
         if not data:
             return self.new_game()
+        if data.get("chapter") == 2 and self.chapter == 1:
+            return self.start_chapter2(intro=False, checkpoint=data)
         self.apply_checkpoint(data)
 
     def apply_checkpoint(self, data):
+        if self.chapter == 2:
+            return self._apply_checkpoint_c2(data)
         self.inventory.from_dict(data.get("inventory", {}))
         self.player.stats.from_dict(data.get("player", {}))
         self.player.stats.health = max(self.player.stats.health, 60.0)
@@ -221,9 +343,31 @@ class Game:
         if self.player.flashlight.owned and not self.player.flashlight.on:
             self.player.flashlight.toggle()
 
+    def _apply_checkpoint_c2(self, data):
+        self.inventory.from_dict(data.get("inventory", {}))
+        self.player.stats.from_dict(data.get("player", {}))
+        self.player.stats.health = max(self.player.stats.health, 60.0)
+        self.player.stats.dead = False
+        self.player.flashlight.battery = data.get("battery", 100.0)
+        if self.player.flashlight.on:
+            self.player.flashlight.toggle()
+        self.director.set_state(data.get("director", {}))
+        cp = data.get("checkpoint", "start")
+        self._teleport_start(cp if cp in self.level.data["checkpoints"] else "start")
+        if self.crowd is not None:
+            self.crowd.reset()
+        self.render.post.fade = 0.0
+        self.render.post.exposure = 1.25
+        self.audio.layer("amb_wind", "amb_city_wind_loop", 0.85, fade=1.0)
+        self.audio.layer("amb_city", "amb_city_distant_loop", 0.35, fade=1.0)
+        self.player.camera.locked = False
+        self.set_state(PLAY)
+
     def save_checkpoint(self, cp, silent=False):
         data = dict(checkpoint=cp, inventory=self.inventory.to_dict(), player=self.player.stats.to_dict(),
                     battery=self.player.flashlight.battery, director=self.director.get_state())
+        if self.chapter == 2:
+            data["chapter"] = 2
         if cp == "stairwell":
             data["checkpoint"] = "power_restored"     # resume point before the encounter
             return
@@ -262,6 +406,19 @@ class Game:
         self.profiler.context["chapter_complete"] = True
         if self.args.bot or self.args.quit_on_complete:
             self.base.taskMgr.do_method_later(1.5, lambda t: self.quit(), "quit_after")
+
+    def continues_into_chapter2(self) -> bool:
+        """Normal play flows straight from the Chapter 1 ending into Chapter 2.  Automated runs keep the
+        Chapter 1 end-of-run behaviour unless --continue-chapter2 is given."""
+        if getattr(self.args, "continue_chapter2", False):
+            return True
+        return not (self.args.bot or self.args.quit_on_complete)
+
+    def chapter1_to_chapter2(self):
+        self.events.emit("chapter_complete")
+        self.profiler.context["chapter_complete"] = True
+        self.ending = None
+        self.start_chapter2(intro=True, from_chapter1=True)
 
     # menus
     def pause(self):
@@ -338,7 +495,11 @@ class Game:
             with open(self.args.summary_out, "w") as f:
                 json.dump(dict(profile=str(p), summary=self.profiler.summary(), state=self.state,
                                objective=self.director.objective, flags=self.director.flags,
-                               okafor=[e.events for e in self.enemies],
+                               okafor=[e.events for e in self.enemies] if self.chapter == 1 else [],
+                               chapter=self.chapter,
+                               crowd=(dict(self.crowd.stats(), events={f"{a.group}_{a.idx}": a.events for a in self.crowd.agents})
+                                      if self.crowd is not None else None),
+                               player_pos=[round(v, 2) for v in self.player.controller.pos],
                                spoken=self.dialogue.spoken, health=self.player.stats.health,
                                inventory=self.inventory.to_dict()), f, indent=1, default=str)
         self.base.userExit()
@@ -402,7 +563,9 @@ class Game:
             c = self.player.controller
             for ev_door, ev in self.doors.update(dt, (c.pos, c.radius, c.height)):
                 pass
-            if s in (PLAY, DEAD, DOCUMENT, BREAKER, ENDING):
+            if self.crowd is not None:
+                self.crowd.update(dt, perceive=s in (PLAY, DEAD, DOCUMENT))
+            elif s in (PLAY, DEAD, DOCUMENT, BREAKER, ENDING):
                 for e in self.enemies:
                     e.update(dt)
             else:
@@ -420,6 +583,8 @@ class Game:
         rooms = {self.level.current_room.id, *self.level.current_room.visible} if self.level.current_room else set()
         if s != SHOWCASE:
             self.lights.update(dt, cam_pos, rooms)
+        if self.city_fx is not None:
+            self.city_fx.update(dt, cam_pos)
         self.audio.update(dt)
         self.hud.update(dt)
         self.render.update(dt)

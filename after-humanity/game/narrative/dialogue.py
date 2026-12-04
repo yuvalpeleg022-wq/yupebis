@@ -10,6 +10,8 @@ class DialogueManager:
     def __init__(self, game):
         self.game = game
         self.lines = json.loads((DIALOGUE / "chapter1.json").read_text())
+        for extra in sorted(DIALOGUE.glob("chapter[2-9].json")):        # later chapters (ids are prefixed c2_ ...)
+            self.lines.update({k: v for k, v in json.loads(extra.read_text()).items() if not k.startswith("_")})
         self.queue: list[tuple[str, dict]] = []
         self.busy_t = 0.0
         self.spoken: list[str] = []
