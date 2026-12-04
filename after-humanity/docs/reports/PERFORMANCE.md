@@ -68,3 +68,10 @@ See `docs/reports/CATEGORY1_1_REPORT.md` section 9 for the full tables. In short
 - Close-up character cost at every preset and resolution is within −1.4 to +4.5 ms of the Category 1
   model. The face rig update is 0.5–0.6 ms per character (Python).
 - Still CPU-only (llvmpipe); 60 FPS at 1080p is not achieved here and not claimed.
+
+## Chapter 2 (C2-1, Northgate street) — measured
+Same machine (4 vCPU, no GPU, **llvmpipe software rendering**). Full tables, method and memory notes:
+`docs/reports/C2_1_REPORT.md` section 7. Reproduce with `python3 tools/bench/c2_perf_report.py --frames 40`
+(nine street spots, the running game: AI, crowd, FX, post and render), and with the Chapter 2 bot route
+(`python3 -m game.main --chapter 2 --skip-menu --bot --bot-route c2_street --quit-on-complete`).
+**60 FPS at 1080p is not achieved on this machine and is not claimed; no GPU measurement exists yet.**

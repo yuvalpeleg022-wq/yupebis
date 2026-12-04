@@ -5,8 +5,8 @@
 
 This is the game itself (game.core.app.Game, Chapter 2), not a separate renderer. The player is teleported to
 each spot and the game runs for a few seconds of game time before the frame is saved, so the infected move,
-smoke animates and the HUD shows the current objective. The cinematic stills run the surface exit cinematic
-and save frames at given cinematic times.
+smoke animates and the HUD shows the current objective. With --cinematic the game starts from the surface exit
+cinematic (as a player sees it) and saves frames at given cinematic times before the street spots.
 
 Benchmark mode (--bench-frames N, --no-save): at every spot, after settling, N full game frames (AI, crowd,
 FX, post, render) are timed with a wall clock; the per-spot mean / p95 ms and process RSS go to the report.
@@ -26,7 +26,7 @@ sys.path.insert(0, str(ROOT))
 SPOTS = {
     "terrace_edge": (-2.0, 113.6, 182, -6, False, 2.0),
     "steps_down": (1.0, 106.5, 178, -3, False, 2.0),
-    "kessler_north": (9.2, 88.0, 192, -2, True, 3.0),
+    "kessler_north": (6.4, 93.0, 186, -2, True, 3.0),
     "kessler_vista": (8.8, 62.0, 172, -1, True, 3.0),
     "triage": (9.0, 44.0, 205, -8, True, 3.0),
     "jam": (8.6, 20.0, 188, -2, True, 3.0),
@@ -62,7 +62,8 @@ def main():
     s = Settings()
     s.quality = a.quality
     s.resolution = [w, h]
-    g = Game(base, s, parse_args(["--chapter", "2", "--skip-intro", "--no-audio"]))
+    # with --cinematic the game starts exactly as a player sees it: Chapter 2 from the surface exit cinematic
+    g = Game(base, s, parse_args(["--chapter", "2", "--no-audio"] + ([] if a.cinematic else ["--skip-intro"])))
     g.v = VirtualInput()
     g.input.virtual = g.v
     out = Path(a.out)
@@ -89,6 +90,14 @@ def main():
                 return round(int(line.split()[1]) / 1024.0, 1)
         return 0.0
 
+    if a.cinematic:
+        cin = g.cinematic
+        for t in CINEMATIC:
+            while cin.t < t and g.cinematic is cin:
+                base.taskMgr.step()
+            save(f"cinematic_{t:04.1f}s")
+        while g.state != "play":                 # the hand-off to gameplay
+            base.taskMgr.step()
     run_for(1.0)
     g.director.take_radio()                      # objective: reach the subway entrance (HUD)
     run_for(1.0)
@@ -122,14 +131,6 @@ def main():
             g.crowd.reset()
             g.set_state("play")
     g.v.held.discard("crouch")
-    if a.cinematic:
-        g.crowd.reset()
-        g.start_chapter2(intro=True)
-        cin = g.cinematic
-        for t in CINEMATIC:
-            while cin.t < t and g.cinematic is cin:
-                base.taskMgr.step()
-            save(f"cinematic_{t:04.1f}s")
     if a.bench_frames:
         b = report["bench"]
         report["bench_mean_ms"] = round(sum(v["mean_ms"] for v in b.values()) / len(b), 2)
