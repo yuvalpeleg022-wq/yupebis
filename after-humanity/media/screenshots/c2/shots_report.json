@@ -1,0 +1,115 @@
+{
+ "res": "1920x1080",
+ "quality": "high",
+ "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+ "shots": [
+  {
+   "name": "cinematic_03.0s",
+   "file": "media/screenshots/c2/cinematic_03.0s.png",
+   "frame_ms": 167.6,
+   "state": "cinematic"
+  },
+  {
+   "name": "cinematic_07.6s",
+   "file": "media/screenshots/c2/cinematic_07.6s.png",
+   "frame_ms": 175.9,
+   "state": "cinematic"
+  },
+  {
+   "name": "cinematic_10.4s",
+   "file": "media/screenshots/c2/cinematic_10.4s.png",
+   "frame_ms": 201.6,
+   "state": "cinematic"
+  },
+  {
+   "name": "cinematic_13.2s",
+   "file": "media/screenshots/c2/cinematic_13.2s.png",
+   "frame_ms": 252.1,
+   "state": "cinematic"
+  },
+  {
+   "name": "cinematic_19.0s",
+   "file": "media/screenshots/c2/cinematic_19.0s.png",
+   "frame_ms": 225.6,
+   "state": "cinematic"
+  },
+  {
+   "name": "cinematic_24.5s",
+   "file": "media/screenshots/c2/cinematic_24.5s.png",
+   "frame_ms": 196.9,
+   "state": "cinematic"
+  },
+  {
+   "name": "cinematic_29.0s",
+   "file": "media/screenshots/c2/cinematic_29.0s.png",
+   "frame_ms": 233.2,
+   "state": "cinematic"
+  },
+  {
+   "name": "cinematic_34.0s",
+   "file": "media/screenshots/c2/cinematic_34.0s.png",
+   "frame_ms": 218.1,
+   "state": "cinematic"
+  },
+  {
+   "name": "cinematic_41.5s",
+   "file": "media/screenshots/c2/cinematic_41.5s.png",
+   "frame_ms": 198.4,
+   "state": "cinematic"
+  },
+  {
+   "name": "play_terrace_edge",
+   "file": "media/screenshots/c2/play_terrace_edge.png",
+   "frame_ms": 233.4,
+   "state": "play"
+  },
+  {
+   "name": "play_steps_down",
+   "file": "media/screenshots/c2/play_steps_down.png",
+   "frame_ms": 203.3,
+   "state": "play"
+  },
+  {
+   "name": "play_kessler_north",
+   "file": "media/screenshots/c2/play_kessler_north.png",
+   "frame_ms": 201.8,
+   "state": "play"
+  },
+  {
+   "name": "play_kessler_vista",
+   "file": "media/screenshots/c2/play_kessler_vista.png",
+   "frame_ms": 206.8,
+   "state": "play"
+  },
+  {
+   "name": "play_triage",
+   "file": "media/screenshots/c2/play_triage.png",
+   "frame_ms": 189.7,
+   "state": "play"
+  },
+  {
+   "name": "play_jam",
+   "file": "media/screenshots/c2/play_jam.png",
+   "frame_ms": 174.3,
+   "state": "play"
+  },
+  {
+   "name": "play_crowd",
+   "file": "media/screenshots/c2/play_crowd.png",
+   "frame_ms": 224.4,
+   "state": "play"
+  },
+  {
+   "name": "play_gate3",
+   "file": "media/screenshots/c2/play_gate3.png",
+   "frame_ms": 205.5,
+   "state": "play"
+  },
+  {
+   "name": "play_look_back",
+   "file": "media/screenshots/c2/play_look_back.png",
+   "frame_ms": 229.0,
+   "state": "play"
+  }
+ ]
+}
