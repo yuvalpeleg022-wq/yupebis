@@ -1,0 +1,86 @@
+{
+ "name": "house_01_craftsman",
+ "source": "content/source/ai/house_01_craftsman.glb",
+ "1_inspection": {
+  "tris": 1390834,
+  "verts": 724856,
+  "non_manifold_edges": 58222,
+  "loose_verts": 0,
+  "dims": [
+   1.0,
+   0.7985,
+   0.758
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "2_topology": {
+  "merged_verts": null,
+  "removed_loose": 0,
+  "tris_after": 40000
+ },
+ "3_uv": {
+  "ok": true,
+  "uv_area_sum": 0.5133,
+  "faces_outside_0_1": 0,
+  "cell_coverage": 0.3032,
+  "overlap_estimate": 0.409
+ },
+ "4_pbr": {
+  "textures": {
+   "Color": {
+    "from": 2048,
+    "to": 2048,
+    "space": "sRGB"
+   },
+   "NormalGL": {
+    "from": 2048,
+    "to": 2048,
+    "space": "Non-Color"
+   },
+   "ORM": {
+    "from": 2048,
+    "to": 2048,
+    "space": "Non-Color"
+   }
+  },
+  "roughness_linked": true,
+  "normal_linked": true
+ },
+ "5_placement": {
+  "scale": 11.2142,
+  "dims_m": [
+   11.213,
+   8.955,
+   8.5
+  ]
+ },
+ "post_inspection": {
+  "tris": 40000,
+  "verts": 19996,
+  "non_manifold_edges": 0,
+  "loose_verts": 0,
+  "dims": [
+   11.2129,
+   8.9553,
+   8.5
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "export": {
+  "lod0": "content/game/house_01_craftsman/house_01_craftsman.glb",
+  "lod0_bytes": 3783696,
+  "lod1_tris": 10000,
+  "lod1_bytes": 2694316,
+  "collision": "box",
+  "collision_bytes": 2336
+ },
+ "qa_sheet": "content/game/house_01_craftsman/house_01_craftsman_qa.png",
+ "seconds": 37.1,
+ "ok": true
+}

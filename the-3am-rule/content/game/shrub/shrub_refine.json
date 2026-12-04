@@ -1,0 +1,84 @@
+{
+ "name": "shrub",
+ "source": "content/source/ai/shrub.glb",
+ "1_inspection": {
+  "tris": 1416008,
+  "verts": 804775,
+  "non_manifold_edges": 187186,
+  "loose_verts": 0,
+  "dims": [
+   0.7427,
+   0.7573,
+   1.0
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "2_topology": {
+  "merged_verts": null,
+  "removed_loose": 0,
+  "tris_after": 6000
+ },
+ "3_uv": {
+  "ok": true,
+  "uv_area_sum": 0.1228,
+  "faces_outside_0_1": 0,
+  "cell_coverage": 0.0776,
+  "overlap_estimate": 0.368
+ },
+ "4_pbr": {
+  "textures": {
+   "Color": {
+    "from": 2048,
+    "to": 512,
+    "space": "sRGB"
+   },
+   "NormalGL": {
+    "from": 2048,
+    "to": 512,
+    "space": "Non-Color"
+   },
+   "ORM": {
+    "from": 2048,
+    "to": 512,
+    "space": "Non-Color"
+   }
+  },
+  "roughness_linked": true,
+  "normal_linked": true
+ },
+ "5_placement": {
+  "scale": 1.1938,
+  "dims_m": [
+   0.88,
+   0.865,
+   1.2
+  ]
+ },
+ "post_inspection": {
+  "tris": 6000,
+  "verts": 2884,
+  "non_manifold_edges": 0,
+  "loose_verts": 0,
+  "dims": [
+   0.8804,
+   0.8649,
+   1.2
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "export": {
+  "lod0": "content/game/shrub/shrub.glb",
+  "lod0_bytes": 691416,
+  "lod1_tris": 2760,
+  "lod1_bytes": 379804
+ },
+ "qa_sheet": "content/game/shrub/shrub_qa.png",
+ "seconds": 41.7,
+ "ok": true
+}

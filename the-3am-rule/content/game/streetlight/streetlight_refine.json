@@ -1,0 +1,86 @@
+{
+ "name": "streetlight",
+ "source": "content/source/ai/streetlight.glb",
+ "1_inspection": {
+  "tris": 776838,
+  "verts": 399522,
+  "non_manifold_edges": 22052,
+  "loose_verts": 0,
+  "dims": [
+   0.4006,
+   0.3161,
+   1.0
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "2_topology": {
+  "merged_verts": null,
+  "removed_loose": 0,
+  "tris_after": 6000
+ },
+ "3_uv": {
+  "ok": true,
+  "uv_area_sum": 0.5937,
+  "faces_outside_0_1": 0,
+  "cell_coverage": 0.09,
+  "overlap_estimate": 0.848
+ },
+ "4_pbr": {
+  "textures": {
+   "Color": {
+    "from": 2048,
+    "to": 1024,
+    "space": "sRGB"
+   },
+   "NormalGL": {
+    "from": 2048,
+    "to": 1024,
+    "space": "Non-Color"
+   },
+   "ORM": {
+    "from": 2048,
+    "to": 1024,
+    "space": "Non-Color"
+   }
+  },
+  "roughness_linked": true,
+  "normal_linked": true
+ },
+ "5_placement": {
+  "scale": 7.9995,
+  "dims_m": [
+   3.207,
+   2.531,
+   8.0
+  ]
+ },
+ "post_inspection": {
+  "tris": 6000,
+  "verts": 2994,
+  "non_manifold_edges": 0,
+  "loose_verts": 0,
+  "dims": [
+   3.2067,
+   2.5311,
+   8.0
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "export": {
+  "lod0": "content/game/streetlight/streetlight.glb",
+  "lod0_bytes": 521188,
+  "lod1_tris": 1500,
+  "lod1_bytes": 355408,
+  "collision": "box",
+  "collision_bytes": 2332
+ },
+ "qa_sheet": "content/game/streetlight/streetlight_qa.png",
+ "seconds": 20.1,
+ "ok": true
+}

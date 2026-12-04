@@ -1,0 +1,86 @@
+{
+ "name": "utility_pole",
+ "source": "content/source/ai/utility_pole.glb",
+ "1_inspection": {
+  "tris": 1264768,
+  "verts": 651864,
+  "non_manifold_edges": 38654,
+  "loose_verts": 0,
+  "dims": [
+   0.1519,
+   0.4174,
+   1.0
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "2_topology": {
+  "merged_verts": null,
+  "removed_loose": 0,
+  "tris_after": 7998
+ },
+ "3_uv": {
+  "ok": true,
+  "uv_area_sum": 0.5342,
+  "faces_outside_0_1": 0,
+  "cell_coverage": 0.1166,
+  "overlap_estimate": 0.782
+ },
+ "4_pbr": {
+  "textures": {
+   "Color": {
+    "from": 2048,
+    "to": 1024,
+    "space": "sRGB"
+   },
+   "NormalGL": {
+    "from": 2048,
+    "to": 1024,
+    "space": "Non-Color"
+   },
+   "ORM": {
+    "from": 2048,
+    "to": 1024,
+    "space": "Non-Color"
+   }
+  },
+  "roughness_linked": true,
+  "normal_linked": true
+ },
+ "5_placement": {
+  "scale": 10.001,
+  "dims_m": [
+   1.517,
+   4.173,
+   10.0
+  ]
+ },
+ "post_inspection": {
+  "tris": 7998,
+  "verts": 3989,
+  "non_manifold_edges": 0,
+  "loose_verts": 0,
+  "dims": [
+   1.5172,
+   4.1734,
+   10.0
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "export": {
+  "lod0": "content/game/utility_pole/utility_pole.glb",
+  "lod0_bytes": 641456,
+  "lod1_tris": 1998,
+  "lod1_bytes": 406104,
+  "collision": "box",
+  "collision_bytes": 2332
+ },
+ "qa_sheet": "content/game/utility_pole/utility_pole_qa.png",
+ "seconds": 33.8,
+ "ok": true
+}

@@ -1,0 +1,86 @@
+{
+ "name": "house_08_mid_century",
+ "source": "content/source/ai/house_08_mid_century.glb",
+ "1_inspection": {
+  "tris": 1399602,
+  "verts": 720111,
+  "non_manifold_edges": 40284,
+  "loose_verts": 0,
+  "dims": [
+   0.6493,
+   1.0,
+   0.3832
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "2_topology": {
+  "merged_verts": null,
+  "removed_loose": 0,
+  "tris_after": 40000
+ },
+ "3_uv": {
+  "ok": true,
+  "uv_area_sum": 0.5799,
+  "faces_outside_0_1": 0,
+  "cell_coverage": 0.2944,
+  "overlap_estimate": 0.492
+ },
+ "4_pbr": {
+  "textures": {
+   "Color": {
+    "from": 2048,
+    "to": 2048,
+    "space": "sRGB"
+   },
+   "NormalGL": {
+    "from": 2048,
+    "to": 2048,
+    "space": "Non-Color"
+   },
+   "ORM": {
+    "from": 2048,
+    "to": 2048,
+    "space": "Non-Color"
+   }
+  },
+  "roughness_linked": true,
+  "normal_linked": true
+ },
+ "5_placement": {
+  "scale": 12.0027,
+  "dims_m": [
+   7.793,
+   12.004,
+   4.6
+  ]
+ },
+ "post_inspection": {
+  "tris": 40000,
+  "verts": 20000,
+  "non_manifold_edges": 0,
+  "loose_verts": 0,
+  "dims": [
+   7.7933,
+   12.0036,
+   4.6
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "export": {
+  "lod0": "content/game/house_08_mid_century/house_08_mid_century.glb",
+  "lod0_bytes": 3426556,
+  "lod1_tris": 10000,
+  "lod1_bytes": 2382620,
+  "collision": "box",
+  "collision_bytes": 2348
+ },
+ "qa_sheet": "content/game/house_08_mid_century/house_08_mid_century_qa.png",
+ "seconds": 37.4,
+ "ok": true
+}

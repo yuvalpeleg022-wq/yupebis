@@ -1,0 +1,86 @@
+{
+ "name": "house_02_colonial",
+ "source": "content/source/ai/house_02_colonial.glb",
+ "1_inspection": {
+  "tris": 1443496,
+  "verts": 753793,
+  "non_manifold_edges": 63222,
+  "loose_verts": 0,
+  "dims": [
+   0.7999,
+   1.0,
+   0.7967
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "2_topology": {
+  "merged_verts": null,
+  "removed_loose": 0,
+  "tris_after": 40000
+ },
+ "3_uv": {
+  "ok": true,
+  "uv_area_sum": 0.5143,
+  "faces_outside_0_1": 0,
+  "cell_coverage": 0.3213,
+  "overlap_estimate": 0.375
+ },
+ "4_pbr": {
+  "textures": {
+   "Color": {
+    "from": 2048,
+    "to": 2048,
+    "space": "sRGB"
+   },
+   "NormalGL": {
+    "from": 2048,
+    "to": 2048,
+    "space": "Non-Color"
+   },
+   "ORM": {
+    "from": 2048,
+    "to": 2048,
+    "space": "Non-Color"
+   }
+  },
+  "roughness_linked": true,
+  "normal_linked": true
+ },
+ "5_placement": {
+  "scale": 11.3002,
+  "dims_m": [
+   9.038,
+   11.3,
+   9.0
+  ]
+ },
+ "post_inspection": {
+  "tris": 40000,
+  "verts": 19968,
+  "non_manifold_edges": 1,
+  "loose_verts": 0,
+  "dims": [
+   9.0375,
+   11.3002,
+   9.0
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "export": {
+  "lod0": "content/game/house_02_colonial/house_02_colonial.glb",
+  "lod0_bytes": 4056516,
+  "lod1_tris": 10000,
+  "lod1_bytes": 2945976,
+  "collision": "box",
+  "collision_bytes": 2332
+ },
+ "qa_sheet": "content/game/house_02_colonial/house_02_colonial_qa.png",
+ "seconds": 43.4,
+ "ok": true
+}

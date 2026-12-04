@@ -1,0 +1,86 @@
+{
+ "name": "armchair",
+ "source": "content/source/ai/armchair.glb",
+ "1_inspection": {
+  "tris": 1428198,
+  "verts": 736331,
+  "non_manifold_edges": 44078,
+  "loose_verts": 0,
+  "dims": [
+   0.9335,
+   0.9057,
+   1.0
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "2_topology": {
+  "merged_verts": null,
+  "removed_loose": 0,
+  "tris_after": 8000
+ },
+ "3_uv": {
+  "ok": true,
+  "uv_area_sum": 0.5031,
+  "faces_outside_0_1": 0,
+  "cell_coverage": 0.1039,
+  "overlap_estimate": 0.793
+ },
+ "4_pbr": {
+  "textures": {
+   "Color": {
+    "from": 2048,
+    "to": 1024,
+    "space": "sRGB"
+   },
+   "NormalGL": {
+    "from": 2048,
+    "to": 1024,
+    "space": "Non-Color"
+   },
+   "ORM": {
+    "from": 2048,
+    "to": 1024,
+    "space": "Non-Color"
+   }
+  },
+  "roughness_linked": true,
+  "normal_linked": true
+ },
+ "5_placement": {
+  "scale": 0.9499,
+  "dims_m": [
+   0.887,
+   0.86,
+   0.95
+  ]
+ },
+ "post_inspection": {
+  "tris": 8000,
+  "verts": 4002,
+  "non_manifold_edges": 0,
+  "loose_verts": 0,
+  "dims": [
+   0.8869,
+   0.8605,
+   0.95
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "export": {
+  "lod0": "content/game/armchair/armchair.glb",
+  "lod0_bytes": 518368,
+  "lod1_tris": 2000,
+  "lod1_bytes": 278252,
+  "collision": "box",
+  "collision_bytes": 2344
+ },
+ "qa_sheet": "content/game/armchair/armchair_qa.png",
+ "seconds": 39.4,
+ "ok": true
+}

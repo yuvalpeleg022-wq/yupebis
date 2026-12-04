@@ -1,0 +1,86 @@
+{
+ "name": "sofa",
+ "source": "content/source/ai/sofa.glb",
+ "1_inspection": {
+  "tris": 1475344,
+  "verts": 758565,
+  "non_manifold_edges": 41494,
+  "loose_verts": 0,
+  "dims": [
+   0.7373,
+   1.0,
+   0.451
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "2_topology": {
+  "merged_verts": null,
+  "removed_loose": 0,
+  "tris_after": 12000
+ },
+ "3_uv": {
+  "ok": true,
+  "uv_area_sum": 0.562,
+  "faces_outside_0_1": 0,
+  "cell_coverage": 0.1573,
+  "overlap_estimate": 0.72
+ },
+ "4_pbr": {
+  "textures": {
+   "Color": {
+    "from": 2048,
+    "to": 1024,
+    "space": "sRGB"
+   },
+   "NormalGL": {
+    "from": 2048,
+    "to": 1024,
+    "space": "Non-Color"
+   },
+   "ORM": {
+    "from": 2048,
+    "to": 1024,
+    "space": "Non-Color"
+   }
+  },
+  "roughness_linked": true,
+  "normal_linked": true
+ },
+ "5_placement": {
+  "scale": 1.8853,
+  "dims_m": [
+   1.391,
+   1.886,
+   0.85
+  ]
+ },
+ "post_inspection": {
+  "tris": 12000,
+  "verts": 6002,
+  "non_manifold_edges": 0,
+  "loose_verts": 0,
+  "dims": [
+   1.391,
+   1.8865,
+   0.85
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "export": {
+  "lod0": "content/game/sofa/sofa.glb",
+  "lod0_bytes": 703548,
+  "lod1_tris": 3000,
+  "lod1_bytes": 372656,
+  "collision": "box",
+  "collision_bytes": 2340
+ },
+ "qa_sheet": "content/game/sofa/sofa_qa.png",
+ "seconds": 43.0,
+ "ok": true
+}

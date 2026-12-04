@@ -1,0 +1,4 @@
+content/source/ai/*.glb
+build/
+__pycache__/
+save/

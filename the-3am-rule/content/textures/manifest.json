@@ -1,0 +1,278 @@
+{
+ "carpet": {
+  "maps": {
+   "basecolor": {
+    "bytes": 2086649,
+    "sha256": "a495453b9243dd4f"
+   },
+   "height": {
+    "bytes": 801527,
+    "sha256": "84acf750bb6d8919"
+   },
+   "normal": {
+    "bytes": 2391737,
+    "sha256": "02e034b78466ee3b"
+   },
+   "roughness": {
+    "bytes": 820194,
+    "sha256": "37c349080ff15423"
+   }
+  },
+  "prompt_start": "Realistic dull beige low-pile carpet, slightly worn, tileable",
+  "source": "3D AI Studio Patina text-to-material (owner account)",
+  "task_id": "4c9e6fc9-1c9f-4dc0-8f5d-ae4722a61cec"
+ },
+ "ceramic_tile": {
+  "maps": {
+   "basecolor": {
+    "bytes": 1065974,
+    "sha256": "948ba7bb36efb640"
+   },
+   "height": {
+    "bytes": 122835,
+    "sha256": "20666b4b9127cd44"
+   },
+   "normal": {
+    "bytes": 640040,
+    "sha256": "5eb8c395b385d345"
+   },
+   "roughness": {
+    "bytes": 113123,
+    "sha256": "25e37e2949a05e6b"
+   }
+  },
+  "prompt_start": "Realistic white ceramic square bathroom tiles 15 cm",
+  "source": "3D AI Studio Patina text-to-material (owner account)",
+  "task_id": "9216754a-cd1c-429b-94e6-e2c301c2b2c8"
+ },
+ "concrete_sidewalk": {
+  "maps": {
+   "basecolor": {
+    "bytes": 2146621,
+    "sha256": "8b98c00b2a783d08"
+   },
+   "height": {
+    "bytes": 661400,
+    "sha256": "628fa2a2d9a421c2"
+   },
+   "normal": {
+    "bytes": 2247774,
+    "sha256": "362ac2297d1b3cd1"
+   },
+   "roughness": {
+    "bytes": 809085,
+    "sha256": "3830d421fb190aeb"
+   }
+  },
+  "prompt_start": "Realistic weathered concrete sidewalk slab, broom finish",
+  "source": "3D AI Studio Patina text-to-material (owner account)",
+  "task_id": "b0c22ea8-d9bd-415f-aa9d-9403d4fac9c7"
+ },
+ "cotton_shirt": {
+  "maps": {
+   "basecolor": {
+    "bytes": 2389424,
+    "sha256": "9180388f0579ae3c"
+   },
+   "height": {
+    "bytes": 911040,
+    "sha256": "b5dbfd28e7a55c82"
+   },
+   "normal": {
+    "bytes": 2450946,
+    "sha256": "94f56ca6ef1fcbc4"
+   },
+   "roughness": {
+    "bytes": 970746,
+    "sha256": "efd10a9a0026a3cb"
+   }
+  },
+  "prompt_start": "Realistic soft cotton shirt fabric in muted grey-blue",
+  "source": "3D AI Studio Patina text-to-material (owner account)",
+  "task_id": "aca3a29d-0c2b-4812-9ddb-43a47d82814a"
+ },
+ "denim": {
+  "maps": {
+   "basecolor": {
+    "bytes": 2722609,
+    "sha256": "eaf758796f9e727b"
+   },
+   "height": {
+    "bytes": 847929,
+    "sha256": "c0796ab5ad977059"
+   },
+   "normal": {
+    "bytes": 2198757,
+    "sha256": "164e6cf9e4d0b245"
+   },
+   "roughness": {
+    "bytes": 955282,
+    "sha256": "5ab5dff3693885da"
+   }
+  },
+  "prompt_start": "Realistic worn indigo denim fabric, visible diagonal twill weave",
+  "source": "3D AI Studio Patina text-to-material (owner account)",
+  "task_id": "03112c5a-320c-4212-af27-647f8007d8df"
+ },
+ "jacket_canvas": {
+  "maps": {
+   "basecolor": {
+    "bytes": 2012437,
+    "sha256": "0d17ace0d9acb5a2"
+   },
+   "height": {
+    "bytes": 809816,
+    "sha256": "d1edf0f13b04515d"
+   },
+   "normal": {
+    "bytes": 2439787,
+    "sha256": "7d674c47a0b4290a"
+   },
+   "roughness": {
+    "bytes": 899454,
+    "sha256": "c5f8a31b350a427e"
+   }
+  },
+  "prompt_start": "Realistic dark charcoal waxed cotton canvas jacket fabric",
+  "source": "3D AI Studio Patina text-to-material (owner account)",
+  "task_id": "f5daa327-e7c6-4bf1-bf05-643c35838e83"
+ },
+ "lawn": {
+  "maps": {
+   "basecolor": {
+    "bytes": 2691411,
+    "sha256": "6d3c91c0ca017470"
+   },
+   "height": {
+    "bytes": 924825,
+    "sha256": "6132777c2e2b68e4"
+   },
+   "normal": {
+    "bytes": 2710914,
+    "sha256": "6860576b16a0dbbc"
+   },
+   "roughness": {
+    "bytes": 975040,
+    "sha256": "b7990348182a2e65"
+   }
+  },
+  "prompt_start": "Realistic short suburban lawn grass, slightly uneven",
+  "source": "3D AI Studio Patina text-to-material (owner account)",
+  "task_id": "78508a46-9bf9-44ce-8947-bcd88925e788"
+ },
+ "oak_floor": {
+  "maps": {
+   "basecolor": {
+    "bytes": 1823807,
+    "sha256": "9f0c9ed32a37c828"
+   },
+   "height": {
+    "bytes": 519204,
+    "sha256": "4f6f1eb3aab539ef"
+   },
+   "normal": {
+    "bytes": 1441149,
+    "sha256": "aca8b969dca7d7b6"
+   },
+   "roughness": {
+    "bytes": 762568,
+    "sha256": "41c7be75f2f8484c"
+   }
+  },
+  "prompt_start": "Realistic oak hardwood floor planks, medium brown",
+  "source": "3D AI Studio Patina text-to-material (owner account)",
+  "task_id": "16000d03-2cd0-4c9e-a4d6-2d73e0848804"
+ },
+ "painted_wall": {
+  "maps": {
+   "basecolor": {
+    "bytes": 1556383,
+    "sha256": "6910670f1554e873"
+   },
+   "height": {
+    "bytes": 521285,
+    "sha256": "4cd127098bf3dfff"
+   },
+   "normal": {
+    "bytes": 1881699,
+    "sha256": "6e0cbe4a2c739ae2"
+   },
+   "roughness": {
+    "bytes": 586394,
+    "sha256": "be8133d045931c53"
+   }
+  },
+  "prompt_start": "Realistic painted interior plaster wall, off-white eggshell",
+  "source": "3D AI Studio Patina text-to-material (owner account)",
+  "task_id": "c713a9ba-93db-4bb9-94cd-39f1993d12f6"
+ },
+ "soil": {
+  "maps": {
+   "basecolor": {
+    "bytes": 2278011,
+    "sha256": "330241d723099c1d"
+   },
+   "height": {
+    "bytes": 737755,
+    "sha256": "22e126a9e278dde2"
+   },
+   "normal": {
+    "bytes": 2425948,
+    "sha256": "02b97f176b7d7f14"
+   },
+   "roughness": {
+    "bytes": 715522,
+    "sha256": "9b76d40cf4d7b1f3"
+   }
+  },
+  "prompt_start": "Realistic dark garden soil with mulch and small wet leaves",
+  "source": "3D AI Studio Patina text-to-material (owner account)",
+  "task_id": "47dc979d-dbe3-422f-8429-81cb6ec51b20"
+ },
+ "wet_asphalt": {
+  "maps": {
+   "basecolor": {
+    "bytes": 2317852,
+    "sha256": "2b21c7e333e18064"
+   },
+   "height": {
+    "bytes": 936225,
+    "sha256": "7ba77b65bc7029f7"
+   },
+   "normal": {
+    "bytes": 2697783,
+    "sha256": "5d9acda1b117dfbc"
+   },
+   "roughness": {
+    "bytes": 990176,
+    "sha256": "ca3bbdacf88b1a74"
+   }
+  },
+  "prompt_start": "Realistic wet dark asphalt road surface at night",
+  "source": "3D AI Studio Patina text-to-material (owner account)",
+  "task_id": "ef7d4789-d0eb-41e3-844d-7ea76e0c0361"
+ },
+ "wood_siding": {
+  "maps": {
+   "basecolor": {
+    "bytes": 1591090,
+    "sha256": "0f780fe9dc720af9"
+   },
+   "height": {
+    "bytes": 328192,
+    "sha256": "801bbb326445a1fb"
+   },
+   "normal": {
+    "bytes": 1661386,
+    "sha256": "85d44b0d33478738"
+   },
+   "roughness": {
+    "bytes": 535149,
+    "sha256": "eb694283c191ff62"
+   }
+  },
+  "prompt_start": "Realistic painted horizontal wooden lap siding, muted",
+  "source": "3D AI Studio Patina text-to-material (owner account)",
+  "task_id": "62192bdc-290b-4bc2-a0d5-b02fd6b81447"
+ }
+}

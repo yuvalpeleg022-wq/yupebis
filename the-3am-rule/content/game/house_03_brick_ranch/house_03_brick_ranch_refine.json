@@ -1,0 +1,86 @@
+{
+ "name": "house_03_brick_ranch",
+ "source": "content/source/ai/house_03_brick_ranch.glb",
+ "1_inspection": {
+  "tris": 1478664,
+  "verts": 755872,
+  "non_manifold_edges": 32904,
+  "loose_verts": 0,
+  "dims": [
+   0.78,
+   1.0,
+   0.4668
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "2_topology": {
+  "merged_verts": null,
+  "removed_loose": 0,
+  "tris_after": 40000
+ },
+ "3_uv": {
+  "ok": true,
+  "uv_area_sum": 0.6226,
+  "faces_outside_0_1": 0,
+  "cell_coverage": 0.3238,
+  "overlap_estimate": 0.48
+ },
+ "4_pbr": {
+  "textures": {
+   "Color": {
+    "from": 2048,
+    "to": 2048,
+    "space": "sRGB"
+   },
+   "NormalGL": {
+    "from": 2048,
+    "to": 2048,
+    "space": "Non-Color"
+   },
+   "ORM": {
+    "from": 2048,
+    "to": 2048,
+    "space": "Non-Color"
+   }
+  },
+  "roughness_linked": true,
+  "normal_linked": true
+ },
+ "5_placement": {
+  "scale": 11.9967,
+  "dims_m": [
+   9.357,
+   11.997,
+   5.6
+  ]
+ },
+ "post_inspection": {
+  "tris": 40000,
+  "verts": 20000,
+  "non_manifold_edges": 0,
+  "loose_verts": 0,
+  "dims": [
+   9.3574,
+   11.9965,
+   5.6
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "export": {
+  "lod0": "content/game/house_03_brick_ranch/house_03_brick_ranch.glb",
+  "lod0_bytes": 2970564,
+  "lod1_tris": 10000,
+  "lod1_bytes": 1969648,
+  "collision": "box",
+  "collision_bytes": 2340
+ },
+ "qa_sheet": "content/game/house_03_brick_ranch/house_03_brick_ranch_qa.png",
+ "seconds": 41.9,
+ "ok": true
+}

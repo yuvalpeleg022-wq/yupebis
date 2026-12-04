@@ -1,0 +1,86 @@
+{
+ "name": "house_05_cape_cod",
+ "source": "content/source/ai/house_05_cape_cod.glb",
+ "1_inspection": {
+  "tris": 1452784,
+  "verts": 773794,
+  "non_manifold_edges": 93032,
+  "loose_verts": 0,
+  "dims": [
+   0.8814,
+   1.0,
+   0.8157
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "2_topology": {
+  "merged_verts": null,
+  "removed_loose": 0,
+  "tris_after": 40000
+ },
+ "3_uv": {
+  "ok": true,
+  "uv_area_sum": 0.4659,
+  "faces_outside_0_1": 0,
+  "cell_coverage": 0.2907,
+  "overlap_estimate": 0.376
+ },
+ "4_pbr": {
+  "textures": {
+   "Color": {
+    "from": 2048,
+    "to": 2048,
+    "space": "sRGB"
+   },
+   "NormalGL": {
+    "from": 2048,
+    "to": 2048,
+    "space": "Non-Color"
+   },
+   "ORM": {
+    "from": 2048,
+    "to": 2048,
+    "space": "Non-Color"
+   }
+  },
+  "roughness_linked": true,
+  "normal_linked": true
+ },
+ "5_placement": {
+  "scale": 9.3169,
+  "dims_m": [
+   8.211,
+   9.316,
+   7.6
+  ]
+ },
+ "post_inspection": {
+  "tris": 40000,
+  "verts": 19474,
+  "non_manifold_edges": 0,
+  "loose_verts": 0,
+  "dims": [
+   8.2109,
+   9.3165,
+   7.6
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "export": {
+  "lod0": "content/game/house_05_cape_cod/house_05_cape_cod.glb",
+  "lod0_bytes": 4849260,
+  "lod1_tris": 10000,
+  "lod1_bytes": 3582228,
+  "collision": "box",
+  "collision_bytes": 2348
+ },
+ "qa_sheet": "content/game/house_05_cape_cod/house_05_cape_cod_qa.png",
+ "seconds": 42.4,
+ "ok": true
+}

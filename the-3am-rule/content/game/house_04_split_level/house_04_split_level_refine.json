@@ -1,0 +1,86 @@
+{
+ "name": "house_04_split_level",
+ "source": "content/source/ai/house_04_split_level.glb",
+ "1_inspection": {
+  "tris": 1438823,
+  "verts": 741252,
+  "non_manifold_edges": 43309,
+  "loose_verts": 0,
+  "dims": [
+   0.9129,
+   1.0,
+   0.6171
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "2_topology": {
+  "merged_verts": null,
+  "removed_loose": 0,
+  "tris_after": 39999
+ },
+ "3_uv": {
+  "ok": true,
+  "uv_area_sum": 0.5815,
+  "faces_outside_0_1": 0,
+  "cell_coverage": 0.3026,
+  "overlap_estimate": 0.48
+ },
+ "4_pbr": {
+  "textures": {
+   "Color": {
+    "from": 2048,
+    "to": 2048,
+    "space": "sRGB"
+   },
+   "NormalGL": {
+    "from": 2048,
+    "to": 2048,
+    "space": "Non-Color"
+   },
+   "ORM": {
+    "from": 2048,
+    "to": 2048,
+    "space": "Non-Color"
+   }
+  },
+  "roughness_linked": true,
+  "normal_linked": true
+ },
+ "5_placement": {
+  "scale": 11.3449,
+  "dims_m": [
+   10.356,
+   11.344,
+   7.0
+  ]
+ },
+ "post_inspection": {
+  "tris": 39999,
+  "verts": 20011,
+  "non_manifold_edges": 21,
+  "loose_verts": 0,
+  "dims": [
+   10.3561,
+   11.3442,
+   7.0
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "export": {
+  "lod0": "content/game/house_04_split_level/house_04_split_level.glb",
+  "lod0_bytes": 3634744,
+  "lod1_tris": 9999,
+  "lod1_bytes": 2592920,
+  "collision": "box",
+  "collision_bytes": 2348
+ },
+ "qa_sheet": "content/game/house_04_split_level/house_04_split_level_qa.png",
+ "seconds": 41.1,
+ "ok": true
+}

@@ -1,0 +1,86 @@
+{
+ "name": "picket_fence",
+ "source": "content/source/ai/picket_fence.glb",
+ "1_inspection": {
+  "tris": 1397646,
+  "verts": 724453,
+  "non_manifold_edges": 50864,
+  "loose_verts": 0,
+  "dims": [
+   0.0693,
+   1.0,
+   0.5183
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "2_topology": {
+  "merged_verts": null,
+  "removed_loose": 0,
+  "tris_after": 4000
+ },
+ "3_uv": {
+  "ok": true,
+  "uv_area_sum": 0.4462,
+  "faces_outside_0_1": 0,
+  "cell_coverage": 0.0599,
+  "overlap_estimate": 0.866
+ },
+ "4_pbr": {
+  "textures": {
+   "Color": {
+    "from": 2048,
+    "to": 512,
+    "space": "sRGB"
+   },
+   "NormalGL": {
+    "from": 2048,
+    "to": 512,
+    "space": "Non-Color"
+   },
+   "ORM": {
+    "from": 2048,
+    "to": 512,
+    "space": "Non-Color"
+   }
+  },
+  "roughness_linked": true,
+  "normal_linked": true
+ },
+ "5_placement": {
+  "scale": 1.928,
+  "dims_m": [
+   0.134,
+   1.928,
+   1.0
+  ]
+ },
+ "post_inspection": {
+  "tris": 4000,
+  "verts": 1968,
+  "non_manifold_edges": 0,
+  "loose_verts": 0,
+  "dims": [
+   0.134,
+   1.9275,
+   1.0
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "export": {
+  "lod0": "content/game/picket_fence/picket_fence.glb",
+  "lod0_bytes": 325476,
+  "lod1_tris": 1000,
+  "lod1_bytes": 189672,
+  "collision": "box",
+  "collision_bytes": 2332
+ },
+ "qa_sheet": "content/game/picket_fence/picket_fence_qa.png",
+ "seconds": 36.7,
+ "ok": true
+}

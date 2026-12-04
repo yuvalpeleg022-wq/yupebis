@@ -1,0 +1,86 @@
+{
+ "name": "house_06_tudor",
+ "source": "content/source/ai/house_06_tudor.glb",
+ "1_inspection": {
+  "tris": 1447920,
+  "verts": 749601,
+  "non_manifold_edges": 50776,
+  "loose_verts": 0,
+  "dims": [
+   0.8736,
+   0.7059,
+   1.0
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "2_topology": {
+  "merged_verts": null,
+  "removed_loose": 0,
+  "tris_after": 40000
+ },
+ "3_uv": {
+  "ok": true,
+  "uv_area_sum": 0.5678,
+  "faces_outside_0_1": 0,
+  "cell_coverage": 0.3334,
+  "overlap_estimate": 0.413
+ },
+ "4_pbr": {
+  "textures": {
+   "Color": {
+    "from": 2048,
+    "to": 2048,
+    "space": "sRGB"
+   },
+   "NormalGL": {
+    "from": 2048,
+    "to": 2048,
+    "space": "Non-Color"
+   },
+   "ORM": {
+    "from": 2048,
+    "to": 2048,
+    "space": "Non-Color"
+   }
+  },
+  "roughness_linked": true,
+  "normal_linked": true
+ },
+ "5_placement": {
+  "scale": 9.1994,
+  "dims_m": [
+   8.038,
+   6.493,
+   9.2
+  ]
+ },
+ "post_inspection": {
+  "tris": 40000,
+  "verts": 19974,
+  "non_manifold_edges": 0,
+  "loose_verts": 0,
+  "dims": [
+   8.0385,
+   6.493,
+   9.2
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "export": {
+  "lod0": "content/game/house_06_tudor/house_06_tudor.glb",
+  "lod0_bytes": 3470744,
+  "lod1_tris": 10000,
+  "lod1_bytes": 2410108,
+  "collision": "box",
+  "collision_bytes": 2344
+ },
+ "qa_sheet": "content/game/house_06_tudor/house_06_tudor_qa.png",
+ "seconds": 41.5,
+ "ok": true
+}

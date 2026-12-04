@@ -1,0 +1,86 @@
+{
+ "name": "house_10_victorian_cottage",
+ "source": "content/source/ai/house_10_victorian_cottage.glb",
+ "1_inspection": {
+  "tris": 1391002,
+  "verts": 744355,
+  "non_manifold_edges": 95846,
+  "loose_verts": 0,
+  "dims": [
+   0.6759,
+   0.9626,
+   1.0
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "2_topology": {
+  "merged_verts": null,
+  "removed_loose": 0,
+  "tris_after": 40000
+ },
+ "3_uv": {
+  "ok": true,
+  "uv_area_sum": 0.4293,
+  "faces_outside_0_1": 0,
+  "cell_coverage": 0.3244,
+  "overlap_estimate": 0.244
+ },
+ "4_pbr": {
+  "textures": {
+   "Color": {
+    "from": 2048,
+    "to": 2048,
+    "space": "sRGB"
+   },
+   "NormalGL": {
+    "from": 2048,
+    "to": 2048,
+    "space": "Non-Color"
+   },
+   "ORM": {
+    "from": 2048,
+    "to": 2048,
+    "space": "Non-Color"
+   }
+  },
+  "roughness_linked": true,
+  "normal_linked": true
+ },
+ "5_placement": {
+  "scale": 8.1991,
+  "dims_m": [
+   5.544,
+   7.894,
+   8.2
+  ]
+ },
+ "post_inspection": {
+  "tris": 40000,
+  "verts": 19792,
+  "non_manifold_edges": 1,
+  "loose_verts": 0,
+  "dims": [
+   5.5438,
+   7.8939,
+   8.2
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "export": {
+  "lod0": "content/game/house_10_victorian_cottage/house_10_victorian_cottage.glb",
+  "lod0_bytes": 4028564,
+  "lod1_tris": 10000,
+  "lod1_bytes": 2788460,
+  "collision": "box",
+  "collision_bytes": 2360
+ },
+ "qa_sheet": "content/game/house_10_victorian_cottage/house_10_victorian_cottage_qa.png",
+ "seconds": 39.3,
+ "ok": true
+}

@@ -1,0 +1,86 @@
+{
+ "name": "house_07_dutch_colonial",
+ "source": "content/source/ai/house_07_dutch_colonial.glb",
+ "1_inspection": {
+  "tris": 1459992,
+  "verts": 769852,
+  "non_manifold_edges": 78538,
+  "loose_verts": 0,
+  "dims": [
+   1.0,
+   0.7078,
+   0.9734
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "2_topology": {
+  "merged_verts": null,
+  "removed_loose": 0,
+  "tris_after": 40000
+ },
+ "3_uv": {
+  "ok": true,
+  "uv_area_sum": 0.4764,
+  "faces_outside_0_1": 0,
+  "cell_coverage": 0.2957,
+  "overlap_estimate": 0.379
+ },
+ "4_pbr": {
+  "textures": {
+   "Color": {
+    "from": 2048,
+    "to": 2048,
+    "space": "sRGB"
+   },
+   "NormalGL": {
+    "from": 2048,
+    "to": 2048,
+    "space": "Non-Color"
+   },
+   "ORM": {
+    "from": 2048,
+    "to": 2048,
+    "space": "Non-Color"
+   }
+  },
+  "roughness_linked": true,
+  "normal_linked": true
+ },
+ "5_placement": {
+  "scale": 8.8371,
+  "dims_m": [
+   8.836,
+   6.258,
+   8.6
+  ]
+ },
+ "post_inspection": {
+  "tris": 40000,
+  "verts": 19812,
+  "non_manifold_edges": 0,
+  "loose_verts": 0,
+  "dims": [
+   8.8358,
+   6.2578,
+   8.6
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "export": {
+  "lod0": "content/game/house_07_dutch_colonial/house_07_dutch_colonial.glb",
+  "lod0_bytes": 4190728,
+  "lod1_tris": 10000,
+  "lod1_bytes": 3014360,
+  "collision": "box",
+  "collision_bytes": 2356
+ },
+ "qa_sheet": "content/game/house_07_dutch_colonial/house_07_dutch_colonial_qa.png",
+ "seconds": 40.5,
+ "ok": true
+}

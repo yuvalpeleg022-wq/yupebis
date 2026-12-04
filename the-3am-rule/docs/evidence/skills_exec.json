@@ -1,0 +1,132 @@
+[
+ {
+  "case": "blender-character-rigging/rigify_build + bind_mesh",
+  "exit": 0,
+  "status": "PASS",
+  "seconds": 1.1,
+  "result": {
+   "ok": true,
+   "rig": "GAME_rig",
+   "bind": {
+    "ok": true,
+    "armature": "GAME_rig",
+    "meshes": {
+     "Body": {
+      "method": "auto",
+      "groups": 35,
+      "unweighted_verts": 0,
+      "max_influences": 4
+     }
+    }
+   }
+  }
+ },
+ {
+  "case": "blender-character-rigging/stress_poses",
+  "exit": 0,
+  "status": "PASS",
+  "seconds": 1.0,
+  "result": {
+   "ok": true,
+   "action": "QA_Stress",
+   "frames": [
+    1,
+    10,
+    20,
+    30,
+    40,
+    50
+   ],
+   "bones_used": {
+    "upper_arm.L": "upper_arm_fk.L",
+    "upper_arm.R": "upper_arm_fk.R",
+    "forearm.L": "forearm_fk.L",
+    "forearm.R": "forearm_fk.R",
+    "thigh.L": "thigh_fk.L",
+    "shin.L": "shin_fk.L",
+    "thigh.R": "thigh_fk.R",
+    "shin.R": "shin_fk.R",
+    "spine": "spine_fk.001",
+    "head": "head"
+   },
+   "missing_roles": []
+  }
+ },
+ {
+  "case": "blender-clothing/garment (shirt + drape)",
+  "exit": 0,
+  "status": "PASS",
+  "seconds": 1.9,
+  "result": {
+   "ok": true,
+   "garment": "Shirt",
+   "region_verts": 1560,
+   "offset_m": 0.01,
+   "thickness_m": 0.003,
+   "vertex_groups": 35,
+   "draped_frames": 15,
+   "armature": "GAME_rig",
+   "covered_verts": 1560,
+   "poke_verts": 0,
+   "poke_max_m": 0.0
+  }
+ },
+ {
+  "case": "blender-weather-fx/precipitation (rain)",
+  "exit": 1,
+  "status": "FAIL",
+  "seconds": 0.8,
+  "result": null,
+  "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 5, in <module>\n    use('blender-weather-fx'); import precipitation; bpy.ops.mesh.primitive_plane_add(size=20); bpy.context.object.name='Ground'; r = precipitation.run(type='rain', intensity='moderate', ground=['Ground'], max_count=20000)\n                                                                                                                                      ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/yupebis/the-3am-rule/.claude/skills/blender-weather-fx/scripts/precipitation.py\", line 332, in run\n    getattr(mod.properties.inputs, ids[k]).value = v\n            ^^^^^^^^^^^^^^\nAttributeError: 'NodesModifier' object has no attribute 'properties'\n"
+ },
+ {
+  "case": "blender-time-of-day/scene_mood (night, fog)",
+  "exit": 0,
+  "status": "PASS",
+  "seconds": 0.7,
+  "result": {
+   "ok": true,
+   "time": "night",
+   "mood": "none",
+   "heading": 135.0,
+   "key": {
+    "light": "ENV_Mood_Moon",
+    "strength": 1.0976,
+    "color": [
+     0.72,
+     0.82,
+     1.0
+    ],
+    "elevation": 25.0
+   },
+   "exposure": 1.87,
+   "practical_scale": 1.0,
+   "ambient": 0.086,
+   "fog": {
+    "object": "ENV_Mood_Fog",
+    "density": 0.0326,
+    "visibility_m": 120.0,
+    "height_m": null
+   },
+   "warnings": [
+    "no scene camera: heading defaulted to 135 deg"
+   ]
+  }
+ },
+ {
+  "case": "blender-texture-baking/bake_maps (CPU, normal+AO)",
+  "exit": 0,
+  "status": "PASS",
+  "seconds": 1.0,
+  "result": {
+   "ok": true,
+   "device": "CPU",
+   "extrusion": 0.07551,
+   "res": 256,
+   "maps": {
+    "normal": "/home/user/yupebis/the-3am-rule/build/skilltest/bake/T_Lo_N.png",
+    "ao": "/home/user/yupebis/the-3am-rule/build/skilltest/bake/T_Lo_AO.png"
+   }
+  }
+ }
+]

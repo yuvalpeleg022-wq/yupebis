@@ -1,0 +1,86 @@
+{
+ "name": "garbage_bin",
+ "source": "content/source/ai/garbage_bin.glb",
+ "1_inspection": {
+  "tris": 1479762,
+  "verts": 766740,
+  "non_manifold_edges": 53280,
+  "loose_verts": 0,
+  "dims": [
+   0.7896,
+   0.6653,
+   1.0
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "2_topology": {
+  "merged_verts": null,
+  "removed_loose": 0,
+  "tris_after": 4000
+ },
+ "3_uv": {
+  "ok": true,
+  "uv_area_sum": 0.4151,
+  "faces_outside_0_1": 0,
+  "cell_coverage": 0.0588,
+  "overlap_estimate": 0.858
+ },
+ "4_pbr": {
+  "textures": {
+   "Color": {
+    "from": 2048,
+    "to": 512,
+    "space": "sRGB"
+   },
+   "NormalGL": {
+    "from": 2048,
+    "to": 512,
+    "space": "Non-Color"
+   },
+   "ORM": {
+    "from": 2048,
+    "to": 512,
+    "space": "Non-Color"
+   }
+  },
+  "roughness_linked": true,
+  "normal_linked": true
+ },
+ "5_placement": {
+  "scale": 1.0696,
+  "dims_m": [
+   0.845,
+   0.711,
+   1.07
+  ]
+ },
+ "post_inspection": {
+  "tris": 4000,
+  "verts": 1950,
+  "non_manifold_edges": 0,
+  "loose_verts": 0,
+  "dims": [
+   0.8451,
+   0.7107,
+   1.07
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "export": {
+  "lod0": "content/game/garbage_bin/garbage_bin.glb",
+  "lod0_bytes": 281668,
+  "lod1_tris": 1000,
+  "lod1_bytes": 137404,
+  "collision": "box",
+  "collision_bytes": 2348
+ },
+ "qa_sheet": "content/game/garbage_bin/garbage_bin_qa.png",
+ "seconds": 39.3,
+ "ok": true
+}

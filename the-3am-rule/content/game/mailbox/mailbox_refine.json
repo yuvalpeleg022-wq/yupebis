@@ -1,0 +1,86 @@
+{
+ "name": "mailbox",
+ "source": "content/source/ai/mailbox.glb",
+ "1_inspection": {
+  "tris": 1468290,
+  "verts": 753733,
+  "non_manifold_edges": 38930,
+  "loose_verts": 0,
+  "dims": [
+   0.7745,
+   0.3738,
+   1.0
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "2_topology": {
+  "merged_verts": null,
+  "removed_loose": 0,
+  "tris_after": 3000
+ },
+ "3_uv": {
+  "ok": true,
+  "uv_area_sum": 0.4907,
+  "faces_outside_0_1": 0,
+  "cell_coverage": 0.0444,
+  "overlap_estimate": 0.909
+ },
+ "4_pbr": {
+  "textures": {
+   "Color": {
+    "from": 2048,
+    "to": 512,
+    "space": "sRGB"
+   },
+   "NormalGL": {
+    "from": 2048,
+    "to": 512,
+    "space": "Non-Color"
+   },
+   "ORM": {
+    "from": 2048,
+    "to": 512,
+    "space": "Non-Color"
+   }
+  },
+  "roughness_linked": true,
+  "normal_linked": true
+ },
+ "5_placement": {
+  "scale": 1.2006,
+  "dims_m": [
+   0.93,
+   0.45,
+   1.2
+  ]
+ },
+ "post_inspection": {
+  "tris": 3000,
+  "verts": 1502,
+  "non_manifold_edges": 0,
+  "loose_verts": 0,
+  "dims": [
+   0.9305,
+   0.4496,
+   1.2
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "export": {
+  "lod0": "content/game/mailbox/mailbox.glb",
+  "lod0_bytes": 227836,
+  "lod1_tris": 750,
+  "lod1_bytes": 127520,
+  "collision": "box",
+  "collision_bytes": 2348
+ },
+ "qa_sheet": "content/game/mailbox/mailbox_qa.png",
+ "seconds": 38.8,
+ "ok": true
+}

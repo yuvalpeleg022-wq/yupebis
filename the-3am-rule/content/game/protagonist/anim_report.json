@@ -1,0 +1,94 @@
+{
+ "fps": 30,
+ "clips": {
+  "Idle": {
+   "frames": 90,
+   "seconds": 3.0,
+   "loop": true,
+   "root_speed_mps": 0.0,
+   "slip_mm_max": 0.0,
+   "penetration_mm_max": 0.0
+  },
+  "Walk": {
+   "frames": 30,
+   "seconds": 1.0,
+   "loop": true,
+   "root_speed_mps": 1.25,
+   "slip_mm_max": 19.46,
+   "penetration_mm_max": 12.0
+  },
+  "Run": {
+   "frames": 20,
+   "seconds": 0.67,
+   "loop": true,
+   "root_speed_mps": 3.4,
+   "slip_mm_max": 1.06,
+   "penetration_mm_max": 5.5
+  },
+  "CrouchIdle": {
+   "frames": 90,
+   "seconds": 3.0,
+   "loop": true,
+   "root_speed_mps": 0.0,
+   "slip_mm_max": 0.0,
+   "penetration_mm_max": 0.0
+  },
+  "CrouchWalk": {
+   "frames": 36,
+   "seconds": 1.2,
+   "loop": true,
+   "root_speed_mps": 0.6,
+   "slip_mm_max": 15.15,
+   "penetration_mm_max": 13.0
+  },
+  "LookBack": {
+   "frames": 75,
+   "seconds": 2.5,
+   "loop": false,
+   "root_speed_mps": 0.0,
+   "slip_mm_max": 0.0,
+   "penetration_mm_max": 0.0
+  },
+  "OpenDoor": {
+   "frames": 45,
+   "seconds": 1.5,
+   "loop": false,
+   "root_speed_mps": 0.0,
+   "slip_mm_max": 0.01,
+   "penetration_mm_max": 0.0
+  },
+  "PickUp": {
+   "frames": 54,
+   "seconds": 1.8,
+   "loop": false,
+   "root_speed_mps": 0.0,
+   "slip_mm_max": 8.32,
+   "penetration_mm_max": 0.0
+  },
+  "CurtainPull": {
+   "frames": 42,
+   "seconds": 1.4,
+   "loop": false,
+   "root_speed_mps": 0.0,
+   "slip_mm_max": 0.0,
+   "penetration_mm_max": 0.0
+  },
+  "HoldPhone": {
+   "frames": 90,
+   "seconds": 3.0,
+   "loop": true,
+   "root_speed_mps": 0.0,
+   "slip_mm_max": 0.0,
+   "penetration_mm_max": 0.0
+  },
+  "FearStartle": {
+   "frames": 54,
+   "seconds": 1.8,
+   "loop": false,
+   "root_speed_mps": 0.0,
+   "slip_mm_max": 36.51,
+   "penetration_mm_max": 0.0
+  }
+ },
+ "seconds": 566.7
+}

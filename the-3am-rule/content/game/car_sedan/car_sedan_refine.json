@@ -1,0 +1,86 @@
+{
+ "name": "car_sedan",
+ "source": "content/source/ai/car_sedan.glb",
+ "1_inspection": {
+  "tris": 1410480,
+  "verts": 734201,
+  "non_manifold_edges": 57378,
+  "loose_verts": 0,
+  "dims": [
+   0.4866,
+   1.0,
+   0.3558
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "2_topology": {
+  "merged_verts": null,
+  "removed_loose": 0,
+  "tris_after": 20000
+ },
+ "3_uv": {
+  "ok": true,
+  "uv_area_sum": 0.5358,
+  "faces_outside_0_1": 0,
+  "cell_coverage": 0.2188,
+  "overlap_estimate": 0.592
+ },
+ "4_pbr": {
+  "textures": {
+   "Color": {
+    "from": 2048,
+    "to": 1024,
+    "space": "sRGB"
+   },
+   "NormalGL": {
+    "from": 2048,
+    "to": 1024,
+    "space": "Non-Color"
+   },
+   "ORM": {
+    "from": 2048,
+    "to": 1024,
+    "space": "Non-Color"
+   }
+  },
+  "roughness_linked": true,
+  "normal_linked": true
+ },
+ "5_placement": {
+  "scale": 4.1042,
+  "dims_m": [
+   1.998,
+   4.104,
+   1.46
+  ]
+ },
+ "post_inspection": {
+  "tris": 20000,
+  "verts": 9816,
+  "non_manifold_edges": 0,
+  "loose_verts": 0,
+  "dims": [
+   1.9985,
+   4.1036,
+   1.46
+  ],
+  "materials": 1,
+  "uv_layers": [
+   "UVMap"
+  ]
+ },
+ "export": {
+  "lod0": "content/game/car_sedan/car_sedan.glb",
+  "lod0_bytes": 1134760,
+  "lod1_tris": 5000,
+  "lod1_bytes": 563432,
+  "collision": "box",
+  "collision_bytes": 2344
+ },
+ "qa_sheet": "content/game/car_sedan/car_sedan_qa.png",
+ "seconds": 41.2,
+ "ok": true
+}
