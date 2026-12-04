@@ -1,0 +1,20 @@
+{
+"_license": "All assets CC0 1.0 (public domain) from https://polyhaven.com - see docs/tech/ASSET_LICENSES.md",
+"_used_by": "Chapter 2 (Northgate district), tools/blender/city/build_city.py",
+"textures": [
+"road_damaged", "worn_asphalt", "asphalt_03",
+"pavement_03", "square_concrete_pavers", "concrete_floor_02", "cracked_concrete",
+"red_brick", "dark_brick_wall", "factory_brick", "painted_worn_brick", "brick_4",
+"grey_plaster_02", "worn_cracked_plaster", "beige_wall_001", "concrete_tile_facade", "precast_concrete_wall",
+"stone_block_wall", "exterior_wall_cladding", "rectangular_facade_tiles",
+"rusty_metal_shutter", "painted_metal_shutter", "corrugated_iron", "tarred_gravel",
+"dry_decay_leaves", "withered_grass", "burned_ground_01", "concrete_debris", "rusty_metal_02"
+],
+"models": [
+"concrete_road_barrier", "fire_hydrant", "modular_chainlink_fence", "modular_electricity_poles",
+"metal_trash_can", "korean_public_payphone_01", "flood_lights", "barrel_stove", "Barrel_01",
+"old_tyre", "plastic_crate_01", "plastic_jerrycan", "old_military_crate", "trashbag",
+"cardboard_box_01", "modular_street_seating", "Megaphone_01", "WetFloorSign_01", "planter_box_01"
+],
+"hdris": ["kloofendal_overcast_puresky", "overcast_soil_puresky"]
+}

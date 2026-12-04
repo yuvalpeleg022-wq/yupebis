@@ -1,0 +1,179 @@
+{
+ "glass": [
+  "dark",
+  "dark",
+  "dark",
+  "dark",
+  "dark",
+  "dark",
+  "dark",
+  "reflect",
+  "reflect",
+  "reflect",
+  "reflect",
+  "reflect",
+  "reflect",
+  "curtain",
+  "curtain",
+  "curtain",
+  "curtain",
+  "curtain",
+  "curtain",
+  "curtain",
+  "blinds",
+  "blinds",
+  "blinds",
+  "blinds",
+  "broken",
+  "broken",
+  "broken",
+  "broken",
+  "boarded",
+  "boarded",
+  "burnt",
+  "burnt"
+ ],
+ "signs": {
+  "cols": 4,
+  "rows": 8,
+  "cells": {
+   "LAMPLIGHT CAFE": [
+    0,
+    0
+   ],
+   "LINDEN COURT": [
+    1,
+    0
+   ],
+   "BRIGHTWASH LAUNDRY": [
+    2,
+    0
+   ],
+   "NORTHGATE PHARMACY": [
+    3,
+    0
+   ],
+   "VESEY TRUST": [
+    0,
+    1
+   ],
+   "HOLLIS & SONS HARDWARE": [
+    1,
+    1
+   ],
+   "PELL OPTICIANS": [
+    2,
+    1
+   ],
+   "HOTEL ARDEN": [
+    3,
+    1
+   ],
+   "PAGE & QUILL BOOKS": [
+    0,
+    2
+   ],
+   "CALDER FRESH MARKET": [
+    1,
+    2
+   ],
+   "NORTHGATE PRECINCT": [
+    2,
+    2
+   ],
+   "TESSALY": [
+    3,
+    2
+   ],
+   "ORMOND WALK-IN CLINIC": [
+    0,
+    3
+   ],
+   "CAR PARK": [
+    1,
+    3
+   ],
+   "NORTHGATE PRIMARY SCHOOL": [
+    2,
+    3
+   ],
+   "NORTHGATE STATION": [
+    3,
+    3
+   ],
+   "DRY CLEANING": [
+    0,
+    4
+   ],
+   "NEWS & TOBACCO": [
+    1,
+    4
+   ],
+   "QUICK PRINT": [
+    2,
+    4
+   ],
+   "DENTAL CARE": [
+    3,
+    4
+   ],
+   "KEY CUTTING": [
+    0,
+    5
+   ],
+   "TAILOR": [
+    1,
+    5
+   ],
+   "HAIR STUDIO": [
+    2,
+    5
+   ],
+   "PAWN & LOAN": [
+    3,
+    5
+   ],
+   "NOODLE BAR": [
+    0,
+    6
+   ],
+   "OFFICE TO LET": [
+    1,
+    6
+   ]
+  }
+ },
+ "styles": [
+  "brick_dark",
+  "brick_red",
+  "cladding",
+  "concrete_tile",
+  "factory_brick",
+  "institute",
+  "painted_brick",
+  "plaster_beige",
+  "plaster_grey",
+  "precast",
+  "station",
+  "stone_base_brick",
+  "stone_block"
+ ],
+ "facade_kinds": [
+  "reflect",
+  "dark",
+  "curtain",
+  "dark",
+  "curtain",
+  "blinds",
+  "reflect",
+  "curtain",
+  "dark",
+  "broken",
+  "blinds",
+  "broken",
+  "boarded",
+  "burnt",
+  "dark",
+  "curtain"
+ ]
+}

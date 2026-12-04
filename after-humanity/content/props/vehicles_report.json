@@ -1,0 +1,79 @@
+{
+ "sedan": {
+  "tris_before": 1396078,
+  "tris_after": 9000,
+  "dims_m": [
+   1.94,
+   4.76,
+   1.45
+  ],
+  "texture_px": 1024,
+  "front_flipped": false
+ },
+ "hatchback": {
+  "tris_before": 1430298,
+  "tris_after": 9000,
+  "dims_m": [
+   1.9,
+   4.04,
+   1.49
+  ],
+  "texture_px": 1024,
+  "front_flipped": false
+ },
+ "van": {
+  "tris_before": 1454260,
+  "tris_after": 9000,
+  "dims_m": [
+   2.2,
+   5.39,
+   2.5
+  ],
+  "texture_px": 1024,
+  "front_flipped": false
+ },
+ "police_car": {
+  "tris_before": 1412472,
+  "tris_after": 10000,
+  "dims_m": [
+   2.05,
+   4.9,
+   1.75
+  ],
+  "texture_px": 1024,
+  "front_flipped": false
+ },
+ "ambulance": {
+  "tris_before": 1458294,
+  "tris_after": 9999,
+  "dims_m": [
+   2.49,
+   6.6,
+   2.9
+  ],
+  "texture_px": 1024,
+  "front_flipped": false
+ },
+ "military_truck": {
+  "tris_before": 1438424,
+  "tris_after": 12000,
+  "dims_m": [
+   2.61,
+   8.2,
+   3.41
+  ],
+  "texture_px": 1024,
+  "front_flipped": false
+ },
+ "bus": {
+  "tris_before": 1431794,
+  "tris_after": 14000,
+  "dims_m": [
+   2.85,
+   10.0,
+   3.4
+  ],
+  "texture_px": 1024,
+  "front_flipped": false
+ }
+}

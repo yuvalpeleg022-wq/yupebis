@@ -85,15 +85,40 @@ def fetch_model(asset: str, res: str) -> dict:
     return {"gltf": str(main.relative_to(ROOT))}
 
 
+def fetch_hdri(asset: str, res: str) -> dict:
+    files = get_json(f"{API}/files/{asset}")
+    entry = files.get("tonemapped") or {}
+    out = {}
+    if entry.get("url"):                       # 8-bit LDR equirect preview (sky dome)
+        dest = CACHE / "hdris" / asset / f"{asset}_tonemapped.jpg"
+        download(entry["url"], dest)
+        out["ldr"] = str(dest.relative_to(ROOT))
+    hdr = files.get("hdri", {}).get(res, {}).get("hdr")
+    if hdr:
+        dest = CACHE / "hdris" / asset / f"{asset}_{res}.hdr"
+        download(hdr["url"], dest)
+        out["hdr"] = str(dest.relative_to(ROOT))
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--res", default="1k")
+    ap.add_argument("--manifest", default=str(MANIFEST), help="manifest json (textures / models / hdris)")
+    ap.add_argument("--index", default="index.json", help="index file name written in the cache")
     args = ap.parse_args()
-    manifest = json.loads(MANIFEST.read_text())
-    results = {"textures": {}, "models": {}}
+    manifest = json.loads(Path(args.manifest).read_text())
+    results = {"textures": {}, "models": {}, "hdris": {}}
     with ThreadPoolExecutor(max_workers=4) as pool:
-        tex_jobs = {a: pool.submit(fetch_texture, a, args.res) for a in manifest["textures"]}
-        mdl_jobs = {a: pool.submit(fetch_model, a, args.res) for a in manifest["models"]}
+        tex_jobs = {a: pool.submit(fetch_texture, a, args.res) for a in manifest.get("textures", [])}
+        mdl_jobs = {a: pool.submit(fetch_model, a, args.res) for a in manifest.get("models", [])}
+        hdr_jobs = {a: pool.submit(fetch_hdri, a, "2k") for a in manifest.get("hdris", [])}
+        for a, j in hdr_jobs.items():
+            try:
+                results["hdris"][a] = j.result()
+                print("hdri", a, "ok")
+            except Exception as exc:
+                print("hdri", a, "FAILED", exc, file=sys.stderr)
         for a, j in tex_jobs.items():
             try:
                 results["textures"][a] = j.result()
@@ -106,7 +131,7 @@ def main() -> int:
                 print("model", a, "ok")
             except Exception as exc:
                 print("model", a, "FAILED", exc, file=sys.stderr)
-    (CACHE / "index.json").write_text(json.dumps(results, indent=1))
+    (CACHE / args.index).write_text(json.dumps(results, indent=1))
     return 0
 
 

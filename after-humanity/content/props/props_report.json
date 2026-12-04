@@ -193,5 +193,40 @@
   "tris_before": 40252,
   "tris_after": 7000,
   "texture_px": 1024
+ },
+ "modular_chainlink_fence": {
+  "tris_before": 89232,
+  "tris_after": 6985,
+  "texture_px": 512
+ },
+ "modular_electricity_poles": {
+  "tris_before": 200610,
+  "tris_after": 9976,
+  "texture_px": 512
+ },
+ "modular_street_seating": {
+  "tris_before": 25156,
+  "tris_after": 7022,
+  "texture_px": 512
+ },
+ "old_military_crate": {
+  "tris_before": 20952,
+  "tris_after": 6990,
+  "texture_px": 512
+ },
+ "old_tyre": {
+  "tris_before": 2880,
+  "tris_after": 2880,
+  "texture_px": 512
+ },
+ "planter_box_01": {
+  "tris_before": 8094,
+  "tris_after": 6999,
+  "texture_px": 512
+ },
+ "plastic_jerrycan": {
+  "tris_before": 7348,
+  "tris_after": 7000,
+  "texture_px": 512
  }
 }

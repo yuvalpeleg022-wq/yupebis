@@ -28,6 +28,7 @@ class FPCamera:
         self._roll = 0.0
         self.fov_bonus = 0.0
         self.locked = False          # cinematic control
+        self.near_far = (0.05, 120.0)    # Chapter 2 (outdoors) widens the far plane
         base.camera.reparent_to(self.head)
         base.camera.set_pos(0, 0, 0)
         base.camera.set_hpr(0, 0, 0)
@@ -35,7 +36,7 @@ class FPCamera:
 
     def apply_fov(self):
         self.base.camLens.set_fov(self.settings.fov + self.fov_bonus)
-        self.base.camLens.set_near_far(0.05, 120.0)
+        self.base.camLens.set_near_far(*self.near_far)
 
     def add_trauma(self, amount: float) -> None:
         self.trauma = min(1.0, self.trauma + amount)

@@ -1,12 +1,14 @@
 """Optimise downloaded Poly Haven models into compact game-ready GLBs (Blender 5.x).
 
-    python3 -I tools/assets/optimize_props.py
+    python3 -I tools/assets/optimize_props.py [--only model_a,model_b]
 
 For every Poly Haven model referenced by content/levels/*/layout.json:
   - import the glTF, apply transforms, keep the original pivot (base centre)
   - decimate to a triangle budget (small hand props get less)
   - downscale textures (512 px small props, 1024 px furniture)
   - export content/props/<id>.glb with JPEG textures
+--only processes just the named models (used for the Chapter 2 city props, so the Chapter 1 props are
+not re-exported) and merges their entries into the existing report.
 Writes content/props/props_report.json with before/after triangle counts.
 """
 import json
@@ -23,6 +25,8 @@ SMALL = {"clipboard", "medical_box", "medical_tape", "office_notepads", "binder_
          "portable_cassette_player", "vintage_flashlight", "rubber_duck_toy", "mousetrap", "wall_clock",
          "fire_alarm", "desk_lamp_arm_01", "classic_laptop", "industrial_microscope", "old_gas_mask",
          "standing_picture_frame_01", "metal_jerrycan", "security_camera_01", "korean_fire_extinguisher_01"}
+# modular kits: several pieces laid out side by side (not authored at 10x scale); never rescaled
+KITS = {"modular_chainlink_fence", "modular_electricity_poles", "modular_street_seating"}
 # items the player examines up close keep more detail
 HERO = {"portable_cassette_player", "vintage_flashlight", "clipboard"}
 
@@ -50,6 +54,8 @@ def process(model: str) -> dict:
             if mt < 60:
                 continue
             ratio = max(0.05, budget / before)
+            if o.data.users > 1:                       # instanced kit pieces share mesh data
+                o.data = o.data.copy()
             mod = o.modifiers.new("dec", "DECIMATE")
             mod.ratio = ratio
             mod.use_collapse_triangulate = True
@@ -64,7 +70,7 @@ def process(model: str) -> dict:
         dims = [max(p[i] for p in pts) - min(p[i] for p in pts) for i in range(3)]
         zmin = min(p[2] for p in pts)
         fix = mathutils.Matrix.Identity(4)
-        if max(dims) > 6.0:
+        if max(dims) > 6.0 and model not in KITS:
             fix = mathutils.Matrix.Scale(0.1, 4) @ fix
             zmin *= 0.1
         if zmin < -0.3:
@@ -88,16 +94,22 @@ def process(model: str) -> dict:
 
 
 def main():
-    used = set()
-    for lay in (ROOT / "content" / "levels").glob("*/layout.json"):
-        for p in json.loads(lay.read_text())["props"]:
-            if p["src"] == "polyhaven":
-                used.add(p["model"])
-    report = {}
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
+    rp = OUT / "props_report.json"
+    if "--only" in argv:
+        used = set(argv[argv.index("--only") + 1].split(","))
+        report = json.loads(rp.read_text()) if rp.exists() else {}
+    else:
+        used = set()
+        for lay in (ROOT / "content" / "levels").glob("*/layout.json"):
+            for p in json.loads(lay.read_text())["props"]:
+                if p["src"] == "polyhaven":
+                    used.add(p["model"])
+        report = {}
     for m in sorted(used):
         report[m] = process(m)
         print("[props]", m, report[m], flush=True)
-    (OUT / "props_report.json").write_text(json.dumps(report, indent=1))
+    rp.write_text(json.dumps(report, indent=1))
 
 
 if __name__ == "__main__":

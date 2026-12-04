@@ -1,0 +1,6520 @@
+{
+ "district": "northgate",
+ "city": {
+  "name": "Port Calder",
+  "population_2040": 4100000,
+  "districts": [
+   {
+    "id": "northgate",
+    "name": "Northgate",
+    "status": "Chapter 2 (this plan)",
+    "summary": "Institute quarter on the northern heights; QZ Northgate cordon."
+   },
+   {
+    "id": "old_downtown",
+    "name": "Old Downtown",
+    "status": "later chapters",
+    "summary": "Dense towers south of Northgate; the skyline seen from the terrace; Line 1 and 3 hub."
+   },
+   {
+    "id": "halden",
+    "name": "Halden",
+    "status": "Chapter 3 (QZ Halden)",
+    "summary": "East of Corran Street; first confirmed cases; military quarantine zone."
+   },
+   {
+    "id": "harbourside",
+    "name": "Harbourside / Ferry Terminal",
+    "status": "Chapter 5 (Lantern)",
+    "summary": "South-east bay shore; Sarah Morgan's Lantern settlement in the Ferry Terminal."
+   },
+   {
+    "id": "riverside",
+    "name": "Riverside",
+    "status": "later",
+    "summary": "Residential terraces west of Fenwick Street, down to the river."
+   },
+   {
+    "id": "st_agnes",
+    "name": "St. Agnes / Calder Hill",
+    "status": "Chapter 4",
+    "summary": "Hospital district on the hill between Downtown and Riverside."
+   },
+   {
+    "id": "docks",
+    "name": "North Docks & Calder Bridge",
+    "status": "later",
+    "summary": "Industrial docks and the steel bridges across the bay."
+   }
+  ],
+  "subway": {
+   "lines": [
+    {
+     "id": "L1",
+     "name": "Line 1",
+     "stations": [
+      "Northgate",
+      "Halden Cross",
+      "Downtown Central",
+      "Ferry Terminal"
+     ]
+    },
+    {
+     "id": "L3",
+     "name": "Line 3",
+     "stations": [
+      "Riverside",
+      "Downtown Central",
+      "Calder Hill"
+     ]
+    }
+   ],
+   "note": "Sealed in August 2040. The Choir lives below Halden Cross (Chapter 3)."
+  },
+  "expansion": "Districts are separate plan files and separate cell sets; they load by district and stream by 50 m cells. Northgate's edge streets (Fenwick, Corran, Bellmore, Halden) are the seams."
+ },
+ "bounds": [
+  -200.0,
+  -200.0,
+  200.0,
+  200.0
+ ],
+ "cell": 50.0,
+ "ground_z": 0.0,
+ "streets": [
+  {
+   "id": "kessler",
+   "name": "Kessler Avenue",
+   "kind": "avenue",
+   "axis": "ns",
+   "c": 0.0,
+   "road": 14.0,
+   "walk": 5.0,
+   "span": [
+    -200.0,
+    112.0
+   ],
+   "phase": "C2-1",
+   "note": "Main north-south avenue from the Institute Steps down to Halden Street and Old Downtown.",
+   "corridor": [
+    -12.0,
+    12.0
+   ]
+  },
+  {
+   "id": "fenwick",
+   "name": "Fenwick Street",
+   "kind": "street",
+   "axis": "ns",
+   "c": -110.0,
+   "road": 9.0,
+   "walk": 3.5,
+   "span": [
+    -200.0,
+    130.0
+   ],
+   "phase": "C2-2",
+   "corridor": [
+    -118.0,
+    -102.0
+   ]
+  },
+  {
+   "id": "corran",
+   "name": "Corran Street",
+   "kind": "street",
+   "axis": "ns",
+   "c": 105.0,
+   "road": 9.0,
+   "walk": 3.5,
+   "span": [
+    -200.0,
+    200.0
+   ],
+   "phase": "C2-2",
+   "note": "Leads north-east toward the Halden quarantine zone.",
+   "corridor": [
+    97.0,
+    113.0
+   ]
+  },
+  {
+   "id": "marlow",
+   "name": "Marlow Street",
+   "kind": "street",
+   "axis": "ew",
+   "c": 40.0,
+   "road": 9.0,
+   "walk": 3.5,
+   "span": [
+    -200.0,
+    200.0
+   ],
+   "phase": "C2-2",
+   "corridor": [
+    32.0,
+    48.0
+   ]
+  },
+  {
+   "id": "halden",
+   "name": "Halden Street",
+   "kind": "avenue",
+   "axis": "ew",
+   "c": -52.0,
+   "road": 12.0,
+   "walk": 4.0,
+   "span": [
+    -200.0,
+    200.0
+   ],
+   "phase": "C2-2",
+   "note": "Military cordon line of QZ Northgate.",
+   "corridor": [
+    -62.0,
+    -42.0
+   ]
+  },
+  {
+   "id": "institute_w",
+   "name": "Institute Road",
+   "kind": "street",
+   "axis": "ew",
+   "c": 121.0,
+   "road": 9.0,
+   "walk": 4.5,
+   "span": [
+    -200.0,
+    -40.0
+   ],
+   "phase": "C2-2",
+   "note": "Campus perimeter road; meets the terrace.",
+   "corridor": [
+    112.0,
+    130.0
+   ]
+  },
+  {
+   "id": "institute_e",
+   "name": "Institute Road",
+   "kind": "street",
+   "axis": "ew",
+   "c": 121.0,
+   "road": 9.0,
+   "walk": 4.5,
+   "span": [
+    40.0,
+    200.0
+   ],
+   "phase": "C2-2",
+   "corridor": [
+    112.0,
+    130.0
+   ]
+  },
+  {
+   "id": "bellmore",
+   "name": "Bellmore Street",
+   "kind": "street",
+   "axis": "ew",
+   "c": -140.0,
+   "road": 9.0,
+   "walk": 3.5,
+   "span": [
+    -200.0,
+    200.0
+   ],
+   "phase": "C2-2",
+   "corridor": [
+    -148.0,
+    -132.0
+   ]
+  },
+  {
+   "id": "tanners",
+   "name": "Tanner's Lane",
+   "kind": "alley",
+   "axis": "ew",
+   "c": 74.0,
+   "road": 4.0,
+   "walk": 0.0,
+   "span": [
+    12.0,
+    97.0
+   ],
+   "phase": "C2-2",
+   "note": "Behind the Hotel Arden; leads to the hidden courtyard.",
+   "corridor": [
+    72.0,
+    76.0
+   ]
+  },
+  {
+   "id": "coopers",
+   "name": "Cooper's Row",
+   "kind": "alley",
+   "axis": "ew",
+   "c": 8.0,
+   "road": 4.0,
+   "walk": 0.0,
+   "span": [
+    -102.0,
+    -12.0
+   ],
+   "phase": "C2-2",
+   "corridor": [
+    6.0,
+    10.0
+   ]
+  },
+  {
+   "id": "service_w",
+   "name": "Grange Passage",
+   "kind": "alley",
+   "axis": "ns",
+   "c": -58.0,
+   "road": 4.0,
+   "walk": 0.0,
+   "span": [
+    -42.0,
+    32.0
+   ],
+   "phase": "C2-2",
+   "corridor": [
+    -60.0,
+    -56.0
+   ]
+  },
+  {
+   "id": "service_e",
+   "name": "Wick Passage",
+   "kind": "alley",
+   "axis": "ns",
+   "c": 58.0,
+   "road": 4.0,
+   "walk": 0.0,
+   "span": [
+    -42.0,
+    32.0
+   ],
+   "phase": "C2-2",
+   "corridor": [
+    56.0,
+    60.0
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "W1",
+   "name": "Calloway Building",
+   "rect": [
+    -34,
+    96,
+    -12,
+    112
+   ],
+   "floors": 5,
+   "style": "brick_red",
+   "ground": "cafe",
+   "sign": "LAMPLIGHT CAFE",
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "hero",
+   "phase": "C2-1",
+   "access": "sealed",
+   "reason": "Shutters down and chained; the caf\u00e9 door is barricaded from inside with tables.",
+   "landmark": null,
+   "roof": "flat",
+   "features": [
+    "cornice",
+    "string_course",
+    "fire_escape_s"
+   ],
+   "damage": [
+    "broken_windows:0.25"
+   ],
+   "front": "E"
+  },
+  {
+   "id": "W2",
+   "name": "Linden Court Apartments",
+   "rect": [
+    -36,
+    78,
+    -12,
+    96
+   ],
+   "floors": 6,
+   "style": "plaster_grey",
+   "ground": "residential_lobby",
+   "sign": "LINDEN COURT",
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "hero",
+   "phase": "C2-1",
+   "access": "sealed",
+   "reason": "Lobby door blocked by a collapsed ceiling inside (visible through the glass).",
+   "landmark": null,
+   "roof": "flat",
+   "features": [
+    "balconies",
+    "cornice"
+   ],
+   "damage": [
+    "broken_windows:0.35",
+    "soot:4"
+   ],
+   "front": "E"
+  },
+  {
+   "id": "W3",
+   "name": "Corlett House",
+   "rect": [
+    -32,
+    64,
+    -12,
+    78
+   ],
+   "floors": 4,
+   "style": "brick_dark",
+   "ground": "shop",
+   "sign": "BRIGHTWASH LAUNDRY",
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "hero",
+   "phase": "C2-1",
+   "access": "C2-2",
+   "reason": "Laundromat interior and basement are a C2-2 interior.",
+   "landmark": null,
+   "roof": "flat",
+   "features": [
+    "cornice",
+    "ac_units"
+   ],
+   "damage": [
+    "broken_windows:0.2"
+   ],
+   "front": "E"
+  },
+  {
+   "id": "W4",
+   "name": "Northgate Pharmacy",
+   "rect": [
+    -34,
+    48,
+    -12,
+    64
+   ],
+   "floors": 3,
+   "style": "plaster_beige",
+   "ground": "pharmacy",
+   "sign": "NORTHGATE PHARMACY",
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "hero",
+   "phase": "C2-1",
+   "access": "C2-2",
+   "reason": "Front grille torn half open; interior is a C2-2 space.",
+   "landmark": "pharmacy",
+   "roof": "flat",
+   "features": [
+    "cornice",
+    "corner_entrance",
+    "green_cross"
+   ],
+   "damage": [
+    "broken_windows:0.4",
+    "looted"
+   ],
+   "front": "E"
+  },
+  {
+   "id": "W5",
+   "name": "Vesey Trust Building",
+   "rect": [
+    -38,
+    10,
+    -12,
+    32
+   ],
+   "floors": 7,
+   "style": "concrete_tile",
+   "ground": "bank",
+   "sign": "VESEY TRUST",
+   "floor_h": 3.5,
+   "ground_h": 4.2,
+   "detail": "hero",
+   "phase": "C2-1",
+   "access": "sealed",
+   "reason": "Bank vestibule sealed by a security shutter that dropped when the power failed.",
+   "landmark": null,
+   "roof": "flat",
+   "features": [
+    "pilasters",
+    "cornice"
+   ],
+   "damage": [
+    "broken_windows:0.15"
+   ],
+   "front": "E"
+  },
+  {
+   "id": "W6",
+   "name": "Ashcombe Mansions",
+   "rect": [
+    -36,
+    -20,
+    -12,
+    6
+   ],
+   "floors": 5,
+   "style": "brick_red",
+   "ground": "shop",
+   "sign": "HOLLIS & SONS HARDWARE",
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "hero",
+   "phase": "C2-1",
+   "access": "C2-2",
+   "reason": "Fire escape to the roof is a C2-2 route; the shop is boarded.",
+   "landmark": null,
+   "roof": "flat",
+   "features": [
+    "fire_escape_e",
+    "cornice",
+    "string_course"
+   ],
+   "damage": [
+    "broken_windows:0.3",
+    "soot:3"
+   ],
+   "front": "E"
+  },
+  {
+   "id": "W7",
+   "name": "Pell Building",
+   "rect": [
+    -34,
+    -42,
+    -12,
+    -20
+   ],
+   "floors": 4,
+   "style": "factory_brick",
+   "ground": "shop",
+   "sign": "PELL OPTICIANS",
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "hero",
+   "phase": "C2-1",
+   "access": "sealed",
+   "reason": "Collapsed scaffolding blocks the entrance.",
+   "landmark": null,
+   "roof": "flat",
+   "features": [
+    "cornice",
+    "scaffold"
+   ],
+   "damage": [
+    "broken_windows:0.3"
+   ],
+   "front": "E"
+  },
+  {
+   "id": "E1",
+   "name": "Hotel Arden",
+   "rect": [
+    12,
+    92,
+    40,
+    112
+   ],
+   "floors": 7,
+   "style": "stone_base_brick",
+   "ground": "hotel",
+   "sign": "HOTEL ARDEN",
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "hero",
+   "phase": "C2-1",
+   "access": "sealed",
+   "reason": "Revolving door jammed by an overturned luggage trolley; the lobby is dark.",
+   "landmark": null,
+   "roof": "flat",
+   "features": [
+    "cornice",
+    "string_course",
+    "canopy"
+   ],
+   "damage": [
+    "broken_windows:0.2"
+   ],
+   "front": "W"
+  },
+  {
+   "id": "E2",
+   "name": "Marrow Building",
+   "rect": [
+    12,
+    78,
+    36,
+    92
+   ],
+   "floors": 4,
+   "style": "plaster_grey",
+   "ground": "shop",
+   "sign": "PAGE & QUILL BOOKS",
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "hero",
+   "phase": "C2-1",
+   "access": "C2-2",
+   "reason": "Interior staircase to the roof is a C2-2 route.",
+   "landmark": null,
+   "roof": "flat",
+   "features": [
+    "cornice",
+    "roof_stair"
+   ],
+   "damage": [
+    "broken_windows:0.3",
+    "soot:2"
+   ],
+   "front": "W"
+  },
+  {
+   "id": "E3",
+   "name": "Calder Fresh Market",
+   "rect": [
+    12,
+    48,
+    50,
+    72
+   ],
+   "floors": 2,
+   "style": "cladding",
+   "ground": "supermarket",
+   "sign": "CALDER FRESH MARKET",
+   "floor_h": 4.0,
+   "ground_h": 5.0,
+   "detail": "hero",
+   "phase": "C2-1",
+   "access": "C2-2",
+   "reason": "Shutters jammed half-way; the store is a C2-2 interior.",
+   "landmark": "supermarket",
+   "roof": "flat",
+   "features": [
+    "parapet_sign",
+    "trolley_bay"
+   ],
+   "damage": [
+    "broken_windows:0.5",
+    "looted"
+   ],
+   "front": "W"
+  },
+  {
+   "id": "E4",
+   "name": "Northgate Precinct",
+   "rect": [
+    12,
+    10,
+    44,
+    32
+   ],
+   "floors": 3,
+   "style": "stone_block",
+   "ground": "police",
+   "sign": "NORTHGATE PRECINCT",
+   "floor_h": 3.6,
+   "ground_h": 4.4,
+   "detail": "hero",
+   "phase": "C2-1",
+   "access": "C2-2",
+   "reason": "Steel doors locked down; the precinct is a C2-2 interior.",
+   "landmark": "police_station",
+   "roof": "flat",
+   "features": [
+    "cornice",
+    "entrance_steps",
+    "blue_lamp"
+   ],
+   "damage": [
+    "broken_windows:0.2",
+    "bullet_marks"
+   ],
+   "front": "W"
+  },
+  {
+   "id": "E5",
+   "name": "Tessaly Apartments",
+   "rect": [
+    12,
+    -18,
+    40,
+    6
+   ],
+   "floors": 6,
+   "style": "brick_red",
+   "ground": "residential_lobby",
+   "sign": "TESSALY",
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "hero",
+   "phase": "C2-1",
+   "access": "sealed",
+   "reason": "Lobby gate locked; the rooftop camp is a C2-2 hidden area.",
+   "landmark": null,
+   "roof": "flat",
+   "features": [
+    "balconies",
+    "cornice"
+   ],
+   "damage": [
+    "broken_windows:0.35"
+   ],
+   "front": "W"
+  },
+  {
+   "id": "E6",
+   "name": "Ormond Clinic",
+   "rect": [
+    12,
+    -42,
+    38,
+    -18
+   ],
+   "floors": 5,
+   "style": "precast",
+   "ground": "clinic",
+   "sign": "ORMOND WALK-IN CLINIC",
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "hero",
+   "phase": "C2-1",
+   "access": "sealed",
+   "reason": "Upper floors burnt out; the stairwell collapsed. Smoke still drifts from the fourth floor.",
+   "landmark": null,
+   "roof": "flat",
+   "features": [
+    "cornice"
+   ],
+   "damage": [
+    "broken_windows:0.55",
+    "soot:3",
+    "soot:4",
+    "burning:4"
+   ],
+   "front": "W"
+  },
+  {
+   "id": "CP",
+   "name": "Marlow Street Car Park",
+   "rect": [
+    -100,
+    14,
+    -64,
+    32
+   ],
+   "floors": 2,
+   "style": "precast",
+   "ground": "car_park",
+   "sign": "CAR PARK",
+   "floor_h": 3.0,
+   "ground_h": 3.0,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "C2-2",
+   "reason": "Ramp down to two underground levels; C2-2.",
+   "landmark": "underground_parking",
+   "roof": "flat",
+   "features": [],
+   "damage": [],
+   "front": "N"
+  },
+  {
+   "id": "SCH",
+   "name": "Northgate Primary School",
+   "rect": [
+    -100,
+    -128,
+    -40,
+    -70
+   ],
+   "floors": 3,
+   "style": "brick_dark",
+   "ground": "school",
+   "sign": "NORTHGATE PRIMARY SCHOOL",
+   "floor_h": 3.8,
+   "ground_h": 3.8,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "C2-2",
+   "reason": "Abandoned school (evacuation centre that failed); C2-2 interior.",
+   "landmark": "school",
+   "roof": "flat",
+   "features": [],
+   "damage": [],
+   "front": "N"
+  },
+  {
+   "id": "STN",
+   "name": "Northgate Station (Line 1)",
+   "rect": [
+    58,
+    -84,
+    84,
+    -66
+   ],
+   "floors": 1,
+   "style": "station",
+   "ground": "subway",
+   "sign": "NORTHGATE STATION",
+   "floor_h": 4.5,
+   "ground_h": 4.5,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "objective",
+   "reason": "Subway entrance: the Chapter 2 objective (sealed in 2040-08).",
+   "landmark": "subway_entrance",
+   "roof": "flat",
+   "features": [],
+   "damage": [],
+   "front": "N"
+  },
+  {
+   "id": "NWN1",
+   "name": "Block NWN 1",
+   "rect": [
+    -102,
+    98.2,
+    -83.4,
+    112
+   ],
+   "floors": 5,
+   "style": "precast",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.34"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "NWN2",
+   "name": "Block NWN 2",
+   "rect": [
+    -83.4,
+    94.1,
+    -64.8,
+    112
+   ],
+   "floors": 4,
+   "style": "plaster_beige",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.30"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "NWN3",
+   "name": "Block NWN 3",
+   "rect": [
+    -64.8,
+    98.8,
+    -49.0,
+    112
+   ],
+   "floors": 6,
+   "style": "plaster_grey",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.38"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "NWN4",
+   "name": "Block NWN 4",
+   "rect": [
+    -49.0,
+    99.5,
+    -34.5,
+    112
+   ],
+   "floors": 4,
+   "style": "precast",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.44"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "NWW1",
+   "name": "Block NWW 1",
+   "rect": [
+    -102,
+    48,
+    -84.8,
+    72.6
+   ],
+   "floors": 6,
+   "style": "plaster_grey",
+   "ground": "residential_lobby",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.43"
+   ],
+   "front": "W"
+  },
+  {
+   "id": "NWW2",
+   "name": "Block NWW 2",
+   "rect": [
+    -102,
+    72.6,
+    -84.2,
+    95.2
+   ],
+   "floors": 4,
+   "style": "plaster_grey",
+   "ground": "office",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.38"
+   ],
+   "front": "W"
+  },
+  {
+   "id": "NWS1",
+   "name": "Block NWS 1",
+   "rect": [
+    -84.0,
+    48,
+    -63.9,
+    64.8
+   ],
+   "floors": 6,
+   "style": "plaster_beige",
+   "ground": "office",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.47"
+   ],
+   "front": "S"
+  },
+  {
+   "id": "NWS2",
+   "name": "Block NWS 2",
+   "rect": [
+    -63.9,
+    48,
+    -39.0,
+    62.5
+   ],
+   "floors": 5,
+   "style": "factory_brick",
+   "ground": "office",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.36"
+   ],
+   "front": "S"
+  },
+  {
+   "id": "NE1N1",
+   "name": "Block NE1N 1",
+   "rect": [
+    40.0,
+    94.5,
+    57.0,
+    112
+   ],
+   "floors": 6,
+   "style": "plaster_grey",
+   "ground": "residential_lobby",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.43"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "NE1N2",
+   "name": "Block NE1N 2",
+   "rect": [
+    57.0,
+    97.8,
+    71.3,
+    112
+   ],
+   "floors": 4,
+   "style": "plaster_beige",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.25"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "NE1N3",
+   "name": "Block NE1N 3",
+   "rect": [
+    71.3,
+    93.2,
+    88.3,
+    112
+   ],
+   "floors": 6,
+   "style": "factory_brick",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.17"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "NE1N4",
+   "name": "Block NE1N 4",
+   "rect": [
+    88.3,
+    95.4,
+    97.0,
+    112
+   ],
+   "floors": 5,
+   "style": "precast",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.28"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "NE1E1",
+   "name": "Block NE1E 1",
+   "rect": [
+    82.0,
+    76,
+    97,
+    92.4
+   ],
+   "floors": 7,
+   "style": "painted_brick",
+   "ground": "office",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.38"
+   ],
+   "front": "E"
+  },
+  {
+   "id": "NE1S1",
+   "name": "Block NE1S 1",
+   "rect": [
+    39.0,
+    76,
+    54.7,
+    90.4
+   ],
+   "floors": 5,
+   "style": "brick_dark",
+   "ground": "residential_lobby",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.40"
+   ],
+   "front": "S"
+  },
+  {
+   "id": "NE1S2",
+   "name": "Block NE1S 2",
+   "rect": [
+    54.7,
+    76,
+    71.7,
+    89.7
+   ],
+   "floors": 7,
+   "style": "plaster_beige",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.18"
+   ],
+   "front": "S"
+  },
+  {
+   "id": "NE1S3",
+   "name": "Block NE1S 3",
+   "rect": [
+    71.7,
+    76,
+    82.0,
+    91.3
+   ],
+   "floors": 6,
+   "style": "painted_brick",
+   "ground": "office",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.47"
+   ],
+   "front": "S"
+  },
+  {
+   "id": "NE2N1",
+   "name": "Block NE2N 1",
+   "rect": [
+    50.0,
+    59.0,
+    75.5,
+    72
+   ],
+   "floors": 4,
+   "style": "painted_brick",
+   "ground": "office",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.17"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "NE2N2",
+   "name": "Block NE2N 2",
+   "rect": [
+    75.5,
+    59.3,
+    97.0,
+    72
+   ],
+   "floors": 4,
+   "style": "painted_brick",
+   "ground": "residential_lobby",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.36"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "NE2E1",
+   "name": "Block NE2E 1",
+   "rect": [
+    83.5,
+    48,
+    97,
+    59.0
+   ],
+   "floors": 6,
+   "style": "plaster_grey",
+   "ground": "residential_lobby",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.17"
+   ],
+   "front": "E"
+  },
+  {
+   "id": "WM2N1",
+   "name": "Block WM2N 1",
+   "rect": [
+    -56,
+    18.5,
+    -38.3,
+    32
+   ],
+   "floors": 5,
+   "style": "brick_red",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.18"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "WM2W1",
+   "name": "Block WM2W 1",
+   "rect": [
+    -56,
+    10,
+    -38.4,
+    18.0
+   ],
+   "floors": 4,
+   "style": "painted_brick",
+   "ground": "office",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.32"
+   ],
+   "front": "W"
+  },
+  {
+   "id": "WM3N1",
+   "name": "Block WM3N 1",
+   "rect": [
+    -102,
+    -11.2,
+    -79.8,
+    6
+   ],
+   "floors": 3,
+   "style": "brick_red",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.23"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "WM3N2",
+   "name": "Block WM3N 2",
+   "rect": [
+    -79.8,
+    -6.6,
+    -60.0,
+    6
+   ],
+   "floors": 6,
+   "style": "brick_dark",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.31"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "WM3W1",
+   "name": "Block WM3W 1",
+   "rect": [
+    -102,
+    -42,
+    -83.8,
+    -22.4
+   ],
+   "floors": 4,
+   "style": "plaster_grey",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.18"
+   ],
+   "front": "W"
+  },
+  {
+   "id": "WM3W2",
+   "name": "Block WM3W 2",
+   "rect": [
+    -102,
+    -22.4,
+    -83.8,
+    -11.4
+   ],
+   "floors": 4,
+   "style": "plaster_grey",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.37"
+   ],
+   "front": "W"
+  },
+  {
+   "id": "WM3E1",
+   "name": "Block WM3E 1",
+   "rect": [
+    -77.6,
+    -42,
+    -60,
+    -18.0
+   ],
+   "floors": 3,
+   "style": "precast",
+   "ground": "office",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.29"
+   ],
+   "front": "E"
+  },
+  {
+   "id": "WM3E2",
+   "name": "Block WM3E 2",
+   "rect": [
+    -75.6,
+    -18.0,
+    -60,
+    -6.6
+   ],
+   "floors": 5,
+   "style": "precast",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.26"
+   ],
+   "front": "E"
+  },
+  {
+   "id": "WM4N1",
+   "name": "Block WM4N 1",
+   "rect": [
+    -56,
+    -12.2,
+    -41.2,
+    6
+   ],
+   "floors": 6,
+   "style": "concrete_tile",
+   "ground": "office",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.23"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "WM4W1",
+   "name": "Block WM4W 1",
+   "rect": [
+    -56,
+    -42,
+    -43.7,
+    -17.4
+   ],
+   "floors": 5,
+   "style": "plaster_beige",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.23"
+   ],
+   "front": "W"
+  },
+  {
+   "id": "WM4S1",
+   "name": "Block WM4S 1",
+   "rect": [
+    -43.0,
+    -42,
+    -34.0,
+    -22.6
+   ],
+   "floors": 3,
+   "style": "concrete_tile",
+   "ground": "residential_lobby",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.16"
+   ],
+   "front": "S"
+  },
+  {
+   "id": "EM1N1",
+   "name": "Block EM1N 1",
+   "rect": [
+    44.0,
+    12.1,
+    56.0,
+    32
+   ],
+   "floors": 4,
+   "style": "plaster_grey",
+   "ground": "residential_lobby",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.27"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "EM1E1",
+   "name": "Block EM1E 1",
+   "rect": [
+    41.0,
+    -42,
+    56,
+    -26.6
+   ],
+   "floors": 3,
+   "style": "plaster_grey",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.24"
+   ],
+   "front": "E"
+  },
+  {
+   "id": "EM1E2",
+   "name": "Block EM1E 2",
+   "rect": [
+    41.5,
+    -25.6,
+    56,
+    -0.5
+   ],
+   "floors": 6,
+   "style": "plaster_grey",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.27"
+   ],
+   "front": "E"
+  },
+  {
+   "id": "EM1E3",
+   "name": "Block EM1E 3",
+   "rect": [
+    42.2,
+    -0.5,
+    56,
+    10.0
+   ],
+   "floors": 4,
+   "style": "precast",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.39"
+   ],
+   "front": "E"
+  },
+  {
+   "id": "EM2N1",
+   "name": "Block EM2N 1",
+   "rect": [
+    60,
+    19.9,
+    81.7,
+    32
+   ],
+   "floors": 6,
+   "style": "factory_brick",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.16"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "EM2N2",
+   "name": "Block EM2N 2",
+   "rect": [
+    81.7,
+    15.2,
+    97.0,
+    32
+   ],
+   "floors": 4,
+   "style": "plaster_beige",
+   "ground": "office",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.20"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "EM2W1",
+   "name": "Block EM2W 1",
+   "rect": [
+    60,
+    -42,
+    76.5,
+    -18.9
+   ],
+   "floors": 7,
+   "style": "brick_dark",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.29"
+   ],
+   "front": "W"
+  },
+  {
+   "id": "EM2W2",
+   "name": "Block EM2W 2",
+   "rect": [
+    60,
+    -18.9,
+    76.2,
+    -4.4
+   ],
+   "floors": 3,
+   "style": "plaster_beige",
+   "ground": "residential_lobby",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.46"
+   ],
+   "front": "W"
+  },
+  {
+   "id": "EM2W3",
+   "name": "Block EM2W 3",
+   "rect": [
+    60,
+    -4.4,
+    75.7,
+    19.8
+   ],
+   "floors": 3,
+   "style": "concrete_tile",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.31"
+   ],
+   "front": "W"
+  },
+  {
+   "id": "EM2E1",
+   "name": "Block EM2E 1",
+   "rect": [
+    81.9,
+    -42,
+    97,
+    -16.5
+   ],
+   "floors": 4,
+   "style": "concrete_tile",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.38"
+   ],
+   "front": "E"
+  },
+  {
+   "id": "EM2E2",
+   "name": "Block EM2E 2",
+   "rect": [
+    78.9,
+    -16.5,
+    97,
+    -1.2
+   ],
+   "floors": 5,
+   "style": "painted_brick",
+   "ground": "residential_lobby",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.24"
+   ],
+   "front": "E"
+  },
+  {
+   "id": "EM2E3",
+   "name": "Block EM2E 3",
+   "rect": [
+    83.6,
+    -1.2,
+    97,
+    13.2
+   ],
+   "floors": 5,
+   "style": "factory_brick",
+   "ground": "residential_lobby",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.43"
+   ],
+   "front": "E"
+  },
+  {
+   "id": "SWN1",
+   "name": "Block SWN 1",
+   "rect": [
+    -40.0,
+    -77.3,
+    -12.0,
+    -62
+   ],
+   "floors": 6,
+   "style": "brick_dark",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.35"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "SWE1",
+   "name": "Block SWE 1",
+   "rect": [
+    -25.2,
+    -132,
+    -12,
+    -116.8
+   ],
+   "floors": 4,
+   "style": "painted_brick",
+   "ground": "residential_lobby",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.42"
+   ],
+   "front": "E"
+  },
+  {
+   "id": "SWE2",
+   "name": "Block SWE 2",
+   "rect": [
+    -31.3,
+    -116.8,
+    -12,
+    -96.3
+   ],
+   "floors": 4,
+   "style": "concrete_tile",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.44"
+   ],
+   "front": "E"
+  },
+  {
+   "id": "SWE3",
+   "name": "Block SWE 3",
+   "rect": [
+    -24.0,
+    -96.3,
+    -12,
+    -77.5
+   ],
+   "floors": 5,
+   "style": "brick_red",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.17"
+   ],
+   "front": "E"
+  },
+  {
+   "id": "SWS1",
+   "name": "Block SWS 1",
+   "rect": [
+    -40.0,
+    -132,
+    -32.0,
+    -115.9
+   ],
+   "floors": 3,
+   "style": "precast",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.47"
+   ],
+   "front": "S"
+  },
+  {
+   "id": "SEN1",
+   "name": "Block SEN 1",
+   "rect": [
+    12,
+    -77.9,
+    34.7,
+    -62
+   ],
+   "floors": 6,
+   "style": "precast",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.17"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "SEN2",
+   "name": "Block SEN 2",
+   "rect": [
+    34.7,
+    -79.4,
+    57.2,
+    -62
+   ],
+   "floors": 4,
+   "style": "brick_dark",
+   "ground": "office",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.32"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "SEN3",
+   "name": "Block SEN 3",
+   "rect": [
+    84.2,
+    -81.2,
+    97.0,
+    -62
+   ],
+   "floors": 4,
+   "style": "brick_red",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.48"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "SEW1",
+   "name": "Block SEW 1",
+   "rect": [
+    12,
+    -132,
+    24.0,
+    -110.7
+   ],
+   "floors": 6,
+   "style": "precast",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.47"
+   ],
+   "front": "W"
+  },
+  {
+   "id": "SEW2",
+   "name": "Block SEW 2",
+   "rect": [
+    12,
+    -110.7,
+    30.6,
+    -91.5
+   ],
+   "floors": 6,
+   "style": "painted_brick",
+   "ground": "office",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.18"
+   ],
+   "front": "W"
+  },
+  {
+   "id": "SEW3",
+   "name": "Block SEW 3",
+   "rect": [
+    12,
+    -91.5,
+    24.8,
+    -78.0
+   ],
+   "floors": 4,
+   "style": "concrete_tile",
+   "ground": "office",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.42"
+   ],
+   "front": "W"
+  },
+  {
+   "id": "SEE1",
+   "name": "Block SEE 1",
+   "rect": [
+    83.0,
+    -132,
+    97,
+    -107.6
+   ],
+   "floors": 4,
+   "style": "plaster_grey",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.29"
+   ],
+   "front": "E"
+  },
+  {
+   "id": "SEE2",
+   "name": "Block SEE 2",
+   "rect": [
+    80.0,
+    -107.6,
+    97,
+    -86.4
+   ],
+   "floors": 5,
+   "style": "precast",
+   "ground": "residential_lobby",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.29"
+   ],
+   "front": "E"
+  },
+  {
+   "id": "SES1",
+   "name": "Block SES 1",
+   "rect": [
+    24.0,
+    -132,
+    49.7,
+    -118.5
+   ],
+   "floors": 3,
+   "style": "factory_brick",
+   "ground": "office",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.36"
+   ],
+   "front": "S"
+  },
+  {
+   "id": "SES2",
+   "name": "Block SES 2",
+   "rect": [
+    49.7,
+    -132,
+    71.3,
+    -117.8
+   ],
+   "floors": 5,
+   "style": "factory_brick",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.39"
+   ],
+   "front": "S"
+  },
+  {
+   "id": "SES3",
+   "name": "Block SES 3",
+   "rect": [
+    71.3,
+    -132,
+    83.0,
+    -117.8
+   ],
+   "floors": 5,
+   "style": "painted_brick",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "mid",
+   "phase": "C2-2",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.16"
+   ],
+   "front": "S"
+  },
+  {
+   "id": "SSWN1",
+   "name": "Block SSWN 1",
+   "rect": [
+    -102,
+    -167.2,
+    -85.1,
+    -148
+   ],
+   "floors": 5,
+   "style": "plaster_grey",
+   "ground": "residential_lobby",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.42"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "SSWN2",
+   "name": "Block SSWN 2",
+   "rect": [
+    -85.1,
+    -171.0,
+    -66.3,
+    -148
+   ],
+   "floors": 6,
+   "style": "painted_brick",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.34"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "SSWN3",
+   "name": "Block SSWN 3",
+   "rect": [
+    -66.3,
+    -173.1,
+    -45.3,
+    -148
+   ],
+   "floors": 8,
+   "style": "plaster_grey",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.36"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "SSWN4",
+   "name": "Block SSWN 4",
+   "rect": [
+    -45.3,
+    -167.2,
+    -30.9,
+    -148
+   ],
+   "floors": 6,
+   "style": "painted_brick",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.21"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "SSWN5",
+   "name": "Block SSWN 5",
+   "rect": [
+    -30.9,
+    -165.8,
+    -12.0,
+    -148
+   ],
+   "floors": 5,
+   "style": "brick_red",
+   "ground": "office",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.33"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "SSWW1",
+   "name": "Block SSWW 1",
+   "rect": [
+    -102,
+    -200,
+    -80.4,
+    -177.7
+   ],
+   "floors": 4,
+   "style": "plaster_beige",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.32"
+   ],
+   "front": "W"
+  },
+  {
+   "id": "SSWE1",
+   "name": "Block SSWE 1",
+   "rect": [
+    -36.4,
+    -200,
+    -12,
+    -174.1
+   ],
+   "floors": 4,
+   "style": "brick_dark",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.15"
+   ],
+   "front": "E"
+  },
+  {
+   "id": "SSWE2",
+   "name": "Block SSWE 2",
+   "rect": [
+    -30.0,
+    -174.1,
+    -12,
+    -166.0
+   ],
+   "floors": 8,
+   "style": "concrete_tile",
+   "ground": "office",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.23"
+   ],
+   "front": "E"
+  },
+  {
+   "id": "SSEN1",
+   "name": "Block SSEN 1",
+   "rect": [
+    12,
+    -170.3,
+    30.0,
+    -148
+   ],
+   "floors": 4,
+   "style": "factory_brick",
+   "ground": "office",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.24"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "SSEN2",
+   "name": "Block SSEN 2",
+   "rect": [
+    30.0,
+    -166.9,
+    49.5,
+    -148
+   ],
+   "floors": 6,
+   "style": "plaster_grey",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.25"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "SSEN3",
+   "name": "Block SSEN 3",
+   "rect": [
+    49.5,
+    -166.3,
+    68.8,
+    -148
+   ],
+   "floors": 6,
+   "style": "painted_brick",
+   "ground": "office",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.27"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "SSEN4",
+   "name": "Block SSEN 4",
+   "rect": [
+    68.8,
+    -168.5,
+    97.0,
+    -148
+   ],
+   "floors": 9,
+   "style": "brick_dark",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.48"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "SSEW1",
+   "name": "Block SSEW 1",
+   "rect": [
+    12,
+    -200,
+    30.4,
+    -180.6
+   ],
+   "floors": 8,
+   "style": "brick_dark",
+   "ground": "residential_lobby",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.44"
+   ],
+   "front": "W"
+  },
+  {
+   "id": "SSEW2",
+   "name": "Block SSEW 2",
+   "rect": [
+    12,
+    -180.6,
+    29.8,
+    -170.6
+   ],
+   "floors": 8,
+   "style": "plaster_beige",
+   "ground": "office",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.38"
+   ],
+   "front": "W"
+  },
+  {
+   "id": "SSEE1",
+   "name": "Block SSEE 1",
+   "rect": [
+    79.2,
+    -200,
+    97,
+    -180.3
+   ],
+   "floors": 7,
+   "style": "plaster_grey",
+   "ground": "office",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.29"
+   ],
+   "front": "E"
+  },
+  {
+   "id": "SSEE2",
+   "name": "Block SSEE 2",
+   "rect": [
+    73.2,
+    -180.3,
+    97,
+    -169.0
+   ],
+   "floors": 6,
+   "style": "precast",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.42"
+   ],
+   "front": "E"
+  },
+  {
+   "id": "FW1N1",
+   "name": "Block FW1N 1",
+   "rect": [
+    -200,
+    95.0,
+    -177.1,
+    112
+   ],
+   "floors": 9,
+   "style": "painted_brick",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.44"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "FW1N2",
+   "name": "Block FW1N 2",
+   "rect": [
+    -177.1,
+    94.2,
+    -151.2,
+    112
+   ],
+   "floors": 6,
+   "style": "painted_brick",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.19"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "FW1N3",
+   "name": "Block FW1N 3",
+   "rect": [
+    -151.2,
+    89.4,
+    -132.8,
+    112
+   ],
+   "floors": 8,
+   "style": "plaster_beige",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.42"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "FW1N4",
+   "name": "Block FW1N 4",
+   "rect": [
+    -132.8,
+    94.0,
+    -118.0,
+    112
+   ],
+   "floors": 6,
+   "style": "plaster_grey",
+   "ground": "residential_lobby",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.42"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "FW1E1",
+   "name": "Block FW1E 1",
+   "rect": [
+    -141.8,
+    48,
+    -118,
+    68.7
+   ],
+   "floors": 9,
+   "style": "brick_dark",
+   "ground": "residential_lobby",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.29"
+   ],
+   "front": "E"
+  },
+  {
+   "id": "FW1E2",
+   "name": "Block FW1E 2",
+   "rect": [
+    -138.3,
+    68.7,
+    -118,
+    86.3
+   ],
+   "floors": 8,
+   "style": "brick_red",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.21"
+   ],
+   "front": "E"
+  },
+  {
+   "id": "FW1S1",
+   "name": "Block FW1S 1",
+   "rect": [
+    -200,
+    48,
+    -178.0,
+    67.9
+   ],
+   "floors": 4,
+   "style": "factory_brick",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.37"
+   ],
+   "front": "S"
+  },
+  {
+   "id": "FW1S2",
+   "name": "Block FW1S 2",
+   "rect": [
+    -178.0,
+    48,
+    -152.8,
+    72.4
+   ],
+   "floors": 9,
+   "style": "precast",
+   "ground": "office",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.48"
+   ],
+   "front": "S"
+  },
+  {
+   "id": "FW1S3",
+   "name": "Block FW1S 3",
+   "rect": [
+    -152.8,
+    48,
+    -142.1,
+    67.5
+   ],
+   "floors": 4,
+   "style": "concrete_tile",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.39"
+   ],
+   "front": "S"
+  },
+  {
+   "id": "FW2N1",
+   "name": "Block FW2N 1",
+   "rect": [
+    -200,
+    13.2,
+    -183.3,
+    32
+   ],
+   "floors": 8,
+   "style": "plaster_beige",
+   "ground": "residential_lobby",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.44"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "FW2N2",
+   "name": "Block FW2N 2",
+   "rect": [
+    -183.3,
+    10.2,
+    -161.2,
+    32
+   ],
+   "floors": 4,
+   "style": "brick_red",
+   "ground": "residential_lobby",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.28"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "FW2N3",
+   "name": "Block FW2N 3",
+   "rect": [
+    -161.2,
+    9.3,
+    -144.6,
+    32
+   ],
+   "floors": 5,
+   "style": "brick_red",
+   "ground": "residential_lobby",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.19"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "FW2N4",
+   "name": "Block FW2N 4",
+   "rect": [
+    -144.6,
+    15.3,
+    -126.9,
+    32
+   ],
+   "floors": 8,
+   "style": "plaster_beige",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.20"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "FW2N5",
+   "name": "Block FW2N 5",
+   "rect": [
+    -126.9,
+    14.1,
+    -118.0,
+    32
+   ],
+   "floors": 4,
+   "style": "brick_red",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.23"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "FW2E1",
+   "name": "Block FW2E 1",
+   "rect": [
+    -135.7,
+    -42,
+    -118,
+    -22.8
+   ],
+   "floors": 8,
+   "style": "plaster_beige",
+   "ground": "residential_lobby",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.24"
+   ],
+   "front": "E"
+  },
+  {
+   "id": "FW2E2",
+   "name": "Block FW2E 2",
+   "rect": [
+    -139.5,
+    -22.8,
+    -118,
+    -3.4
+   ],
+   "floors": 8,
+   "style": "plaster_beige",
+   "ground": "residential_lobby",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.40"
+   ],
+   "front": "E"
+  },
+  {
+   "id": "FW2E3",
+   "name": "Block FW2E 3",
+   "rect": [
+    -135.3,
+    -3.4,
+    -118,
+    13.4
+   ],
+   "floors": 4,
+   "style": "precast",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.46"
+   ],
+   "front": "E"
+  },
+  {
+   "id": "FW2S1",
+   "name": "Block FW2S 1",
+   "rect": [
+    -200,
+    -42,
+    -181.2,
+    -24.6
+   ],
+   "floors": 4,
+   "style": "brick_red",
+   "ground": "residential_lobby",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.31"
+   ],
+   "front": "S"
+  },
+  {
+   "id": "FW2S2",
+   "name": "Block FW2S 2",
+   "rect": [
+    -181.2,
+    -42,
+    -162.2,
+    -19.0
+   ],
+   "floors": 9,
+   "style": "factory_brick",
+   "ground": "office",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.18"
+   ],
+   "front": "S"
+  },
+  {
+   "id": "FW2S3",
+   "name": "Block FW2S 3",
+   "rect": [
+    -162.2,
+    -42,
+    -140.5,
+    -16.5
+   ],
+   "floors": 5,
+   "style": "brick_red",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.17"
+   ],
+   "front": "S"
+  },
+  {
+   "id": "FW3N1",
+   "name": "Block FW3N 1",
+   "rect": [
+    -200,
+    -87.4,
+    -183.4,
+    -62
+   ],
+   "floors": 5,
+   "style": "brick_dark",
+   "ground": "residential_lobby",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.22"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "FW3N2",
+   "name": "Block FW3N 2",
+   "rect": [
+    -183.4,
+    -78.0,
+    -163.7,
+    -62
+   ],
+   "floors": 4,
+   "style": "concrete_tile",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.42"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "FW3N3",
+   "name": "Block FW3N 3",
+   "rect": [
+    -163.7,
+    -78.1,
+    -141.1,
+    -62
+   ],
+   "floors": 6,
+   "style": "precast",
+   "ground": "residential_lobby",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.35"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "FW3N4",
+   "name": "Block FW3N 4",
+   "rect": [
+    -141.1,
+    -80.2,
+    -118.0,
+    -62
+   ],
+   "floors": 9,
+   "style": "concrete_tile",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.41"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "FW3E1",
+   "name": "Block FW3E 1",
+   "rect": [
+    -143.1,
+    -132,
+    -118,
+    -110.2
+   ],
+   "floors": 8,
+   "style": "concrete_tile",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.24"
+   ],
+   "front": "E"
+  },
+  {
+   "id": "FW3E2",
+   "name": "Block FW3E 2",
+   "rect": [
+    -137.7,
+    -110.2,
+    -118,
+    -94.9
+   ],
+   "floors": 5,
+   "style": "precast",
+   "ground": "residential_lobby",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.31"
+   ],
+   "front": "E"
+  },
+  {
+   "id": "FW3E3",
+   "name": "Block FW3E 3",
+   "rect": [
+    -141.0,
+    -94.9,
+    -118,
+    -80.4
+   ],
+   "floors": 4,
+   "style": "precast",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.18"
+   ],
+   "front": "E"
+  },
+  {
+   "id": "FW3S1",
+   "name": "Block FW3S 1",
+   "rect": [
+    -200,
+    -132,
+    -179.5,
+    -115.4
+   ],
+   "floors": 9,
+   "style": "plaster_beige",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.26"
+   ],
+   "front": "S"
+  },
+  {
+   "id": "FW3S2",
+   "name": "Block FW3S 2",
+   "rect": [
+    -179.5,
+    -132,
+    -164.0,
+    -108.0
+   ],
+   "floors": 9,
+   "style": "factory_brick",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.39"
+   ],
+   "front": "S"
+  },
+  {
+   "id": "FW3S3",
+   "name": "Block FW3S 3",
+   "rect": [
+    -164.0,
+    -132,
+    -149.0,
+    -115.5
+   ],
+   "floors": 7,
+   "style": "brick_red",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.43"
+   ],
+   "front": "S"
+  },
+  {
+   "id": "FW4N1",
+   "name": "Block FW4N 1",
+   "rect": [
+    -200,
+    -170.3,
+    -177.8,
+    -148
+   ],
+   "floors": 9,
+   "style": "factory_brick",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.26"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "FW4N2",
+   "name": "Block FW4N 2",
+   "rect": [
+    -177.8,
+    -169.7,
+    -156.8,
+    -148
+   ],
+   "floors": 6,
+   "style": "plaster_grey",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.37"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "FW4N3",
+   "name": "Block FW4N 3",
+   "rect": [
+    -156.8,
+    -166.8,
+    -139.4,
+    -148
+   ],
+   "floors": 5,
+   "style": "factory_brick",
+   "ground": "residential_lobby",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.50"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "FW4N4",
+   "name": "Block FW4N 4",
+   "rect": [
+    -139.4,
+    -171.6,
+    -118.0,
+    -148
+   ],
+   "floors": 5,
+   "style": "brick_dark",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.33"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "FW4E1",
+   "name": "Block FW4E 1",
+   "rect": [
+    -139.9,
+    -200,
+    -118,
+    -175.6
+   ],
+   "floors": 6,
+   "style": "plaster_grey",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.20"
+   ],
+   "front": "E"
+  },
+  {
+   "id": "FW5E1",
+   "name": "Block FW5E 1",
+   "rect": [
+    -142.2,
+    130,
+    -118,
+    152.8
+   ],
+   "floors": 7,
+   "style": "precast",
+   "ground": "residential_lobby",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.29"
+   ],
+   "front": "E"
+  },
+  {
+   "id": "FW5E2",
+   "name": "Block FW5E 2",
+   "rect": [
+    -136.2,
+    152.8,
+    -118,
+    174.0
+   ],
+   "floors": 5,
+   "style": "painted_brick",
+   "ground": "office",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.27"
+   ],
+   "front": "E"
+  },
+  {
+   "id": "FW5E3",
+   "name": "Block FW5E 3",
+   "rect": [
+    -142.2,
+    174.0,
+    -118,
+    200.0
+   ],
+   "floors": 4,
+   "style": "brick_dark",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.24"
+   ],
+   "front": "E"
+  },
+  {
+   "id": "FW5S1",
+   "name": "Block FW5S 1",
+   "rect": [
+    -200,
+    130,
+    -181.2,
+    147.5
+   ],
+   "floors": 8,
+   "style": "concrete_tile",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.25"
+   ],
+   "front": "S"
+  },
+  {
+   "id": "FW5S2",
+   "name": "Block FW5S 2",
+   "rect": [
+    -181.2,
+    130,
+    -158.1,
+    148.5
+   ],
+   "floors": 6,
+   "style": "painted_brick",
+   "ground": "residential_lobby",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.37"
+   ],
+   "front": "S"
+  },
+  {
+   "id": "FW5S3",
+   "name": "Block FW5S 3",
+   "rect": [
+    -158.1,
+    130,
+    -142.6,
+    155.6
+   ],
+   "floors": 7,
+   "style": "plaster_beige",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.22"
+   ],
+   "front": "S"
+  },
+  {
+   "id": "FE1W1",
+   "name": "Block FE1W 1",
+   "rect": [
+    113,
+    130,
+    133.4,
+    152.4
+   ],
+   "floors": 4,
+   "style": "concrete_tile",
+   "ground": "residential_lobby",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.27"
+   ],
+   "front": "W"
+  },
+  {
+   "id": "FE1W2",
+   "name": "Block FE1W 2",
+   "rect": [
+    113,
+    152.4,
+    134.6,
+    168.4
+   ],
+   "floors": 5,
+   "style": "brick_dark",
+   "ground": "residential_lobby",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.15"
+   ],
+   "front": "W"
+  },
+  {
+   "id": "FE1W3",
+   "name": "Block FE1W 3",
+   "rect": [
+    113,
+    168.4,
+    135.9,
+    190.4
+   ],
+   "floors": 7,
+   "style": "plaster_grey",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.46"
+   ],
+   "front": "W"
+  },
+  {
+   "id": "FE1W4",
+   "name": "Block FE1W 4",
+   "rect": [
+    113,
+    190.4,
+    135.2,
+    200.0
+   ],
+   "floors": 9,
+   "style": "plaster_beige",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.32"
+   ],
+   "front": "W"
+  },
+  {
+   "id": "FE1S1",
+   "name": "Block FE1S 1",
+   "rect": [
+    134.0,
+    130,
+    151.8,
+    148.3
+   ],
+   "floors": 5,
+   "style": "brick_dark",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.43"
+   ],
+   "front": "S"
+  },
+  {
+   "id": "FE1S2",
+   "name": "Block FE1S 2",
+   "rect": [
+    151.8,
+    130,
+    166.4,
+    151.4
+   ],
+   "floors": 4,
+   "style": "plaster_beige",
+   "ground": "residential_lobby",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.33"
+   ],
+   "front": "S"
+  },
+  {
+   "id": "FE1S3",
+   "name": "Block FE1S 3",
+   "rect": [
+    166.4,
+    130,
+    188.5,
+    146.9
+   ],
+   "floors": 6,
+   "style": "plaster_grey",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.25"
+   ],
+   "front": "S"
+  },
+  {
+   "id": "FE1S4",
+   "name": "Block FE1S 4",
+   "rect": [
+    188.5,
+    130,
+    200.0,
+    149.6
+   ],
+   "floors": 4,
+   "style": "brick_red",
+   "ground": "office",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.32"
+   ],
+   "front": "S"
+  },
+  {
+   "id": "FE2N1",
+   "name": "Block FE2N 1",
+   "rect": [
+    113,
+    87.1,
+    137.2,
+    112
+   ],
+   "floors": 6,
+   "style": "precast",
+   "ground": "office",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.20"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "FE2N2",
+   "name": "Block FE2N 2",
+   "rect": [
+    137.2,
+    94.1,
+    160.4,
+    112
+   ],
+   "floors": 7,
+   "style": "painted_brick",
+   "ground": "office",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.38"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "FE2N3",
+   "name": "Block FE2N 3",
+   "rect": [
+    160.4,
+    87.3,
+    179.4,
+    112
+   ],
+   "floors": 5,
+   "style": "factory_brick",
+   "ground": "office",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.20"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "FE2N4",
+   "name": "Block FE2N 4",
+   "rect": [
+    179.4,
+    90.1,
+    200.0,
+    112
+   ],
+   "floors": 8,
+   "style": "plaster_grey",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.48"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "FE2W1",
+   "name": "Block FE2W 1",
+   "rect": [
+    113,
+    48,
+    132.4,
+    62.0
+   ],
+   "floors": 8,
+   "style": "plaster_beige",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.24"
+   ],
+   "front": "W"
+  },
+  {
+   "id": "FE2W2",
+   "name": "Block FE2W 2",
+   "rect": [
+    113,
+    62.0,
+    136.7,
+    84.3
+   ],
+   "floors": 9,
+   "style": "brick_dark",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.48"
+   ],
+   "front": "W"
+  },
+  {
+   "id": "FE2S1",
+   "name": "Block FE2S 1",
+   "rect": [
+    137.0,
+    48,
+    153.2,
+    67.9
+   ],
+   "floors": 9,
+   "style": "precast",
+   "ground": "residential_lobby",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.34"
+   ],
+   "front": "S"
+  },
+  {
+   "id": "FE2S2",
+   "name": "Block FE2S 2",
+   "rect": [
+    153.2,
+    48,
+    168.0,
+    67.7
+   ],
+   "floors": 9,
+   "style": "brick_red",
+   "ground": "residential_lobby",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.28"
+   ],
+   "front": "S"
+  },
+  {
+   "id": "FE2S3",
+   "name": "Block FE2S 3",
+   "rect": [
+    168.0,
+    48,
+    187.0,
+    70.9
+   ],
+   "floors": 6,
+   "style": "brick_red",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.36"
+   ],
+   "front": "S"
+  },
+  {
+   "id": "FE2S4",
+   "name": "Block FE2S 4",
+   "rect": [
+    187.0,
+    48,
+    200.0,
+    66.6
+   ],
+   "floors": 7,
+   "style": "brick_dark",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.43"
+   ],
+   "front": "S"
+  },
+  {
+   "id": "FE3N1",
+   "name": "Block FE3N 1",
+   "rect": [
+    113,
+    15.2,
+    136.8,
+    32
+   ],
+   "floors": 9,
+   "style": "plaster_beige",
+   "ground": "residential_lobby",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.31"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "FE3N2",
+   "name": "Block FE3N 2",
+   "rect": [
+    136.8,
+    9.2,
+    162.0,
+    32
+   ],
+   "floors": 9,
+   "style": "brick_red",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.22"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "FE3N3",
+   "name": "Block FE3N 3",
+   "rect": [
+    162.0,
+    13.8,
+    186.2,
+    32
+   ],
+   "floors": 5,
+   "style": "precast",
+   "ground": "office",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.49"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "FE3N4",
+   "name": "Block FE3N 4",
+   "rect": [
+    186.2,
+    11.0,
+    200.0,
+    32
+   ],
+   "floors": 7,
+   "style": "painted_brick",
+   "ground": "office",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.47"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "FE3W1",
+   "name": "Block FE3W 1",
+   "rect": [
+    113,
+    -42,
+    137.8,
+    -18.0
+   ],
+   "floors": 9,
+   "style": "plaster_beige",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.41"
+   ],
+   "front": "W"
+  },
+  {
+   "id": "FE3W2",
+   "name": "Block FE3W 2",
+   "rect": [
+    113,
+    -18.0,
+    133.3,
+    3.4
+   ],
+   "floors": 7,
+   "style": "brick_red",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.25"
+   ],
+   "front": "W"
+  },
+  {
+   "id": "FE3W3",
+   "name": "Block FE3W 3",
+   "rect": [
+    113,
+    5.4,
+    133.4,
+    15.0
+   ],
+   "floors": 4,
+   "style": "plaster_beige",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.35"
+   ],
+   "front": "W"
+  },
+  {
+   "id": "FE3S1",
+   "name": "Block FE3S 1",
+   "rect": [
+    138.0,
+    -42,
+    163.3,
+    -21.4
+   ],
+   "floors": 8,
+   "style": "brick_dark",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.43"
+   ],
+   "front": "S"
+  },
+  {
+   "id": "FE3S2",
+   "name": "Block FE3S 2",
+   "rect": [
+    163.3,
+    -42,
+    182.0,
+    -25.7
+   ],
+   "floors": 6,
+   "style": "plaster_beige",
+   "ground": "residential_lobby",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.16"
+   ],
+   "front": "S"
+  },
+  {
+   "id": "FE3S3",
+   "name": "Block FE3S 3",
+   "rect": [
+    182.0,
+    -42,
+    200.0,
+    -24.5
+   ],
+   "floors": 6,
+   "style": "painted_brick",
+   "ground": "office",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.42"
+   ],
+   "front": "S"
+  },
+  {
+   "id": "FE4N1",
+   "name": "Block FE4N 1",
+   "rect": [
+    113,
+    -83.2,
+    128.3,
+    -62
+   ],
+   "floors": 8,
+   "style": "plaster_grey",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.19"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "FE4N2",
+   "name": "Block FE4N 2",
+   "rect": [
+    128.3,
+    -87.0,
+    142.5,
+    -62
+   ],
+   "floors": 9,
+   "style": "plaster_grey",
+   "ground": "office",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.31"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "FE4N3",
+   "name": "Block FE4N 3",
+   "rect": [
+    142.5,
+    -80.0,
+    162.9,
+    -62
+   ],
+   "floors": 4,
+   "style": "brick_red",
+   "ground": "office",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.45"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "FE4N4",
+   "name": "Block FE4N 4",
+   "rect": [
+    162.9,
+    -83.7,
+    184.8,
+    -62
+   ],
+   "floors": 5,
+   "style": "plaster_beige",
+   "ground": "office",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.35"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "FE4N5",
+   "name": "Block FE4N 5",
+   "rect": [
+    184.8,
+    -86.3,
+    200.0,
+    -62
+   ],
+   "floors": 9,
+   "style": "plaster_grey",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.46"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "FE4W1",
+   "name": "Block FE4W 1",
+   "rect": [
+    113,
+    -132,
+    132.8,
+    -113.4
+   ],
+   "floors": 7,
+   "style": "brick_red",
+   "ground": "residential_lobby",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.31"
+   ],
+   "front": "W"
+  },
+  {
+   "id": "FE4W2",
+   "name": "Block FE4W 2",
+   "rect": [
+    113,
+    -113.4,
+    137.8,
+    -90.6
+   ],
+   "floors": 6,
+   "style": "plaster_grey",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.40"
+   ],
+   "front": "W"
+  },
+  {
+   "id": "FE4S1",
+   "name": "Block FE4S 1",
+   "rect": [
+    134.0,
+    -132,
+    158.8,
+    -113.6
+   ],
+   "floors": 4,
+   "style": "brick_dark",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.18"
+   ],
+   "front": "S"
+  },
+  {
+   "id": "FE4S2",
+   "name": "Block FE4S 2",
+   "rect": [
+    158.8,
+    -132,
+    173.8,
+    -110.5
+   ],
+   "floors": 7,
+   "style": "plaster_beige",
+   "ground": "residential_lobby",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.34"
+   ],
+   "front": "S"
+  },
+  {
+   "id": "FE4S3",
+   "name": "Block FE4S 3",
+   "rect": [
+    173.8,
+    -132,
+    200.0,
+    -110.4
+   ],
+   "floors": 5,
+   "style": "brick_red",
+   "ground": "residential_lobby",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.26"
+   ],
+   "front": "S"
+  },
+  {
+   "id": "FE5N1",
+   "name": "Block FE5N 1",
+   "rect": [
+    113,
+    -168.0,
+    130.1,
+    -148
+   ],
+   "floors": 9,
+   "style": "precast",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.22"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "FE5N2",
+   "name": "Block FE5N 2",
+   "rect": [
+    130.1,
+    -170.9,
+    150.4,
+    -148
+   ],
+   "floors": 5,
+   "style": "concrete_tile",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.20"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "FE5N3",
+   "name": "Block FE5N 3",
+   "rect": [
+    150.4,
+    -169.3,
+    165.1,
+    -148
+   ],
+   "floors": 7,
+   "style": "concrete_tile",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.44"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "FE5N4",
+   "name": "Block FE5N 4",
+   "rect": [
+    165.1,
+    -172.8,
+    181.8,
+    -148
+   ],
+   "floors": 5,
+   "style": "plaster_grey",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.32"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "FE5N5",
+   "name": "Block FE5N 5",
+   "rect": [
+    181.8,
+    -172.1,
+    200.0,
+    -148
+   ],
+   "floors": 9,
+   "style": "brick_dark",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.50"
+   ],
+   "front": "N"
+  },
+  {
+   "id": "FE5W1",
+   "name": "Block FE5W 1",
+   "rect": [
+    113,
+    -200,
+    129.2,
+    -176.9
+   ],
+   "floors": 4,
+   "style": "brick_dark",
+   "ground": "office",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.35"
+   ],
+   "front": "W"
+  },
+  {
+   "id": "NEEE1",
+   "name": "Block NEEE 1",
+   "rect": [
+    73.6,
+    130,
+    97,
+    148.9
+   ],
+   "floors": 5,
+   "style": "plaster_beige",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.36"
+   ],
+   "front": "E"
+  },
+  {
+   "id": "NEEE2",
+   "name": "Block NEEE 2",
+   "rect": [
+    80.8,
+    148.9,
+    97,
+    163.7
+   ],
+   "floors": 5,
+   "style": "plaster_grey",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.42"
+   ],
+   "front": "E"
+  },
+  {
+   "id": "NEEE3",
+   "name": "Block NEEE 3",
+   "rect": [
+    75.3,
+    163.7,
+    97,
+    183.6
+   ],
+   "floors": 5,
+   "style": "factory_brick",
+   "ground": "shop",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.42"
+   ],
+   "front": "E"
+  },
+  {
+   "id": "NEEE4",
+   "name": "Block NEEE 4",
+   "rect": [
+    75.2,
+    183.6,
+    97,
+    200.0
+   ],
+   "floors": 6,
+   "style": "brick_dark",
+   "ground": "office",
+   "sign": null,
+   "floor_h": 3.2,
+   "ground_h": 4.2,
+   "detail": "far",
+   "phase": "C2-3",
+   "access": "sealed",
+   "reason": "",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [
+    "broken_windows:0.49"
+   ],
+   "front": "E"
+  },
+  {
+   "id": "CI1",
+   "name": "Calder Institute - Lister Hall",
+   "rect": [
+    -60,
+    140,
+    -10,
+    178
+   ],
+   "floors": 9,
+   "style": "institute",
+   "ground": "institute",
+   "sign": null,
+   "floor_h": 3.8,
+   "ground_h": 5.0,
+   "detail": "mid",
+   "phase": "C2-1",
+   "access": "sealed",
+   "reason": "Institute campus sealed by the military (QZ Northgate); doors welded.",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [],
+   "front": "S"
+  },
+  {
+   "id": "CI2",
+   "name": "Calder Institute - Genesis Wing",
+   "rect": [
+    6,
+    146,
+    64,
+    186
+   ],
+   "floors": 12,
+   "style": "institute",
+   "ground": "institute",
+   "sign": null,
+   "floor_h": 3.8,
+   "ground_h": 5.0,
+   "detail": "mid",
+   "phase": "C2-1",
+   "access": "sealed",
+   "reason": "Sealed. The Genesis core is a Chapter 6 location.",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [],
+   "front": "S"
+  },
+  {
+   "id": "CI3",
+   "name": "Calder Institute - Annex",
+   "rect": [
+    -110,
+    136,
+    -66,
+    170
+   ],
+   "floors": 6,
+   "style": "institute",
+   "ground": "institute",
+   "sign": null,
+   "floor_h": 3.8,
+   "ground_h": 4.5,
+   "detail": "far",
+   "phase": "C2-1",
+   "access": "sealed",
+   "reason": "Sealed.",
+   "landmark": null,
+   "roof": "flat",
+   "features": [],
+   "damage": [],
+   "front": "S"
+  }
+ ],
+ "terrace": {
+  "id": "terrace",
+  "name": "Institute Terrace",
+  "rect": [
+   -40.0,
+   112.0,
+   40.0,
+   134.0
+  ],
+  "z": 4.5,
+  "steps": {
+   "rect": [
+    -12.0,
+    104.0,
+    12.0,
+    112.0
+   ],
+   "rise": 4.5
+  },
+  "podium": [
+   -40.0,
+   112.0,
+   40.0,
+   146.0
+  ],
+  "exit_kiosk": {
+   "name": "Service Stair B-4 (Site B emergency exit)",
+   "pos": [
+    -6.0,
+    128.5,
+    4.5
+   ],
+   "door_heading": 180.0,
+   "size": [
+    5.0,
+    5.5,
+    3.4
+   ]
+  },
+  "phase": "C2-1",
+  "note": "Elevated podium in front of the campus; the Site B emergency stair surfaces here. Overlooks Kessler Avenue to the south."
+ },
+ "checkpoint": {
+  "id": "qz_gate3",
+  "name": "QZ Northgate - Gate 3",
+  "rect": [
+   -12.0,
+   -62.0,
+   12.0,
+   -44.0
+  ],
+  "phase": "C2-1",
+  "note": "Military quarantine checkpoint across Kessler Avenue at Halden Street: concrete barriers, chain-link fence, sandbags, floodlights, a cargo truck and a decontamination tent. Overrun; the gate is chained. The way past it is C2-2."
+ },
+ "landmarks": [
+  {
+   "id": "exit",
+   "name": "Service Stair B-4",
+   "kind": "exit",
+   "pos": [
+    -6.0,
+    128.5,
+    4.5
+   ],
+   "phase": "C2-1"
+  },
+  {
+   "id": "pharmacy",
+   "name": "Northgate Pharmacy",
+   "kind": "pharmacy",
+   "building": "W4",
+   "phase": "C2-2"
+  },
+  {
+   "id": "supermarket",
+   "name": "Calder Fresh Market",
+   "kind": "supermarket",
+   "building": "E3",
+   "phase": "C2-2"
+  },
+  {
+   "id": "police",
+   "name": "Northgate Precinct",
+   "kind": "police_station",
+   "building": "E4",
+   "phase": "C2-2"
+  },
+  {
+   "id": "school",
+   "name": "Northgate Primary School",
+   "kind": "school",
+   "building": "SCH",
+   "phase": "C2-2"
+  },
+  {
+   "id": "parking",
+   "name": "Marlow Street Car Park (2 underground levels)",
+   "kind": "underground_parking",
+   "building": "CP",
+   "phase": "C2-2"
+  },
+  {
+   "id": "subway",
+   "name": "Northgate Station (Line 1)",
+   "kind": "subway_entrance",
+   "building": "STN",
+   "pos": [
+    71,
+    -66,
+    0
+   ],
+   "phase": "C2-2",
+   "note": "Chapter 2 objective."
+  },
+  {
+   "id": "checkpoint",
+   "name": "QZ Northgate - Gate 3",
+   "kind": "military_checkpoint",
+   "rect": [
+    -12.0,
+    -62.0,
+    12.0,
+    -44.0
+   ],
+   "phase": "C2-1"
+  },
+  {
+   "id": "triage",
+   "name": "Marlow Street triage station",
+   "kind": "medical_station",
+   "pos": [
+    6,
+    36,
+    0
+   ],
+   "phase": "C2-1"
+  },
+  {
+   "id": "roof_w6",
+   "name": "Ashcombe Mansions roof (fire escape)",
+   "kind": "rooftop_access",
+   "building": "W6",
+   "phase": "C2-2"
+  },
+  {
+   "id": "roof_e2",
+   "name": "Marrow Building roof (internal stair)",
+   "kind": "rooftop_access",
+   "building": "E2",
+   "phase": "C2-2"
+  },
+  {
+   "id": "roof_e5",
+   "name": "Tessaly rooftop camp",
+   "kind": "hidden_area",
+   "building": "E5",
+   "phase": "C2-2"
+  },
+  {
+   "id": "courtyard",
+   "name": "Arden courtyard (via Tanner's Lane)",
+   "kind": "hidden_area",
+   "pos": [
+    48,
+    84,
+    0
+   ],
+   "phase": "C2-2"
+  },
+  {
+   "id": "laundry_basement",
+   "name": "Brightwash basement",
+   "kind": "hidden_area",
+   "building": "W3",
+   "phase": "C2-2"
+  },
+  {
+   "id": "carpark_b2",
+   "name": "Car park level -2 maintenance room",
+   "kind": "hidden_area",
+   "building": "CP",
+   "phase": "C2-2"
+  }
+ ],
+ "playable": {
+  "C2-1": {
+   "rects": [
+    [
+     -40.0,
+     112.0,
+     40.0,
+     134.0
+    ],
+    [
+     -12.0,
+     104.0,
+     12.0,
+     112.0
+    ],
+    [
+     -12.0,
+     -44.0,
+     12.0,
+     104.0
+    ],
+    [
+     -12.0,
+     32.0,
+     12.0,
+     48.0
+    ]
+   ],
+   "blockers": [
+    {
+     "id": "marlow_w",
+     "rect": [
+      -20.0,
+      32.0,
+      -12.0,
+      48.0
+     ],
+     "why": "Marlow Street west: a burnt-out bus jammed across the road, wreckage piled behind it."
+    },
+    {
+     "id": "marlow_e",
+     "rect": [
+      12.0,
+      32.0,
+      20.0,
+      48.0
+     ],
+     "why": "Marlow Street east: military barrier line with chain-link fence."
+    },
+    {
+     "id": "tanners",
+     "rect": [
+      12.0,
+      72.0,
+      15.0,
+      76.0
+     ],
+     "why": "Tanner's Lane: a locked chain-link gate."
+    },
+    {
+     "id": "coopers",
+     "rect": [
+      -15.0,
+      6.0,
+      -12.0,
+      10.0
+     ],
+     "why": "Cooper's Row: a skip and a collapsed fire escape."
+    },
+    {
+     "id": "gate3",
+     "rect": [
+      -12.0,
+      -62.0,
+      12.0,
+      -44.0
+     ],
+     "why": "QZ Gate 3: chained gate, fence and barriers (the way past is C2-2)."
+    }
+   ]
+  }
+ },
+ "skyline": [
+  {
+   "id": "T0",
+   "pos": [
+    -74.3,
+    -939.8
+   ],
+   "size": [
+    25.6,
+    44.5
+   ],
+   "h": 82.8,
+   "broken": false,
+   "lean": 0.0,
+   "smoke": false
+  },
+  {
+   "id": "T1",
+   "pos": [
+    419.4,
+    -405.4
+   ],
+   "size": [
+    36.4,
+    38.0
+   ],
+   "h": 43.3,
+   "broken": true,
+   "lean": 1.6,
+   "smoke": true
+  },
+  {
+   "id": "T2",
+   "pos": [
+    308.2,
+    -622.8
+   ],
+   "size": [
+    28.2,
+    24.9
+   ],
+   "h": 101.0,
+   "broken": false,
+   "lean": 0.0,
+   "smoke": false
+  },
+  {
+   "id": "T3",
+   "pos": [
+    275.3,
+    -1345.6
+   ],
+   "size": [
+    32.0,
+    41.4
+   ],
+   "h": 87.6,
+   "broken": true,
+   "lean": 1.4,
+   "smoke": false
+  },
+  {
+   "id": "T4",
+   "pos": [
+    -97.8,
+    -625.4
+   ],
+   "size": [
+    28.9,
+    27.5
+   ],
+   "h": 117.0,
+   "broken": false,
+   "lean": 0.0,
+   "smoke": false
+  },
+  {
+   "id": "T5",
+   "pos": [
+    -922.9,
+    -1142.4
+   ],
+   "size": [
+    44.9,
+    23.4
+   ],
+   "h": 70.3,
+   "broken": false,
+   "lean": 0.0,
+   "smoke": false
+  },
+  {
+   "id": "T6",
+   "pos": [
+    -807.1,
+    -467.4
+   ],
+   "size": [
+    45.6,
+    24.9
+   ],
+   "h": 87.7,
+   "broken": true,
+   "lean": 0.6,
+   "smoke": false
+  },
+  {
+   "id": "T7",
+   "pos": [
+    -284.6,
+    -440.9
+   ],
+   "size": [
+    24.2,
+    36.0
+   ],
+   "h": 41.4,
+   "broken": true,
+   "lean": -0.0,
+   "smoke": false
+  },
+  {
+   "id": "T8",
+   "pos": [
+    -164.9,
+    -953.8
+   ],
+   "size": [
+    38.6,
+    24.4
+   ],
+   "h": 161.1,
+   "broken": true,
+   "lean": 0.9,
+   "smoke": false
+  },
+  {
+   "id": "T9",
+   "pos": [
+    -903.6,
+    -592.1
+   ],
+   "size": [
+    37.8,
+    25.9
+   ],
+   "h": 61.5,
+   "broken": false,
+   "lean": 0.0,
+   "smoke": false
+  },
+  {
+   "id": "T10",
+   "pos": [
+    516.9,
+    -311.0
+   ],
+   "size": [
+    40.3,
+    46.7
+   ],
+   "h": 58.9,
+   "broken": false,
+   "lean": 0.0,
+   "smoke": false
+  },
+  {
+   "id": "T11",
+   "pos": [
+    -732.6,
+    -477.7
+   ],
+   "size": [
+    39.5,
+    37.3
+   ],
+   "h": 102.0,
+   "broken": true,
+   "lean": -1.2,
+   "smoke": false
+  },
+  {
+   "id": "T12",
+   "pos": [
+    185.2,
+    -1008.3
+   ],
+   "size": [
+    32.5,
+    47.6
+   ],
+   "h": 158.7,
+   "broken": true,
+   "lean": 2.4,
+   "smoke": true
+  },
+  {
+   "id": "T13",
+   "pos": [
+    -105.1,
+    -762.0
+   ],
+   "size": [
+    33.5,
+    30.4
+   ],
+   "h": 90.5,
+   "broken": false,
+   "lean": 0.0,
+   "smoke": false
+  },
+  {
+   "id": "T14",
+   "pos": [
+    -1044.9,
+    -836.3
+   ],
+   "size": [
+    22.7,
+    42.3
+   ],
+   "h": 104.6,
+   "broken": false,
+   "lean": 0.0,
+   "smoke": false
+  },
+  {
+   "id": "T15",
+   "pos": [
+    337.0,
+    -720.0
+   ],
+   "size": [
+    41.2,
+    33.1
+   ],
+   "h": 77.2,
+   "broken": false,
+   "lean": 0.0,
+   "smoke": false
+  },
+  {
+   "id": "T16",
+   "pos": [
+    -197.3,
+    -918.8
+   ],
+   "size": [
+    44.4,
+    31.6
+   ],
+   "h": 166.6,
+   "broken": true,
+   "lean": 2.7,
+   "smoke": true
+  },
+  {
+   "id": "T17",
+   "pos": [
+    -1311.9,
+    -790.5
+   ],
+   "size": [
+    26.5,
+    46.6
+   ],
+   "h": 118.9,
+   "broken": false,
+   "lean": 0.0,
+   "smoke": false
+  },
+  {
+   "id": "T18",
+   "pos": [
+    -451.5,
+    -299.3
+   ],
+   "size": [
+    27.4,
+    32.1
+   ],
+   "h": 88.9,
+   "broken": false,
+   "lean": 0.0,
+   "smoke": false
+  },
+  {
+   "id": "T19",
+   "pos": [
+    -199.0,
+    -656.1
+   ],
+   "size": [
+    36.6,
+    25.6
+   ],
+   "h": 74.6,
+   "broken": false,
+   "lean": 0.0,
+   "smoke": false
+  },
+  {
+   "id": "T20",
+   "pos": [
+    226.2,
+    -555.6
+   ],
+   "size": [
+    33.7,
+    40.3
+   ],
+   "h": 139.2,
+   "broken": false,
+   "lean": 0.0,
+   "smoke": false
+  },
+  {
+   "id": "T21",
+   "pos": [
+    488.8,
+    -472.5
+   ],
+   "size": [
+    40.6,
+    42.1
+   ],
+   "h": 110.4,
+   "broken": false,
+   "lean": 0.0,
+   "smoke": false
+  },
+  {
+   "id": "T22",
+   "pos": [
+    -392.1,
+    -383.4
+   ],
+   "size": [
+    35.7,
+    26.5
+   ],
+   "h": 90.4,
+   "broken": true,
+   "lean": 2.2,
+   "smoke": true
+  },
+  {
+   "id": "T23",
+   "pos": [
+    -566.2,
+    -346.7
+   ],
+   "size": [
+    33.9,
+    36.5
+   ],
+   "h": 71.1,
+   "broken": true,
+   "lean": -0.1,
+   "smoke": false
+  },
+  {
+   "id": "T24",
+   "pos": [
+    124.2,
+    -1551.2
+   ],
+   "size": [
+    22.7,
+    47.8
+   ],
+   "h": 227.9,
+   "broken": false,
+   "lean": 0.0,
+   "smoke": false
+  },
+  {
+   "id": "T25",
+   "pos": [
+    57.4,
+    -1118.4
+   ],
+   "size": [
+    45.6,
+    23.7
+   ],
+   "h": 192.1,
+   "broken": false,
+   "lean": 0.0,
+   "smoke": false
+  },
+  {
+   "id": "T26",
+   "pos": [
+    -563.9,
+    -1182.6
+   ],
+   "size": [
+    40.7,
+    24.7
+   ],
+   "h": 130.6,
+   "broken": false,
+   "lean": 0.0,
+   "smoke": false
+  },
+  {
+   "id": "T27",
+   "pos": [
+    -26.5,
+    -1227.4
+   ],
+   "size": [
+    23.4,
+    37.7
+   ],
+   "h": 150.8,
+   "broken": false,
+   "lean": 0.0,
+   "smoke": false
+  },
+  {
+   "id": "T28",
+   "pos": [
+    -799.5,
+    -1156.5
+   ],
+   "size": [
+    41.0,
+    38.2
+   ],
+   "h": 117.8,
+   "broken": true,
+   "lean": 0.8,
+   "smoke": false
+  },
+  {
+   "id": "T29",
+   "pos": [
+    362.1,
+    -899.2
+   ],
+   "size": [
+    23.8,
+    26.9
+   ],
+   "h": 128.7,
+   "broken": true,
+   "lean": -3.5,
+   "smoke": true
+  },
+  {
+   "id": "T30",
+   "pos": [
+    -72.5,
+    -1115.8
+   ],
+   "size": [
+    22.7,
+    42.2
+   ],
+   "h": 138.4,
+   "broken": false,
+   "lean": 0.0,
+   "smoke": false
+  },
+  {
+   "id": "T31",
+   "pos": [
+    -1352.2,
+    -644.5
+   ],
+   "size": [
+    37.3,
+    47.4
+   ],
+   "h": 118.9,
+   "broken": false,
+   "lean": 0.0,
+   "smoke": false
+  },
+  {
+   "id": "T32",
+   "pos": [
+    -653.6,
+    -575.5
+   ],
+   "size": [
+    28.0,
+    42.3
+   ],
+   "h": 55.4,
+   "broken": true,
+   "lean": -3.1,
+   "smoke": true
+  },
+  {
+   "id": "T33",
+   "pos": [
+    1293.6,
+    -827.1
+   ],
+   "size": [
+    31.7,
+    41.3
+   ],
+   "h": 77.4,
+   "broken": false,
+   "lean": 0.0,
+   "smoke": false
+  },
+  {
+   "id": "T34",
+   "pos": [
+    -346.6,
+    -1169.8
+   ],
+   "size": [
+    28.1,
+    28.7
+   ],
+   "h": 134.5,
+   "broken": true,
+   "lean": -0.5,
+   "smoke": false
+  },
+  {
+   "id": "T35",
+   "pos": [
+    -488.9,
+    -328.6
+   ],
+   "size": [
+    42.8,
+    23.5
+   ],
+   "h": 60.1,
+   "broken": false,
+   "lean": 0.0,
+   "smoke": false
+  },
+  {
+   "id": "T36",
+   "pos": [
+    167.5,
+    -756.7
+   ],
+   "size": [
+    23.5,
+    29.2
+   ],
+   "h": 112.5,
+   "broken": false,
+   "lean": 0.0,
+   "smoke": false
+  },
+  {
+   "id": "T37",
+   "pos": [
+    1164.6,
+    -624.5
+   ],
+   "size": [
+    45.4,
+    46.2
+   ],
+   "h": 110.1,
+   "broken": false,
+   "lean": 0.0,
+   "smoke": false
+  },
+  {
+   "id": "T38",
+   "pos": [
+    474.8,
+    -336.8
+   ],
+   "size": [
+    30.3,
+    28.4
+   ],
+   "h": 88.3,
+   "broken": false,
+   "lean": 0.0,
+   "smoke": false
+  },
+  {
+   "id": "T39",
+   "pos": [
+    -483.7,
+    -1352.5
+   ],
+   "size": [
+    32.4,
+    27.4
+   ],
+   "h": 96.7,
+   "broken": false,
+   "lean": 0.0,
+   "smoke": false
+  },
+  {
+   "id": "T40",
+   "pos": [
+    275.7,
+    -1116.5
+   ],
+   "size": [
+    33.4,
+    26.8
+   ],
+   "h": 125.3,
+   "broken": true,
+   "lean": -2.6,
+   "smoke": true
+  },
+  {
+   "id": "T41",
+   "pos": [
+    -819.7,
+    -980.7
+   ],
+   "size": [
+    39.1,
+    25.6
+   ],
+   "h": 90.0,
+   "broken": true,
+   "lean": -0.4,
+   "smoke": false
+  },
+  {
+   "id": "T42",
+   "pos": [
+    819.8,
+    -1222.9
+   ],
+   "size": [
+    41.1,
+    27.5
+   ],
+   "h": 91.8,
+   "broken": true,
+   "lean": -3.8,
+   "smoke": false
+  },
+  {
+   "id": "T43",
+   "pos": [
+    -97.4,
+    -1472.8
+   ],
+   "size": [
+    30.4,
+    43.7
+   ],
+   "h": 168.5,
+   "broken": true,
+   "lean": 1.7,
+   "smoke": true
+  },
+  {
+   "id": "T44",
+   "pos": [
+    40.6,
+    -615.5
+   ],
+   "size": [
+    22.3,
+    45.9
+   ],
+   "h": 89.3,
+   "broken": true,
+   "lean": -2.7,
+   "smoke": true
+  },
+  {
+   "id": "T45",
+   "pos": [
+    1063.8,
+    -1170.2
+   ],
+   "size": [
+    38.9,
+    32.3
+   ],
+   "h": 111.1,
+   "broken": false,
+   "lean": 0.0,
+   "smoke": false
+  },
+  {
+   "id": "S0",
+   "pos": [
+    438.7,
+    387.6
+   ],
+   "size": [
+    44.4,
+    40.8
+   ],
+   "h": 22.3,
+   "broken": false,
+   "lean": 0.0,
+   "smoke": false
+  },
+  {
+   "id": "S4",
+   "pos": [
+    -309.0,
+    -135.6
+   ],
+   "size": [
+    49.2,
+    64.6
+   ],
+   "h": 31.6,
+   "broken": false,
+   "lean": 0.0,
+   "smoke": false
+  },
+  {
+   "id": "S5",
+   "pos": [
+    -332.2,
+    510.7
+   ],
+   "size": [
+    40.9,
+    35.7
+   ],
+   "h": 25.7,
+   "broken": false,
+   "lean": 0.0,
+   "smoke": false
+  },
+  {
+   "id": "S10",
+   "pos": [
+    65.5,
+    393.6
+   ],
+   "size": [
+    61.1,
+    56.8
+   ],
+   "h": 16.5,
+   "broken": false,
+   "lean": 0.0,
+   "smoke": false
+  },
+  {
+   "id": "S11",
+   "pos": [
+    305.3,
+    270.7
+   ],
+   "size": [
+    51.7,
+    66.1
+   ],
+   "h": 19.6,
+   "broken": false,
+   "lean": 0.0,
+   "smoke": false
+  },
+  {
+   "id": "S12",
+   "pos": [
+    558.3,
+    170.5
+   ],
+   "size": [
+    46.9,
+    63.9
+   ],
+   "h": 40.0,
+   "broken": false,
+   "lean": 0.0,
+   "smoke": false
+  },
+  {
+   "id": "S13",
+   "pos": [
+    -232.2,
+    547.6
+   ],
+   "size": [
+    49.8,
+    32.4
+   ],
+   "h": 35.0,
+   "broken": false,
+   "lean": 0.0,
+   "smoke": false
+  },
+  {
+   "id": "S17",
+   "pos": [
+    -80.8,
+    352.3
+   ],
+   "size": [
+    44.2,
+    65.5
+   ],
+   "h": 34.0,
+   "broken": false,
+   "lean": 0.0,
+   "smoke": false
+  },
+  {
+   "id": "S18",
+   "pos": [
+    -76.9,
+    391.5
+   ],
+   "size": [
+    51.2,
+    67.3
+   ],
+   "h": 28.0,
+   "broken": false,
+   "lean": 0.0,
+   "smoke": false
+  },
+  {
+   "id": "S19",
+   "pos": [
+    -606.1,
+    -331.2
+   ],
+   "size": [
+    36.9,
+    32.3
+   ],
+   "h": 36.2,
+   "broken": false,
+   "lean": 0.0,
+   "smoke": false
+  },
+  {
+   "id": "S21",
+   "pos": [
+    -378.0,
+    215.0
+   ],
+   "size": [
+    35.2,
+    41.9
+   ],
+   "h": 14.9,
+   "broken": false,
+   "lean": 0.0,
+   "smoke": false
+  },
+  {
+   "id": "S24",
+   "pos": [
+    102.6,
+    380.4
+   ],
+   "size": [
+    35.8,
+    53.0
+   ],
+   "h": 19.2,
+   "broken": false,
+   "lean": 0.0,
+   "smoke": false
+  }
+ ],
+ "smoke": [
+  {
+   "pos": [
+    419.4,
+    -405.4,
+    34.64
+   ],
+   "scale": 40.8
+  },
+  {
+   "pos": [
+    185.2,
+    -1008.3,
+    126.96
+   ],
+   "scale": 69.7
+  },
+  {
+   "pos": [
+    -197.3,
+    -918.8,
+    133.28
+   ],
+   "scale": 71.7
+  },
+  {
+   "pos": [
+    -392.1,
+    -383.4,
+    72.32000000000001
+   ],
+   "scale": 52.6
+  },
+  {
+   "pos": [
+    362.1,
+    -899.2,
+    102.96
+   ],
+   "scale": 62.2
+  },
+  {
+   "pos": [
+    -653.6,
+    -575.5,
+    44.32
+   ],
+   "scale": 43.9
+  },
+  {
+   "pos": [
+    275.7,
+    -1116.5,
+    100.24000000000001
+   ],
+   "scale": 61.3
+  },
+  {
+   "pos": [
+    -97.4,
+    -1472.8,
+    134.8
+   ],
+   "scale": 72.1
+  },
+  {
+   "pos": [
+    40.6,
+    -615.5,
+    71.44
+   ],
+   "scale": 52.3
+  },
+  {
+   "pos": [
+    24.0,
+    -30.0,
+    15.5
+   ],
+   "scale": 6.0,
+   "local": true
+  },
+  {
+   "pos": [
+    -150.0,
+    60.0,
+    4.0
+   ],
+   "scale": 18.0
+  },
+  {
+   "pos": [
+    150.0,
+    -95.0,
+    6.0
+   ],
+   "scale": 22.0
+  },
+  {
+   "pos": [
+    -70.0,
+    -175.0,
+    8.0
+   ],
+   "scale": 20.0
+  }
+ ],
+ "milestones": {
+  "C2-1": "Master plan, surface exit cinematic, first playable street (terrace + Kessler Avenue to Gate 3).",
+  "C2-2": "District architecture, side streets and alleys, 6+ interiors (pharmacy, supermarket, police, school, car park, laundromat), subway entrance.",
+  "C2-3": "Environment assets, lighting, atmosphere, destruction across the district; far blocks detailed.",
+  "C2-4": "Infected population, exploration and resources, Chapter 2 narrative and horror events.",
+  "C2-5": "Integration, optimisation, regression, showcase."
+ },
+ "objective": {
+  "id": "reach_subway",
+  "text": "Reach the subway entrance.",
+  "target": "subway"
+ }
+}
