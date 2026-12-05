@@ -1,30 +1,134 @@
 {
  "tolerance_mm": 1.5,
- "step": 5,
+ "step": 1,
  "clips": {
   "Idle": {
-   "frames_checked": 19,
-   "A_worst_mm": 16.46,
-   "A_worst_frame": 40,
-   "A_frames_bad": 14,
-   "B_worst_mm": 11.57,
-   "B_worst_frame": 80,
-   "B_frames_bad": 19,
+   "frames_checked": 91,
+   "A_worst_mm": 6.63,
+   "A_worst_frame": 11,
+   "A_frames_bad": 22,
+   "B_worst_mm": 10.96,
+   "B_worst_frame": 52,
+   "B_frames_bad": 91,
    "A_by_garment_mm": {
-    "Jeans": 16.46,
-    "Jacket": 4.26
+    "Jeans": 6.63
    }
   },
   "Walk": {
-   "frames_checked": 7,
-   "A_worst_mm": 14.5,
+   "frames_checked": 31,
+   "A_worst_mm": 3.81,
    "A_worst_frame": 15,
-   "A_frames_bad": 6,
-   "B_worst_mm": 8.46,
-   "B_worst_frame": 5,
-   "B_frames_bad": 7,
+   "A_frames_bad": 1,
+   "B_worst_mm": 10.47,
+   "B_worst_frame": 16,
+   "B_frames_bad": 31,
    "A_by_garment_mm": {
-    "Jeans": 14.5
+    "Jacket": 3.81
+   }
+  },
+  "Run": {
+   "frames_checked": 21,
+   "A_worst_mm": 25.31,
+   "A_worst_frame": 5,
+   "A_frames_bad": 19,
+   "B_worst_mm": 8.45,
+   "B_worst_frame": 1,
+   "B_frames_bad": 21,
+   "A_by_garment_mm": {
+    "Jacket": 25.31,
+    "Jeans": 2.95
+   }
+  },
+  "CrouchIdle": {
+   "frames_checked": 91,
+   "A_worst_mm": 24.6,
+   "A_worst_frame": 66,
+   "A_frames_bad": 91,
+   "B_worst_mm": 7.87,
+   "B_worst_frame": 38,
+   "B_frames_bad": 91,
+   "A_by_garment_mm": {
+    "Jacket": 24.6,
+    "Jeans": 2.23
+   }
+  },
+  "CrouchWalk": {
+   "frames_checked": 37,
+   "A_worst_mm": 3.12,
+   "A_worst_frame": 13,
+   "A_frames_bad": 7,
+   "B_worst_mm": 10.84,
+   "B_worst_frame": 10,
+   "B_frames_bad": 37,
+   "A_by_garment_mm": {
+    "Jeans": 3.12
+   }
+  },
+  "LookBack": {
+   "frames_checked": 76,
+   "A_worst_mm": 21.61,
+   "A_worst_frame": 16,
+   "A_frames_bad": 63,
+   "B_worst_mm": 11.45,
+   "B_worst_frame": 2,
+   "B_frames_bad": 76,
+   "A_by_garment_mm": {
+    "Jeans": 21.61
+   }
+  },
+  "OpenDoor": {
+   "frames_checked": 46,
+   "A_worst_mm": 0.0,
+   "A_worst_frame": null,
+   "A_frames_bad": 0,
+   "B_worst_mm": 10.27,
+   "B_worst_frame": 39,
+   "B_frames_bad": 46,
+   "A_by_garment_mm": {}
+  },
+  "PickUp": {
+   "frames_checked": 55,
+   "A_worst_mm": 20.88,
+   "A_worst_frame": 48,
+   "A_frames_bad": 26,
+   "B_worst_mm": 9.75,
+   "B_worst_frame": 0,
+   "B_frames_bad": 55,
+   "A_by_garment_mm": {
+    "Jeans": 3.31,
+    "Jacket": 20.88
+   }
+  },
+  "CurtainPull": {
+   "frames_checked": 43,
+   "A_worst_mm": 0.0,
+   "A_worst_frame": null,
+   "A_frames_bad": 0,
+   "B_worst_mm": 10.91,
+   "B_worst_frame": 22,
+   "B_frames_bad": 43,
+   "A_by_garment_mm": {}
+  },
+  "HoldPhone": {
+   "frames_checked": 91,
+   "A_worst_mm": 0.0,
+   "A_worst_frame": null,
+   "A_frames_bad": 0,
+   "B_worst_mm": 11.04,
+   "B_worst_frame": 43,
+   "B_frames_bad": 91,
+   "A_by_garment_mm": {}
+  },
+  "FearStartle": {
+   "frames_checked": 55,
+   "A_worst_mm": 20.7,
+   "A_worst_frame": 25,
+   "A_frames_bad": 50,
+   "B_worst_mm": 11.08,
+   "B_worst_frame": 1,
+   "B_frames_bad": 55,
+   "A_by_garment_mm": {
+    "Jacket": 20.7
    }
   }
  }
