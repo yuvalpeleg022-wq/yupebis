@@ -10,9 +10,9 @@
    "snapped": 328,
    "drape": {
     "frames": 48,
-    "seconds": 28.2,
+    "seconds": 22.4,
     "moved_mm_mean": 10.3,
-    "moved_mm_max": 29.8
+    "moved_mm_max": 29.9
    }
   },
   "components_after": 1,
@@ -39,14 +39,14 @@
    7.128
   ],
   "jag_mm_p95_after_retopo": [
-   6.682,
-   2.215,
-   5.209
+   2.017,
+   5.209,
+   6.682
   ],
-  "seconds": 51.0,
+  "seconds": 44.9,
   "construction": {
    "collar_faces": 384,
-   "rib_faces": 788,
+   "rib_faces": 786,
    "tape_faces": 105,
    "zip_teeth": 255,
    "stitch_segments": 501,
@@ -66,12 +66,12 @@
    "snapped": 186,
    "drape": {
     "frames": 48,
-    "seconds": 29.7,
-    "moved_mm_mean": 22.7,
-    "moved_mm_max": 91.2
+    "seconds": 24.6,
+    "moved_mm_mean": 23.3,
+    "moved_mm_max": 92.7
    },
    "waistband_faces": 330,
-   "stitch_segments": 614,
+   "stitch_segments": 623,
    "belt_loops": 5
   },
   "manifold": {
@@ -93,16 +93,16 @@
   },
   "jag_mm_p90": [
    2.155,
-   2.273,
-   1.252
+   1.252,
+   2.273
   ],
   "tris": {
    "Jeans": 26916,
-   "Jeans_Stitches": 15296,
+   "Jeans_Stitches": 15432,
    "Jeans_Rivets": 252,
    "Jeans_BeltLoops": 60
   },
-  "seconds": 48.8
+  "seconds": 42.9
  },
  "removed_hidden_objects": [
   "Button_0",
