@@ -285,8 +285,8 @@ def hair_material():
     nm = nt.nodes.new("ShaderNodeNormalMap")
     nt.links.new(nimg.outputs["Color"], nm.inputs["Color"])
     nt.links.new(nm.outputs["Normal"], b.inputs["Normal"])
-    oimg = nt.nodes.new("ShaderNodeTexImage")             # root-to-tip occlusion -> glTF occlusionTexture
-    oimg.image = bpy.data.images.load(str(d / "occlusion.png"))
+    oimg = nt.nodes.new("ShaderNodeTexImage")             # ORM: R occlusion, G roughness, B metallic (one texture)
+    oimg.image = bpy.data.images.load(str(d / "orm.png"))
     oimg.image.colorspace_settings.name = "Non-Color"
     grp = bpy.data.node_groups.get("glTF Material Output")
     if grp is None:
@@ -297,7 +297,8 @@ def hair_material():
     sep = nt.nodes.new("ShaderNodeSeparateColor")
     nt.links.new(oimg.outputs["Color"], sep.inputs["Color"])
     nt.links.new(sep.outputs[0], gn.inputs["Occlusion"])
-    b.inputs["Roughness"].default_value = 0.42
+    nt.links.new(sep.outputs[1], b.inputs["Roughness"])
+    nt.links.new(sep.outputs[2], b.inputs["Metallic"])
     b.inputs["Specular IOR Level"].default_value = 0.5
     m.use_backface_culling = False
     m.diffuse_color = (0.08, 0.055, 0.04, 1)

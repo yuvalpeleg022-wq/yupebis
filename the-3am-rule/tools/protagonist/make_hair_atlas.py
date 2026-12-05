@@ -60,7 +60,12 @@ def main():
     # open. Without it the image-based specular off bright sky turns dark-brown cards silver in-engine (measured).
     v = 1.0 - (np.arange(H) + 0.5) / H                    # PNG row 0 is the tip (v = 1)
     occ = (255 * (0.15 + 0.75 * v ** 0.7)).astype(np.uint8)
-    Image.fromarray(np.repeat(np.repeat(occ[:, None, None], 8, 1), 3, 2)).save(out / "occlusion.png")
+    # packed ORM (R occlusion, G roughness 0.42, B metallic 0): simplepbr reads occlusion only from the R channel of
+    # the metallic-roughness texture, so a separate occlusion map is ignored in-engine
+    orm = np.zeros((H, 8, 3), np.uint8)
+    orm[..., 0] = occ[:, None]
+    orm[..., 1] = int(round(0.42 * 255))
+    Image.fromarray(orm).save(out / "orm.png")
     a = np.array(col.resize((W, H), Image.BOX))[..., 3]
     print('@@JSON@@{"ok": true, "size": [%d, %d], "coverage": %.3f}' % (W, H, (a > 100).mean()))
 

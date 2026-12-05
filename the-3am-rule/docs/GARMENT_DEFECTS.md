@@ -49,3 +49,39 @@ zipped build. The v1 shoes and socks are kept.
   simulated per frame. No runtime cloth in Panda3D.
 - Pocket openings are stitch lines on a continuous surface. There is no actual pocket bag or opening depth.
 - Workbench QA shading only. In-engine BEFORE/AFTER images are the reference for the review.
+
+## 4. Frame-by-frame intersection check in motion (`tools/qa/clip_intersections.py`, every frame of every clip)
+
+Two measures, each with a 1.5 mm tolerance:
+- **A**: garment outer shell more than 1.5 mm inside *visible* skin (collar into neck, cuff into wrist, hand into hip).
+- **B**: jeans more than 1.5 mm outside the jacket, measured above the hem.
+
+Penetration into masked (hidden) skin cannot be seen, so it is not counted.
+
+| Clip | A worst (mm) | A worst, before fixes | B worst (mm) |
+|---|---|---|---|
+| Idle | 8.9 (fingertips on jeans) | 22.6 | 11.0 |
+| Walk | 0.0 | 23.5 | 10.3 |
+| Run | 17.1 (left cuff) | 25.3 | 8.5 |
+| CrouchIdle | 15.4 (left cuff) | 24.6 | 7.9 |
+| CrouchWalk | 3.4 | 18.5 | 11.0 |
+| LookBack | 18.0 (right hand into hip during the turn) | 22.2 | 11.2 |
+| OpenDoor | 2.0 | 19.8 | 11.3 |
+| PickUp | 3.3 | 27.2 | 10.1 |
+| CurtainPull | 3.5 | 27.2 | 11.4 |
+| HoldPhone | 0.0 | 17.8 | 11.0 |
+| FearStartle | 14.0 (left cuff) | 27.2 | 9.0 |
+
+The "before fixes" column is the first correct run of the checker on the v2 garments.
+
+Fixes applied:
+- Arm pull-in reduced from 25° to 19.5°. The v1 angle drove the hands into v2's looser garments.
+- No inward hand twist.
+- Jacket hand and finger weights moved onto the distal forearm, so the cuff follows the forearm.
+- Relaxed finger cascade.
+- LookBack arm clearance.
+
+Still failing (open defects):
+- **Left cuff (Run, CrouchIdle, FearStartle):** the rim pinches into the wrist by 14–17 mm at full elbow flexion. Three vertices on the cuff rim are affected.
+- **LookBack:** the right hand meets the hip during the torso twist.
+- **B in every clip:** the jeans waistband sits up to 11 mm outside the jacket's gathered rib hem band. It is not visible at the shot angles, but is measurable.
