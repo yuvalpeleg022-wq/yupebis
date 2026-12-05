@@ -1244,7 +1244,7 @@ def main():
     for m in masks:
         m.show_viewport = True
     for o in list(bpy.data.objects):
-        if o.name in ("EaseVolume", "CollisionProxy"):
+        if o.name.startswith(("EaseVolume", "CollisionProxy")):
             bpy.data.objects.remove(o)
     bpy.ops.file.pack_all()
     bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / "build/protagonist/outfit_v2.blend"))

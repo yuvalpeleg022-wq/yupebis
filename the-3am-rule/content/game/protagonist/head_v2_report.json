@@ -1,0 +1,37 @@
+{
+ "eyes": {
+  "eye_faces": 247,
+  "roughness": 0.06,
+  "texels": 11184
+ },
+ "iris_match": {
+  "texels": 1897,
+  "gain": [
+   0.989,
+   1.196,
+   1.061
+  ]
+ },
+ "hair_grown_verts": 101,
+ "scalp": {
+  "hair_verts": 6741,
+  "moved_mm_mean": 13.1,
+  "moved_mm_max": 43.3,
+  "skull_centre": [
+   0.0,
+   -0.012000000104308128,
+   1.6679999828338623
+  ],
+  "skull_radii": [
+   0.08100000023841858,
+   0.0989999994635582,
+   0.1080000028014183
+  ],
+  "matte_faces": 13524
+ },
+ "cards": {
+  "faces": 15000,
+  "tris": 30000
+ },
+ "seconds": 64.0
+}
