@@ -41,12 +41,14 @@ def main():
     ap.add_argument("--tod", default="day")
     ap.add_argument("--rain", action="store_true")
     ap.add_argument("--preset", default="medium")
+    ap.add_argument("--glb", default="content/game/protagonist/protagonist.glb")
+    ap.add_argument("--tag", default="", help="file-name prefix, e.g. before / after")
     a = ap.parse_args()
     args = argparse.Namespace(mode="shots", preset=a.preset, tod=a.tod, rain=a.rain, shots="", out="",
                               exposure=None, offscreen=True, seconds=1, frames=1)
     base, preset, st, stats = app.build(args)
     from direct.actor.Actor import Actor
-    act = Actor(p3d.Filename.from_os_specific(str(ROOT / "content/game/protagonist/protagonist.glb")))
+    act = Actor(p3d.Filename.from_os_specific(str(ROOT / a.glb)))
     act.reparent_to(base.render)
     me = app.lot_by_number(st, 1104)
     S = st.L["section"]
@@ -66,6 +68,9 @@ def main():
         "face_front": ("Idle", 20, (x, y - 0.8, z(1.66)), (x, y, z(1.64)), 30),
         "face_34": ("Idle", 20, (x + 0.6, y - 0.6, z(1.66)), (x, y, z(1.64)), 30),
         "hands": ("Idle", 20, (x + 0.2, y - 1.1, z(0.95)), (x, y, z(0.85)), 34),
+        "collar": ("Idle", 20, (x + 0.35, y - 0.75, z(1.52)), (x, y, z(1.45)), 30),
+        "chest_shoulder": ("Idle", 20, (x - 0.55, y - 1.0, z(1.35)), (x, y, z(1.28)), 34),
+        "jeans_shoes": ("Idle", 20, (x + 0.6, y - 1.6, z(0.55)), (x, y, z(0.45)), 38),
     }
     done = {}
     for n, (clip, f, pos, at, fov) in shots.items():
@@ -73,7 +78,7 @@ def main():
         app.look(base, pos, at, fov)
         for _ in range(3):
             base.task_mgr.step()
-        p = out / f"{a.tod}{'_rain' if a.rain else ''}_{n}.png"
+        p = out / f"{a.tag + '_' if a.tag else ''}{a.tod}{'_rain' if a.rain else ''}_{n}.png"
         base.graphicsEngine.render_frame()
         base.win.save_screenshot(p3d.Filename.from_os_specific(str(p)))
         done[n] = str(p.relative_to(ROOT))

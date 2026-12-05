@@ -1,0 +1,31 @@
+{
+ "tolerance_mm": 1.5,
+ "step": 5,
+ "clips": {
+  "Idle": {
+   "frames_checked": 19,
+   "A_worst_mm": 16.46,
+   "A_worst_frame": 40,
+   "A_frames_bad": 14,
+   "B_worst_mm": 11.57,
+   "B_worst_frame": 80,
+   "B_frames_bad": 19,
+   "A_by_garment_mm": {
+    "Jeans": 16.46,
+    "Jacket": 4.26
+   }
+  },
+  "Walk": {
+   "frames_checked": 7,
+   "A_worst_mm": 14.5,
+   "A_worst_frame": 15,
+   "A_frames_bad": 6,
+   "B_worst_mm": 8.46,
+   "B_worst_frame": 5,
+   "B_frames_bad": 7,
+   "A_by_garment_mm": {
+    "Jeans": 14.5
+   }
+  }
+ }
+}

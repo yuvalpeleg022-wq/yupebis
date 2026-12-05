@@ -285,6 +285,18 @@ def hair_material():
     nm = nt.nodes.new("ShaderNodeNormalMap")
     nt.links.new(nimg.outputs["Color"], nm.inputs["Color"])
     nt.links.new(nm.outputs["Normal"], b.inputs["Normal"])
+    oimg = nt.nodes.new("ShaderNodeTexImage")             # root-to-tip occlusion -> glTF occlusionTexture
+    oimg.image = bpy.data.images.load(str(d / "occlusion.png"))
+    oimg.image.colorspace_settings.name = "Non-Color"
+    grp = bpy.data.node_groups.get("glTF Material Output")
+    if grp is None:
+        grp = bpy.data.node_groups.new("glTF Material Output", "ShaderNodeTree")
+        grp.interface.new_socket("Occlusion", in_out="INPUT", socket_type="NodeSocketFloat")
+    gn = nt.nodes.new("ShaderNodeGroup")
+    gn.node_tree = grp
+    sep = nt.nodes.new("ShaderNodeSeparateColor")
+    nt.links.new(oimg.outputs["Color"], sep.inputs["Color"])
+    nt.links.new(sep.outputs[0], gn.inputs["Occlusion"])
     b.inputs["Roughness"].default_value = 0.42
     b.inputs["Specular IOR Level"].default_value = 0.5
     m.use_backface_culling = False

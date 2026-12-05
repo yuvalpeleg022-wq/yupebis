@@ -99,13 +99,18 @@ class Poser:
 
 
 # ---------------------------------------------------------------- shared posture pieces
+ARM_IN = 19.5     # deg from the A-pose. v1 (tight garments): 25. v2 jacket/jeans have real ease, and 25 put the hands
+                  # 17-22 mm into the jacket hem and jeans hips (tools/qa/clip_intersections.py). 19 read as flared.
+HAND_IN = 0.0     # was -8 (palm turned into the thigh)
+
+
 def arms_down(P, swing_l=0.0, swing_r=0.0, elbow=12.0, relax=1.0):
     """Arms from the A-pose to hanging at the sides; swing (+ forward) in degrees; elbow bend forward."""
     for s, sg, sw in (("L", 1, swing_l), ("R", -1, swing_r)):
-        P.turn(f"upper_arm_fk.{s}", (0, 1, 0), sg * 25.0 * relax)          # bring the arm in to the body (QA: 19 left the arms flared)
+        P.turn(f"upper_arm_fk.{s}", (0, 1, 0), sg * ARM_IN * relax)        # bring the arm in to the body
         P.turn(f"upper_arm_fk.{s}", (1, 0, 0), -sw)                        # swing forward = toward -Y
         P.turn(f"forearm_fk.{s}", (1, 0, 0), -(elbow + max(0.0, sw) * 0.5))
-        P.turn(f"hand_fk.{s}", (0, 0, 1), sg * -8.0)
+        P.turn(f"hand_fk.{s}", (0, 0, 1), sg * HAND_IN)
 
 
 def fingers_curl(P, amt=20.0, side="LR"):

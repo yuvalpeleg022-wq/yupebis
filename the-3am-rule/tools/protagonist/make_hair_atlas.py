@@ -56,6 +56,11 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     col.resize((W, H), Image.BOX).save(out / "basecolor.png")
     nrm.resize((W, H), Image.BOX).save(out / "normal.png")
+    # occlusion (glTF occlusionTexture, R): roots sit under the hair above them and get little sky light; tips are
+    # open. Without it the image-based specular off bright sky turns dark-brown cards silver in-engine (measured).
+    v = 1.0 - (np.arange(H) + 0.5) / H                    # PNG row 0 is the tip (v = 1)
+    occ = (255 * (0.15 + 0.75 * v ** 0.7)).astype(np.uint8)
+    Image.fromarray(np.repeat(np.repeat(occ[:, None, None], 8, 1), 3, 2)).save(out / "occlusion.png")
     a = np.array(col.resize((W, H), Image.BOX))[..., 3]
     print('@@JSON@@{"ok": true, "size": [%d, %d], "coverage": %.3f}' % (W, H, (a > 100).mean()))
 
