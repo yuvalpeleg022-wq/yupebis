@@ -113,6 +113,11 @@ def arms_down(P, swing_l=0.0, swing_r=0.0, elbow=12.0, relax=1.0):
         P.turn(f"hand_fk.{s}", (0, 0, 1), sg * HAND_IN)
 
 
+CURL_K = {"f_index.01": 0.8, "f_middle.01": 1.0, "f_ring.01": 1.15, "f_pinky.01": 1.3, "thumb.01": 0.35}
+# a relaxed hand curls progressively more toward the pinky (cascade); the even 22 deg curl read as a flat, splayed,
+# reaching hand in-engine
+
+
 def fingers_curl(P, amt=20.0, side="LR"):
     """Curl through the Rigify finger masters (local X curls the whole finger); thumb at 40 %."""
     from mathutils import Quaternion
@@ -121,7 +126,7 @@ def fingers_curl(P, amt=20.0, side="LR"):
             b = P.pb.get(f"{f.replace('.01', '')}.01_master.{sd}")
             if b is None:
                 continue
-            k = 0.4 if f.startswith("thumb") else 1.0
+            k = CURL_K[f]
             b.rotation_quaternion = Quaternion((1, 0, 0), math.radians(amt * k))
     bpy.context.view_layer.update()
 
@@ -196,7 +201,7 @@ def idle(P, f, n):
     for s in ("L", "R"):
         P.place(f"foot_ik.{s}", foot_rest(P, s))
     arms_down(P, swing_l=1.5 * br, swing_r=1.5 * br, elbow=14.0)
-    fingers_curl(P, 22.0)
+    fingers_curl(P, 38.0)
 
 
 def crouch_idle(P, f, n):
@@ -210,7 +215,7 @@ def crouch_idle(P, f, n):
         b = foot_rest(P, s)
         P.place(f"foot_ik.{s}", (b.x + sg * 0.05, b.y + (0.10 if s == "R" else -0.08), b.z))
     arms_down(P, 25.0, 25.0, elbow=45.0)
-    fingers_curl(P, 25.0)
+    fingers_curl(P, 32.0)
 
 
 def look_back(P, f, n):
@@ -227,7 +232,7 @@ def look_back(P, f, n):
     P.turn("shoulder.R", (0, 1, 0), -5.0 * a)
     for s in ("L", "R"):
         P.place(f"foot_ik.{s}", foot_rest(P, s))
-    arms_down(P, -6.0 * a, 4.0 * a, elbow=16.0)
+    arms_down(P, -6.0 * a, 4.0 * a, elbow=16.0, relax=0.85)   # torso twist brings the hip into the hand
     fingers_curl(P, 30.0 * a + 18.0)
 
 
@@ -249,7 +254,7 @@ def reach(P, f, n, kind):
         P.turn("forearm_fk.R", (1, 0, 0), -30.0 * a + 25.0 * push)
         P.turn("hand_fk.R", (0, 1, 0), 35.0 * smooth((t - 0.35) / 0.15) * a)   # turn the handle
         fingers_curl(P, 55.0 * a, "R")
-        fingers_curl(P, 20.0, "L")
+        fingers_curl(P, 32.0, "L")
     elif kind == "pickup":     # crouch, reach to the floor in front, stand up holding it
         a = smooth(t / 0.45) * (1 - smooth((t - 0.6) / 0.4))
         P.move("torso", (0, 0.09 * a, -0.40 * a))
@@ -264,7 +269,7 @@ def reach(P, f, n, kind):
         P.turn("forearm_fk.R", (1, 0, 0), -10.0 * a)
         grip = smooth((t - 0.42) / 0.08)
         fingers_curl(P, 20.0 + 45.0 * grip, "R")
-        fingers_curl(P, 20.0, "L")
+        fingers_curl(P, 32.0, "L")
         if t > 0.6:            # bring the object up in front of the chest
             u = smooth((t - 0.6) / 0.4)
             P.turn("upper_arm_fk.R", (1, 0, 0), -25.0 * u)
@@ -280,7 +285,7 @@ def reach(P, f, n, kind):
         P.turn("upper_arm_fk.R", (0, 0, 1), (25.0 - 55.0 * sweep) * a)
         P.turn("forearm_fk.R", (1, 0, 0), -25.0 * a)
         fingers_curl(P, 20.0 + 50.0 * smooth((t - 0.28) / 0.08) * a, "R")
-        fingers_curl(P, 20.0, "L")
+        fingers_curl(P, 32.0, "L")
 
 
 def hold_phone(P, f, n):

@@ -853,9 +853,11 @@ def mat_principled(name, color, rough, metal=0.0, sheen=0.0, tex=None, tex_scale
     return m
 
 
-def bind(ob, body, rig, smooth=True):
+def bind(ob, body, rig, smooth=True, no_hand=False):
     """Skin weights copied from the body (nearest face, interpolated), limited to 4 influences, normalised, then
-    smoothed on the garment so the armpit and crotch do not tear where the nearest skin changes bone."""
+    smoothed on the garment so the armpit and crotch do not tear where the nearest skin changes bone.
+    no_hand: hand / palm / finger weights are moved onto the distal forearm bone, so a cuff follows the forearm and
+    does not twist into the wrist with the hand (clip_intersections: 25 mm cuff-into-wrist in Run/Crouch before)."""
     for vg in body.vertex_groups:
         if vg.name.startswith("DEF-") and vg.name not in ob.vertex_groups:
             ob.vertex_groups.new(name=vg.name)
@@ -871,6 +873,18 @@ def bind(ob, body, rig, smooth=True):
     bpy.ops.object.modifier_apply(modifier=dt.name)
     for vg in list(ob.vertex_groups):
         if not vg.name.startswith("DEF-"):
+            ob.vertex_groups.remove(vg)
+    if no_hand:
+        for vg in list(ob.vertex_groups):
+            n = vg.name
+            if not n.startswith(("DEF-hand", "DEF-palm", "DEF-f_", "DEF-thumb")):
+                continue
+            sd = n[-1] if n[-2] == "." else n.rsplit(".", 2)[-2][-1]
+            dst = ob.vertex_groups.get(f"DEF-forearm.{sd}.001") or ob.vertex_groups.get(f"DEF-forearm.{sd}")
+            for v in ob.data.vertices:
+                for g in v.groups:
+                    if g.group == vg.index and g.weight > 0:
+                        dst.add([v.index], g.weight, "ADD")
             ob.vertex_groups.remove(vg)
     if smooth:                          # weight smoothing over the garment's own edges (numpy; the operator needs
         me = ob.data                    # weight-paint context)
@@ -958,7 +972,7 @@ def construct_jacket(ob, body, rig, F, tree):
     so.material_offset_rim = 0
     bpy.ops.object.shade_smooth()
     for o in (ob, zip_o, st):
-        bind(o, body, rig, smooth=(o is ob))
+        bind(o, body, rig, smooth=(o is ob), no_hand=True)
     rep["tris"] = {o.name: sum(len(p.vertices) - 2 for p in o.data.polygons) * (2 if o is ob else 1)
                    for o in (ob, zip_o, st)}
     return rep
